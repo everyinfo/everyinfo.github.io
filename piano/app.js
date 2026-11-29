@@ -373,7 +373,7 @@
         if (!repeated) {
           mic.lastFireAt = now;
           mic.lastFirePitch = lane;
-          onHeard(lane, now - MIC_LATENCY, 'mic');
+          onHeard(lane, now - MIC_LATENCY - game.startAt, 'mic');
         }
       }
     } else {
