@@ -317,16 +317,27 @@
     if (mic.active) return Promise.resolve(true);
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       setMicState('denied');
+      if (mt.open) setMicTestState('denied');
       return Promise.resolve(false);
     }
     setMicState('asking');
-    return navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false
-      }
-    }).then(function (stream) {
+    var req;
+    try {
+      req = navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false
+        }
+      });
+    } catch (e) {
+      /* 일부 웹뷰/브라우저는 동기 예외를 던진다 — 연주는 계속되게 */
+      setMicState('denied');
+      renderMicBadge();
+      if (mt.open) setMicTestState('denied');
+      return Promise.resolve(false);
+    }
+    return Promise.resolve(req).then(function (stream) {
       var ctx = audioCtx();
       var src = ctx.createMediaStreamSource(stream);
       var analyser = ctx.createAnalyser();
