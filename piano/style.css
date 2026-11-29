@@ -103,13 +103,15 @@ button{
 .level-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
 .level{
   background:#fff; border:2px solid var(--line-2); border-radius:14px;
-  padding:10px 4px 9px; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:9px 4px 8px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  column-gap:4px; row-gap:1px;
   transition:background .12s, border-color .12s, transform .08s;
 }
 .level:active{ transform:scale(.97); }
-.lv-icon{ font-size:17px; line-height:1.2; }
+.lv-icon{ font-size:15px; line-height:1.2; }
 .lv-name{ font-size:14px; font-weight:900; color:var(--slate); }
-.lv-desc{ font-size:10px; font-weight:700; color:#94a3b8; }
+.lv-desc{ flex:1 0 100%; text-align:center; font-size:10px; font-weight:700; color:#94a3b8; }
 .level.active{
   background:var(--navy-2); border-color:var(--navy-2);
   box-shadow:0 5px 14px rgba(30,41,59,.28);

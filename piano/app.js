@@ -136,7 +136,7 @@
    * ------------------------------------------------------------------ */
   function starMarkup(n) {
     var i, out = '';
-    for (i = 0; i < 3; i++) out += '<span class="' + (i < n ? 'on' : 'off') + '">★</span>';
+    for (i = 0; i < 3; i++) out += '<span class="' + (i < n ? 'on' : 'off') + '">' + (i < n ? '★' : '☆') + '</span>';
     return out;
   }
 
@@ -599,6 +599,8 @@
     game.now = 0;
     game.guideLane = -1;
     game.lastCount = 0;
+    game.judgedCount = 0;
+    game.finishAt = 0;
     game.paused = false;
     game.startAt = performance.now();
 
@@ -763,6 +765,9 @@
       if (n.judged) continue;
       if (now > n.time + win[2]) judgeNote(n, 'miss');
     }
+
+    /* 곡 끝 */
+    if (now > (game.finishAt || game.endAt)) finishGame();
   }
 
   function onHeard(pitch, at, source) {
@@ -817,6 +822,9 @@
 
     if (game.combo > game.maxCombo) game.maxCombo = game.combo;
     game.score += pts;
+
+    game.judgedCount = (game.judgedCount || 0) + 1;
+    if (game.judgedCount >= game.notes.length) game.finishAt = game.now + 900;
 
     elPtScore.textContent = game.score.toLocaleString();
     if (grade === 'miss') {
