@@ -80,8 +80,8 @@
     out.rms = rms;
     out.level = clamp(Math.sqrt(rms / 0.05), 0, 1);
 
-    /* 문턱값보다 확실히 작으면 계산 생략 (레벨 미터는 위에서 갱신됨) */
-    if (rms < sens.gate * 0.55) return out;
+    /* 문턱값(기준선)보다 작으면 계산 생략 — 레벨 미터는 위에서 갱신됨 */
+    if (rms < sens.gate) return out;
 
     /* 2) 2:1 다운샘플 → 계산량 절반, 피치 분해능은 유지 */
     var N = Math.min(2048, total) & ~1;

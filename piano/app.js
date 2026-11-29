@@ -538,11 +538,14 @@
       elMtNote.innerHTML = '<b>' + nn.ko + '</b><span>' + nn.en + ' · ' + Math.round(nn.freq) + ' Hz</span>';
       elMtNote.classList.add('on');
       elMtMeta.textContent = (nn.cents > 0 ? '+' : '') + nn.cents + '센트 · 확실도 ' + Math.round(nn.clarity * 100) + '%';
+      var lit = previewKeyOf(nn);
+      for (var q = 0; q < mt.keyEls.length; q++) mt.keyEls[q].classList.toggle('on', q === lit);
     } else {
       elMtNote.innerHTML = '<b>—</b><span>듣는 중…</span>';
       elMtNote.classList.remove('on');
       elMtMeta.textContent = mt.state === 'denied' ? '마이크를 켜 주세요' : '피아노 소리를 기다리는 중…';
       mt.lastMidi = -1;
+      for (var q2 = 0; q2 < mt.keyEls.length; q2++) mt.keyEls[q2].classList.remove('on');
     }
   }
 
