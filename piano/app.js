@@ -492,7 +492,6 @@
       b.type = 'button';
       b.className = 'bkey';
       b.setAttribute('aria-label', p.ko + ' (' + p.en + ')');
-      b.innerHTML = '<span>' + p.ko + '</span>';
       b.addEventListener('pointerdown', function (ev) {
         ev.preventDefault();
         pressBlack(p);
