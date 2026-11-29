@@ -9,8 +9,8 @@
   /* 민감도 프리셋 — gate: RMS 문턱값, clarity: NSDF 최고 봉우리 기준 */
   var SENS = [
     { id: 0, name: '낮음', desc: '시끄러운 곳에서', gate: 0.030, clarity: 0.62 },
-    { id: 1, name: '보통', desc: '보통 방에서',     gate: 0.010, clarity: 0.50 },
-    { id: 2, name: '높음', desc: '작은 소리도',     gate: 0.0035, clarity: 0.40 }
+    { id: 1, name: '보통', desc: '보통 방에서',     gate: 0.008, clarity: 0.48 },
+    { id: 2, name: '높음', desc: '작은 소리도',     gate: 0.0030, clarity: 0.40 }
   ];
 
   var NOTE_KO = ['도', '도♯', '레', '레♯', '미', '파', '파♯', '솔', '솔♯', '라', '라♯', '시'];
