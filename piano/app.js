@@ -898,7 +898,7 @@
     acc = Math.max(0, Math.min(100, acc));
     var accRound = Math.round(acc);
 
-    var stars = accRound >= 92 ? 3 : accRound >= 78 ? 2 : 1;
+    var stars = accRound >= 90 ? 3 : accRound >= 72 ? 2 : 1;
 
     var key = bestKey(state.songId, state.level);
     var prev = store.best[key] || null;
@@ -950,7 +950,7 @@
       var p = WHITE[bestPitch];
       return '\'' + p.ko + '\' 소리를 ' + bestN + '번 놓쳤어요. \'' + p.ko + '\' 건반을 한 번 더 천천히 눌러 보고 다시 도전해 봐요!';
     }
-    if (acc >= 92) return '거의 다 왔어요! 별 3개까지 한 번만 더!';
+    if (acc >= 90) return '별 3개를 받을 만큼 정확했어요! 다음은 한 단계 어려운 난이도에 도전해 봐요.';
     return '끝까지 잘 쳤어요. 같은 곡을 한 번 더 치면 점수가 올라가요!';
   }
 
