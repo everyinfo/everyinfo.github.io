@@ -5,6 +5,8 @@
 (function () {
   'use strict';
 
+  var Pitch = window.PianoPitch;
+
   /* ------------------------------------------------------------------ *
    * 0. 상수
    * ------------------------------------------------------------------ */
@@ -34,7 +36,7 @@
   };
 
   var STORE_KEY = 'pianoTalkTalk_v1';
-  var MIC_LATENCY = 80;      // 마이크 인식 지연 보정(ms)
+  var MIC_LATENCY = 120;     // 마이크 인식 지연 보정(ms) — 분석 창 43ms + 안정화 2프레임
   var NOTE_H = 32;           // .note 높이
   var SPAWN_GRACE = 2600;    // 첫 음이 떨어지기 전 카운트다운(ms)
 
@@ -83,6 +85,20 @@
 
   var elPauseOverlay = $('#pause-overlay');
 
+  /* 🎤 피아노 소리 테스트 창 */
+  var elMtOverlay = $('#mic-test-overlay');
+  var elMtNote    = $('#mt-note');
+  var elMtMeta    = $('#mt-meta');
+  var elMtLevel   = $('#mt-level');
+  var elMtGate    = $('#mt-gate');
+  var elMtKeys    = $('#mt-keys');
+  var elMtHist    = $('#mt-history');
+  var elMtSens    = $('#mt-sens');
+  var elMtSensD   = $('#mt-sens-desc');
+  var elMtOct     = $('#mt-octfree');
+  var elMtMic     = $('#mt-mic');
+  var elMtHelp    = $('#mt-help');
+
   /* ------------------------------------------------------------------ *
    * 2. 상태 / 저장소
    * ------------------------------------------------------------------ */
@@ -94,12 +110,18 @@
 
   var store = readStore();
   function readStore() {
+    var base = { best: {}, settings: { sens: 1, octaveFree: true } };
     try {
       var raw = localStorage.getItem(STORE_KEY);
       var o = raw ? JSON.parse(raw) : null;
-      if (!o || typeof o !== 'object' || !o.best) return { best: {} };
+      if (!o || typeof o !== 'object') return base;
+      if (!o.best || typeof o.best !== 'object') o.best = {};
+      if (!o.settings || typeof o.settings !== 'object') o.settings = {};
+      var s = o.settings;
+      if (typeof s.sens !== 'number' || s.sens < 0 || s.sens > 2) s.sens = 1;
+      if (typeof s.octaveFree !== 'boolean') s.octaveFree = true;
       return o;
-    } catch (e) { return { best: {} }; }
+    } catch (e) { return base; }
   }
   function saveStore() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
@@ -268,12 +290,18 @@
     analyser: null,
     buf: null,
     timer: 0,
-    streak: [],
-    lastFireAt: 0,
-    lastFirePitch: -1,
+    env: 0,               // 음량 포락선 — 새로 친 소리(어택)를 잡는 데 쓴다
+    lastOnsetAt: 0,
+    pcStreak: -1,         // 같은 음이 연속으로 들린 프레임 수
+    pcCount: 0,
+    lastFirePc: -1,
+    fireAt: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     suppressUntil: 0,
-    lastShown: -1,
-    lastShownAt: 0
+    lastShownMidi: -1,
+    lastShownAt: 0,
+    note: null,           // 테스트 창에 보여줄 마지막 음
+    noteAt: 0,
+    hits: 0
   };
 
   function setMicState(kind) {
@@ -302,7 +330,7 @@
       var ctx = audioCtx();
       var src = ctx.createMediaStreamSource(stream);
       var analyser = ctx.createAnalyser();
-      analyser.fftSize = 2048;
+      analyser.fftSize = 4096;            // 저음(C3)까지 주기가 여러 번 들어오게
       analyser.smoothingTimeConstant = 0;
       src.connect(analyser);
 
@@ -311,17 +339,32 @@
       mic.analyser = analyser;
       mic.buf = new Float32Array(analyser.fftSize);
       mic.active = true;
-      mic.streak = [];
+      resetMicTracking();
       setMicState('on');
       renderMicBadge();
+      if (mt.open) setMicTestState('on');
       startMicLoop();
       return true;
     }).catch(function () {
       mic.active = false;
       setMicState('denied');
       renderMicBadge();
+      if (mt.open) setMicTestState('denied');
       return false;
     });
+  }
+
+  function resetMicTracking() {
+    mic.env = 0;
+    mic.lastOnsetAt = 0;
+    mic.pcStreak = -1;
+    mic.pcCount = 0;
+    mic.lastFirePc = -1;
+    mic.suppressUntil = 0;
+    mic.lastShownMidi = -1;
+    mic.lastShownAt = 0;
+    mic.noteAt = 0;
+    mic.fireAt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   }
 
   function stopMic() {
@@ -334,9 +377,10 @@
     mic.src = null;
     mic.analyser = null;
     mic.active = false;
-    mic.streak = [];
+    resetMicTracking();
     setMicState('off');
     renderMicBadge();
+    if (mt.open) setMicTestState('off');
   }
 
   function startMicLoop() {
@@ -353,47 +397,63 @@
     if (!mic.analyser) return;
     mic.analyser.getFloatTimeDomainData(mic.buf);
     var now = performance.now();
-    var res = detectPitch(mic.buf, audioCtx().sampleRate);
-    var lane = res.freq > 0 ? freqToLane(res.freq) : -1;
+    var note = Pitch.detect(mic.buf, audioCtx().sampleRate, store.settings.sens);
+    var gate = note.gate;
 
-    if (lane >= 0) {
-      mic.streak.push(lane);
-      if (mic.streak.length > 3) mic.streak.shift();
-      var stable = mic.streak.length >= 2 &&
-        mic.streak[mic.streak.length - 1] === mic.streak[mic.streak.length - 2];
+    /* 새로 친 소리(어택) — 같은 음을 연속으로 쳐도 다시 인식되게 */
+    if (note.rms > mic.env * 1.45 && note.rms > gate * 1.1) mic.lastOnsetAt = now;
+    mic.env = Math.max(note.rms, mic.env * 0.80);
 
-      if (now - mic.lastShownAt > 90 || lane !== mic.lastShown) {
-        showDetected(lane);
-        mic.lastShown = lane;
+    if (mt.open) renderMicTest(note, now, gate);
+
+    var live = note.pc >= 0 && note.inTune;
+    var playable = live && note.white >= 0;
+
+    if (live) {
+      if (mic.pcStreak === note.pc) mic.pcCount++;
+      else { mic.pcStreak = note.pc; mic.pcCount = 1; }
+
+      if (mic.lastShownMidi !== note.midi || now - mic.lastShownAt > 320) {
+        showDetected(note);
+        mic.lastShownMidi = note.midi;
         mic.lastShownAt = now;
       }
+      mic.note = note;
+      mic.noteAt = now;
 
-      if (stable && now > mic.suppressUntil) {
-        var repeated = mic.lastFirePitch === lane && (now - mic.lastFireAt) < 220;
-        if (!repeated) {
-          mic.lastFireAt = now;
-          mic.lastFirePitch = lane;
-          onHeard(lane, now - MIC_LATENCY - game.startAt, 'mic');
-        }
-      }
-    } else {
-      mic.streak.length = 0;
-      if (now - mic.lastShownAt > 260 && mic.lastShown !== -1) {
-        showDetected(-1);
-        mic.lastShown = -1;
-        mic.lastShownAt = now;
+      if (playable && mic.pcCount >= 2) {
+        var lane = Pitch.laneFor(note, store.settings.octaveFree);
+        if (lane >= 0) fireNote(lane, note, now);
+      }    } else {
+      mic.pcStreak = -1;
+      mic.pcCount = 0;
+      if (mic.lastShownMidi !== -1 && now - mic.lastShownAt > 900) {
+        showDetectedNothing();
+        mic.lastShownMidi = -1;
       }
     }
   }
 
-  function showDetected(lane) {
-    if (lane < 0) {
-      elDetected.textContent = '듣는 중…';
-      elDetected.classList.remove('hit');
-      return;
+  /* 안정된 음 하나를 '방금 쳤다'로 처리 */
+  function fireNote(lane, note, now) {
+    if (now < mic.suppressUntil) return;          // 화면 건반이 낸 소리는 무시
+    var pc = note.pc;
+    if (now - mic.fireAt[pc] < 110) return;       // 같은 음 연타 최소 간격
+    if (now - mic.lastOnsetAt > 800) return;      // 오래 울린 소리(잔향)는 새 타건이 아니다
+    if (mic.lastFirePc === pc && now - mic.lastOnsetAt > 280) return;
+
+    mic.fireAt[pc] = now;
+    mic.lastFirePc = pc;
+    mic.hits++;
+    flashPreview(previewKeyOf(note));
+
+    if (game.running && !game.paused) {
+      onHeard({ lane: lane, pc: pc }, now - MIC_LATENCY - game.startAt, 'mic');
     }
-    var p = WHITE[lane];
-    elDetected.textContent = '방금 들린 음: ' + p.ko + ' (' + p.en + ') ✓';
+  }
+
+  function showDetected(note) {
+    elDetected.textContent = '방금 들린 음: ' + note.name + ' ✓';
     elDetected.classList.add('hit');
     window.clearTimeout(showDetected._t);
     showDetected._t = window.setTimeout(function () {
@@ -401,64 +461,146 @@
     }, 220);
   }
 
-  /**
-   * 자기상관(NSDF) 기반 피치 검출 — 피아노 단음(261~523Hz)에 맞춘 설정
-   */
-  function detectPitch(buf, sampleRate) {
-    var SIZE = Math.min(1024, buf.length);
-    var i, rms = 0;
-    for (i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
-    rms = Math.sqrt(rms / SIZE);
-    if (rms < 0.012) return { freq: 0, rms: rms };
-
-    var minLag = Math.max(2, Math.floor(sampleRate / 1200));
-    var maxLag = Math.min(Math.floor(SIZE / 2), Math.ceil(sampleRate / 120));
-    var nsdf = new Float32Array(maxLag + 2);
-    var lag, k, acf, norm, n, a, b;
-
-    for (lag = minLag; lag <= maxLag; lag++) {
-      acf = 0; norm = 0; n = SIZE - lag;
-      for (k = 0; k < n; k++) {
-        a = buf[k]; b = buf[k + lag];
-        acf += a * b;
-        norm += a * a + b * b;
-      }
-      nsdf[lag] = norm > 0 ? (2 * acf) / norm : 0;
-    }
-
-    var maxv = 0;
-    for (lag = minLag; lag <= maxLag; lag++) if (nsdf[lag] > maxv) maxv = nsdf[lag];
-    if (maxv < 0.55) return { freq: 0, rms: rms };
-
-    var thresh = maxv * 0.9;
-    lag = minLag;
-    while (lag <= maxLag && nsdf[lag] > 0) lag++;   // 0 지연 봉우리 건너뛰기
-    var best = -1;
-    for (; lag <= maxLag; lag++) {
-      if (nsdf[lag] >= thresh && nsdf[lag] >= nsdf[lag - 1] && nsdf[lag] >= nsdf[lag + 1]) {
-        best = lag; break;
-      }
-    }
-    if (best < 0) return { freq: 0, rms: rms };
-
-    var y0 = nsdf[best - 1], y1 = nsdf[best], y2 = nsdf[best + 1];
-    var denom = y0 - 2 * y1 + y2;
-    var delta = denom !== 0 ? 0.5 * (y0 - y2) / denom : 0;
-    if (delta > 0.5) delta = 0.5;
-    if (delta < -0.5) delta = -0.5;
-
-    var freq = sampleRate / (best + delta);
-    if (!isFinite(freq) || freq < 200 || freq > 700) return { freq: 0, rms: rms };
-    return { freq: freq, rms: rms };
+  function showDetectedNothing() {
+    elDetected.textContent = '듣는 중…';
+    elDetected.classList.remove('hit');
   }
 
-  var MIDI_LANE = [60, 62, 64, 65, 67, 69, 71, 72];  // C4 D4 E4 F4 G4 A4 B4 C5
-  function freqToLane(freq) {
-    if (freq < 240 || freq > 560) return -1;
-    var midi = 69 + 12 * Math.log2(freq / 440);
-    var r = Math.round(midi);
-    if (Math.abs((midi - r) * 100) > 48) return -1;
-    return MIDI_LANE.indexOf(r);
+  /* ------------------------------------------------------------------ *
+   * 6-1. 🎤 피아노 소리 테스트 창
+   * ------------------------------------------------------------------ */
+  var mt = {
+    open: false,
+    state: 'off',
+    keyEls: [],
+    keyTimers: [],
+    lastMidi: -1,
+    history: []
+  };
+
+  function buildMicTestKeys() {
+    WHITE.forEach(function (p, i) {
+      var d = document.createElement('div');
+      d.className = 'mt-key';
+      d.innerHTML =
+        '<i style="background:' + p.color + '"></i>' +
+        '<span>' + p.ko + '</span>';
+      elMtKeys.appendChild(d);
+      mt.keyEls.push(d);
+      mt.keyTimers.push(0);
+    });
+  }
+
+  function flashPreview(i) {
+    if (i < 0 || !mt.keyEls[i]) return;
+    var el = mt.keyEls[i];
+    el.classList.add('on');
+    window.clearTimeout(mt.keyTimers[i]);
+    mt.keyTimers[i] = window.setTimeout(function () { el.classList.remove('on'); }, 300);
+  }
+
+  /* 테스트 창 미리보기 위치 — 높은 도(C5 이상)는 8번째 건반으로 보여 준다 */
+  function previewKeyOf(note) {
+    if (note.pc === 0 && note.octave >= 5) return 7;
+    return note.white;
+  }
+
+  function pushHistory(note) {
+    mt.history.push(note.ko + ' ' + note.en);
+    if (mt.history.length > 5) mt.history.shift();
+    if (elMtHist) elMtHist.textContent = mt.history.join('  →  ');
+  }
+
+  function updateGateMark() {
+    var sens = Pitch.sensOf(store.settings.sens);
+    var pct = Math.min(100, Math.sqrt(sens.gate / 0.05) * 100);
+    elMtGate.style.left = pct.toFixed(1) + '%';
+  }
+
+  function renderMicTest(note, now, gate) {
+    elMtLevel.style.width = (Math.min(1, note.level) * 100).toFixed(1) + '%';
+    var gp = Math.min(100, Math.sqrt(gate / 0.05) * 100);
+    elMtGate.style.left = gp.toFixed(1) + '%';
+
+    if (note.pc >= 0 && note.inTune) {
+      mic.note = note;
+      mic.noteAt = now;
+      if (note.midi !== mt.lastMidi) {
+        mt.lastMidi = note.midi;
+        flashPreview(previewKeyOf(note));
+        pushHistory(note);
+      }
+    }
+
+    var fresh = mic.note && (now - mic.noteAt < 900);
+    if (fresh) {
+      var nn = mic.note;
+      elMtNote.innerHTML = '<b>' + nn.ko + '</b><span>' + nn.en + ' · ' + Math.round(nn.freq) + ' Hz</span>';
+      elMtNote.classList.add('on');
+      elMtMeta.textContent = (nn.cents > 0 ? '+' : '') + nn.cents + '센트 · 확실도 ' + Math.round(nn.clarity * 100) + '%';
+    } else {
+      elMtNote.innerHTML = '<b>—</b><span>듣는 중…</span>';
+      elMtNote.classList.remove('on');
+      elMtMeta.textContent = mt.state === 'denied' ? '마이크를 켜 주세요' : '피아노 소리를 기다리는 중…';
+      mt.lastMidi = -1;
+    }
+  }
+
+  function syncMicTestSettings() {
+    Array.prototype.forEach.call(elMtSens.children, function (b) {
+      b.classList.toggle('active', Number(b.getAttribute('data-sens')) === store.settings.sens);
+    });
+    elMtSensD.textContent = Pitch.sensOf(store.settings.sens).desc;
+    elMtOct.classList.toggle('on', !!store.settings.octaveFree);
+    elMtOct.setAttribute('aria-checked', store.settings.octaveFree ? 'true' : 'false');
+    updateGateMark();
+  }
+
+  function setMicTestState(state) {
+    mt.state = state;
+    if (state === 'on') {
+      elMtMic.textContent = '🎤 마이크 끄기';
+      elMtMic.classList.add('on');
+      elMtHelp.innerHTML = '음이 뜨면 정상이에요. 안 뜨면 <b>민감도 높음</b>으로 바꾸고 피아노 가까이에서 다시 쳐 보세요.';
+    } else if (state === 'denied') {
+      elMtMic.textContent = '🎤 마이크 다시 켜기';
+      elMtMic.classList.remove('on');
+      elMtHelp.innerHTML = '브라우저가 마이크를 막았어요. 주소창 옆 <b>자물쇠</b>(또는 사파리 설정 → 마이크)에서 허용한 뒤 다시 눌러 주세요.';
+      elMtMeta.textContent = '마이크 권한이 필요해요';
+    } else if (state === 'asking') {
+      elMtMic.textContent = '🎤 마이크 켜는 중…';
+      elMtMeta.textContent = '마이크 권한을 물어보면 허용을 눌러 주세요';
+    } else {
+      elMtMic.textContent = '🎤 마이크 켜기';
+      elMtMic.classList.remove('on');
+      elMtMeta.textContent = '마이크가 꺼져 있어요';
+    }
+  }
+
+  function openMicTest() {
+    if (!mt.open) {
+      mt.open = true;
+      elMtOverlay.hidden = false;
+      syncMicTestSettings();
+      mt.lastMidi = -1;
+      mt.history = [];
+      if (elMtHist) elMtHist.textContent = '';
+      elMtNote.innerHTML = '<b>—</b><span>듣는 중…</span>';
+      elMtMeta.textContent = '소리를 기다리는 중…';
+      setMicTestState('asking');
+    }
+    /* 마이크는 클릭 제스처 안에서 바로 요청해야 iOS 사파리에서도 허용된다 */
+    unlockAudio();
+    if (mic.active) { setMicTestState('on'); startMicLoop(); return; }
+    startMic().then(function (ok) { setMicTestState(ok ? 'on' : 'denied'); });
+  }
+
+  function closeMicTest() {
+    if (!mt.open) return;
+    mt.open = false;
+    elMtOverlay.hidden = true;
+    mt.keyEls.forEach(function (el) { el.classList.remove('on'); });
+    if (!game.running) stopMic();
   }
 
   /* ------------------------------------------------------------------ *
@@ -528,8 +670,8 @@
     flashKey(i, 160);
     mic.suppressUntil = performance.now() + 260;
     if (game.running && !game.paused) {
-      onHeard(i, performance.now() - game.startAt, 'key');
-      showDetected(i);
+      onHeard({ lane: i, pc: Pitch.pcOfLane(i) }, performance.now() - game.startAt, 'key');
+      showDetected({ name: p.ko + ' (' + p.en + ')' });
     }
   }
 
@@ -769,13 +911,13 @@
     if (now > (game.finishAt || game.endAt)) finishGame();
   }
 
-  function onHeard(pitch, at, source) {
+  function onHeard(hit, at, source) {
     if (!game.running || game.paused) return false;
     var win = LEVELS[state.level].win;
     var best = null, bd = Infinity, i, n, d;
     for (i = 0; i < game.notes.length; i++) {
       n = game.notes[i];
-      if (n.judged || n.pitch !== pitch) continue;
+      if (n.judged || !noteMatches(n.pitch, hit)) continue;
       d = Math.abs(n.time - at);
       if (d < bd) { bd = d; best = n; }
     }
@@ -784,6 +926,13 @@
     var grade = bd <= win[0] ? 'perfect' : bd <= win[1] ? 'great' : 'good';
     judgeNote(best, grade);
     return true;
+  }
+
+  /** 같은 음 판정 — 옥타브 자유 모드에서는 어느 옥타브든 음이름만 같으면 통과 */
+  function noteMatches(notePitch, hit) {
+    if (!hit || hit.lane < 0) return false;
+    if (store.settings.octaveFree) return Pitch.pcOfLane(notePitch) === hit.pc;
+    return notePitch === hit.lane;
   }
 
   function judgeNote(n, grade) {
@@ -980,12 +1129,33 @@
 
   elMicBadge.addEventListener('click', function () {
     if (mic.active) { stopMic(); return; }
-    unlockAudio().then(function () { return startMic(); }).then(function (ok) {
-      renderMicBadge();
-      if (!ok) {
-        elMicBadgeT.textContent = '🎤 마이크 꺼짐';
-      }
-    });
+    openMicTest();
+  });
+
+  /* 🎤 피아노 소리 테스트 창 */
+  $('#btn-mic-test').addEventListener('click', openMicTest);
+  $('#mt-close').addEventListener('click', closeMicTest);
+  $('#mt-done').addEventListener('click', closeMicTest);
+  elMtOverlay.addEventListener('click', function (ev) {
+    if (ev.target === elMtOverlay) closeMicTest();
+  });
+  elMtSens.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-sens]');
+    if (!b) return;
+    store.settings.sens = Number(b.getAttribute('data-sens'));
+    saveStore();
+    syncMicTestSettings();
+  });
+  elMtOct.addEventListener('click', function () {
+    store.settings.octaveFree = !store.settings.octaveFree;
+    saveStore();
+    syncMicTestSettings();
+  });
+  elMtMic.addEventListener('click', function () {
+    if (mic.active) { stopMic(); return; }
+    setMicTestState('asking');
+    unlockAudio();
+    startMic().then(function (ok) { setMicTestState(ok ? 'on' : 'denied'); });
   });
 
   $('#btn-pause').addEventListener('click', pauseGame);
@@ -1001,6 +1171,7 @@
   $('#btn-home').addEventListener('click', goHome);
 
   document.addEventListener('keydown', function (ev) {
+    if (ev.code === 'Escape' && mt.open) { closeMicTest(); return; }
     if (ev.repeat || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     if (state.screen !== 'play') return;
 
@@ -1043,6 +1214,8 @@
    * 11. 시작
    * ------------------------------------------------------------------ */
   buildKeyboard();
+  buildMicTestKeys();
+  syncMicTestSettings();
   renderHome();
   showScreen('home');
 

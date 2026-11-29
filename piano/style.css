@@ -172,6 +172,23 @@ button{
 }
 .start-btn:active{ transform:scale(.985); }
 
+/* 홈 – 🎤 피아노 소리 테스트 입구 */
+.mic-test-entry{
+  display:flex; align-items:center; gap:11px; width:100%;
+  margin:10px 0 4px; padding:11px 12px;
+  background:#fff; border:2px dashed var(--line-2); border-radius:16px;
+  text-align:left; transition:background .12s, transform .08s;
+}
+.mic-test-entry:active{ transform:scale(.99); background:#f1f5f9; }
+.mte-ico{
+  flex:0 0 auto; width:38px; height:38px; border-radius:12px;
+  background:#e0f2fe; display:flex; align-items:center; justify-content:center; font-size:18px;
+}
+.mte-body{ flex:1; min-width:0; display:block; }
+.mte-body b{ display:block; font-size:14px; font-weight:900; color:var(--navy); letter-spacing:-.3px; }
+.mte-body small{ display:block; margin-top:2px; font-size:11px; font-weight:700; color:var(--sub); line-height:1.35; }
+.mte-go{ flex:0 0 auto; font-size:20px; font-weight:900; color:var(--sub); line-height:1; }
+
 /* ============ ② 연주 ============ */
 .screen-play{ background:var(--navy); color:#f8fafc; }
 
@@ -470,6 +487,104 @@ button{
 .pbtn-gray{ background:var(--line); color:var(--navy-2); }
 .pbtn-ghost{ background:transparent; color:var(--sub); font-size:12.5px; }
 
+/* ============ 🎤 피아노 소리 테스트 창 ============ */
+.overlay.mic-test{
+  z-index:60; align-items:flex-start;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+}
+.mt-card{
+  width:100%; max-width:400px; margin:auto;
+  background:var(--bg); border-radius:20px;
+  padding:15px 15px 13px;
+  box-shadow:0 24px 50px rgba(0,0,0,.45);
+}
+.mt-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.mt-title{ margin:0; font-size:16px; font-weight:900; color:var(--navy); letter-spacing:-.4px; }
+.mt-lead{ margin:4px 0 0; font-size:11.5px; font-weight:700; color:var(--sub); }
+.mt-close{
+  flex:0 0 auto; width:30px; height:30px; border-radius:9px;
+  background:var(--line); color:var(--slate); font-size:12px; font-weight:900;
+}
+
+.mt-live{
+  margin-top:11px; padding:13px 12px 11px;
+  background:var(--navy); border-radius:16px; text-align:center; color:#fff;
+}
+.mt-note{ display:flex; align-items:baseline; justify-content:center; gap:9px; min-height:44px; }
+.mt-note b{ font-size:40px; font-weight:900; line-height:1; letter-spacing:-1px; color:#475569; }
+.mt-note span{ font-size:13px; font-weight:800; color:#64748b; }
+.mt-note.on b{ color:#7dd3fc; text-shadow:0 0 22px rgba(56,189,248,.55); }
+.mt-note.on span{ color:#e2e8f0; }
+.mt-meta{ margin-top:6px; font-size:11px; font-weight:700; color:#94a3b8; font-variant-numeric:tabular-nums; }
+
+.mt-meter-wrap{ margin-top:16px; }
+.mt-meter{ position:relative; height:16px; border-radius:999px; background:#e2e8f0; }
+.mt-level{
+  width:0; height:100%; border-radius:999px;
+  background:linear-gradient(90deg,#22c55e,#38bdf8,#f59e0b);
+  transition:width .05s linear;
+}
+.mt-gate{ position:absolute; top:-5px; bottom:-5px; width:2px; background:#ef4444; }
+.mt-gate span{
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  font-size:9px; font-weight:900; color:#ef4444; white-space:nowrap;
+}
+.mt-scale{
+  display:flex; justify-content:space-between; margin-top:5px;
+  font-size:9.5px; font-weight:800; color:#94a3b8;
+}
+
+.mt-keys{ display:grid; grid-template-columns:repeat(8,1fr); gap:3px; margin-top:12px; }
+.mt-key{
+  height:54px; border-radius:0 0 8px 8px;
+  background:#fff; border:1.5px solid var(--line-2);
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  padding-bottom:6px; gap:4px;
+  transition:background .1s, box-shadow .1s, transform .1s, border-color .1s;
+}
+.mt-key i{ width:7px; height:7px; border-radius:50%; opacity:.75; }
+.mt-key span{ font-size:10.5px; font-weight:900; color:var(--slate); line-height:1; }
+.mt-key.on{
+  background:#cffafe; border-color:#22d3ee;
+  box-shadow:0 0 14px rgba(6,182,212,.7); transform:translateY(2px);
+}
+.mt-key.on span{ color:#0e7490; }
+.mt-history{
+  margin-top:7px; min-height:14px; font-size:10.5px; font-weight:700; color:var(--sub);
+  text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.mt-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-top:10px; padding:9px 11px;
+  background:#fff; border:1.5px solid var(--line); border-radius:14px;
+}
+.mt-label{ min-width:0; }
+.mt-label b{ display:block; font-size:12.5px; font-weight:900; color:var(--navy-2); }
+.mt-label small{ display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--sub); line-height:1.3; }
+.mt-seg{ flex:0 0 auto; display:flex; background:#eef2f7; border-radius:11px; padding:2px; }
+.mt-seg button{ padding:7px 11px; border-radius:9px; font-size:11.5px; font-weight:900; color:var(--sub); }
+.mt-seg button.active{ background:var(--navy); color:#fff; box-shadow:0 3px 8px rgba(15,23,42,.25); }
+.mt-switch{
+  flex:0 0 auto; width:50px; height:29px; border-radius:999px;
+  background:var(--line-2); position:relative; transition:background .15s;
+}
+.mt-switch i{
+  position:absolute; top:3px; left:3px; width:23px; height:23px; border-radius:50%;
+  background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.2); transition:transform .15s;
+}
+.mt-switch.on{ background:#0ea5e9; }
+.mt-switch.on i{ transform:translateX(21px); }
+
+.mt-help{ margin:10px 2px 0; font-size:11px; line-height:1.55; font-weight:600; color:var(--slate); }
+.mt-help b{ color:var(--navy-2); font-weight:900; }
+.mt-foot{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px; }
+.mt-btn{ border-radius:13px; padding:12px 8px; font-size:13px; font-weight:900; }
+.mt-btn-gray{ background:var(--line); color:var(--navy-2); }
+.mt-btn-gray.on{ background:#fee2e2; color:#b91c1c; }
+.mt-btn-navy{ background:var(--navy); color:#fff; box-shadow:0 6px 16px rgba(15,23,42,.22); }
+
 /* ============ 작은 화면 ============ */
 @media (max-height:700px){
   .white-keys{ height:112px; }
@@ -478,6 +593,9 @@ button{
   .home-head{ padding-top:calc(12px + env(safe-area-inset-top)); }
   .song{ padding:8px 10px; }
   .song-ico{ width:36px; height:36px; font-size:17px; }
+  .mt-key{ height:44px; }
+  .mt-note b{ font-size:34px; }
+  .mt-note{ min-height:38px; }
 }
 @media (max-height:620px){
   .white-keys{ height:96px; }

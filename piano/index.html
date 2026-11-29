@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>🎹 피아노 톡톡 · 실제 피아노 소리로 하는 리듬 연습</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B9%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261129g">
+<link rel="stylesheet" href="style.css?v=20261129h">
 </head>
 <body>
 
@@ -60,6 +60,15 @@
         🎤 마이크를 켜면 실제 피아노 소리를 듣고 판정해요.<br>
         조용히 연습할 땐 아래 화면 건반을 눌러도 똑같이 점수가 올라가요.
       </p>
+
+      <button type="button" class="mic-test-entry" id="btn-mic-test">
+        <span class="mte-ico">🎤</span>
+        <span class="mte-body">
+          <b>피아노 소리 테스트</b>
+          <small>실제 피아노 소리가 잘 잡히는지 먼저 확인해 보세요</small>
+        </span>
+        <span class="mte-go">›</span>
+      </button>
     </div>
 
     <div class="home-foot">
@@ -146,7 +155,58 @@
   </div>
 </div>
 
-<script src="songs.js?v=20261129g"></script>
-<script src="app.js?v=20261129g"></script>
+<!-- ============ 🎤 피아노 소리 테스트 ============ -->
+<div class="overlay mic-test" id="mic-test-overlay" hidden>
+  <div class="mt-card" role="dialog" aria-modal="true" aria-labelledby="mt-title">
+    <header class="mt-head">
+      <div>
+        <h2 class="mt-title" id="mt-title">🎤 피아노 소리 테스트</h2>
+        <p class="mt-lead">피아노 앞에서 '도'를 한 번 쳐 보세요</p>
+      </div>
+      <button type="button" class="mt-close" id="mt-close" aria-label="닫기">✕</button>
+    </header>
+
+    <div class="mt-live">
+      <div class="mt-note" id="mt-note"><b>—</b><span>듣는 중…</span></div>
+      <div class="mt-meta" id="mt-meta">소리를 기다리는 중…</div>
+    </div>
+
+    <div class="mt-meter-wrap">
+      <div class="mt-meter">
+        <div class="mt-level" id="mt-level"></div>
+        <div class="mt-gate" id="mt-gate"><span>기준선</span></div>
+      </div>
+      <div class="mt-scale"><span>조용</span><span>보통</span><span>큼</span></div>
+    </div>
+
+    <div class="mt-keys" id="mt-keys"></div>
+    <div class="mt-history" id="mt-history"></div>
+
+    <div class="mt-row">
+      <div class="mt-label"><b>마이크 민감도</b><small id="mt-sens-desc">보통 방에서</small></div>
+      <div class="mt-seg" id="mt-sens">
+        <button type="button" data-sens="0">낮음</button>
+        <button type="button" data-sens="1">보통</button>
+        <button type="button" data-sens="2">높음</button>
+      </div>
+    </div>
+
+    <div class="mt-row">
+      <div class="mt-label"><b>옥타브 자유 모드</b><small>어느 옥타브에서 쳐도 도~시만 맞으면 통과</small></div>
+      <button type="button" class="mt-switch on" id="mt-octfree" role="switch" aria-checked="true" aria-label="옥타브 자유 모드"><i></i></button>
+    </div>
+
+    <p class="mt-help" id="mt-help">음이 뜨면 정상이에요. 안 뜨면 <b>민감도 높음</b>으로 바꾸고 피아노 가까이에서 다시 쳐 보세요.</p>
+
+    <div class="mt-foot">
+      <button type="button" class="mt-btn mt-btn-gray" id="mt-mic">🎤 마이크 끄기</button>
+      <button type="button" class="mt-btn mt-btn-navy" id="mt-done">확인했어요</button>
+    </div>
+  </div>
+</div>
+
+<script src="songs.js?v=20261129h"></script>
+<script src="pitch.js?v=20261129h"></script>
+<script src="app.js?v=20261129h"></script>
 </body>
 </html>
