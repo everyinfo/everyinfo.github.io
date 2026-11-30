@@ -21,7 +21,6 @@ const SHELL = [
   "/",
   "/index.html",
   "/en/",
-  "/en/index.html",
   "/style.css",
   "/pwa.js",
   "/lang-switch.js",

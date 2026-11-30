@@ -55,15 +55,15 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/en/index.html" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <a href="/en/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
     <div class="nav-links" id="navLinks">
-      <a href="/en/index.html#all" class="active" data-cat="all">All</a>
-      <a href="/en/index.html#Unit%20Converter" data-cat="Unit Converter">Unit Converter</a>
-      <a href="/en/index.html#Engineering" data-cat="Engineering">Engineering</a>
-      <a href="/en/index.html#General" data-cat="General">General</a>
-      <a href="/en/index.html#Everyday" data-cat="Everyday">Everyday</a>
-      <a href="/en/index.html#Finance" data-cat="Finance">Finance</a>
-      <a href="/en/index.html#Logistics" data-cat="Logistics">Logistics</a>
+      <a href="/en/#all" class="active" data-cat="all">All</a>
+      <a href="/en/#Unit%20Converter" data-cat="Unit Converter">Unit Converter</a>
+      <a href="/en/#Engineering" data-cat="Engineering">Engineering</a>
+      <a href="/en/#General" data-cat="General">General</a>
+      <a href="/en/#Everyday" data-cat="Everyday">Everyday</a>
+      <a href="/en/#Finance" data-cat="Finance">Finance</a>
+      <a href="/en/#Logistics" data-cat="Logistics">Logistics</a>
       <a href="/en/guides/">Guides</a>
     </div>
   </div>
@@ -242,7 +242,7 @@
   <div class="f-brand">CalcLex</div>
   <div class="f-sub">Calculator Dictionary | No formulas needed, just enter your numbers</div>
   <div class="f-links">
-    <a href="/en/index.html">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/">한국어</a>
+    <a href="/en/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/">한국어</a>
   </div>
   <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
 </footer>
@@ -350,8 +350,8 @@
   });
   (function(){
     const catOrder = window.CATEGORY_ORDER || [];
-    navLinks.innerHTML = '<a href="/en/index.html#all" class="active" data-cat="all">All</a>' +
-      catOrder.map(c=>`<a href="/en/index.html#${encodeURIComponent(c)}" data-cat="${c}">${c}</a>`).join('');
+    navLinks.innerHTML = '<a href="/en/#all" class="active" data-cat="all">All</a>' +
+      catOrder.map(c=>`<a href="/en/#${encodeURIComponent(c)}" data-cat="${c}">${c}</a>`).join('');
     navLinks.insertAdjacentHTML('beforeend', '<a href="/en/guides/">Guides</a>');
     navLinks.querySelectorAll('a[data-cat]').forEach(a=>{
       a.addEventListener('click', e=>{
@@ -365,7 +365,7 @@
     });
   })();
 
-  // Deep link: /en/index.html#<category> selects that tab on load.
+  // Deep link: /en/#<category> selects that tab on load.
   (function(){
     const h = decodeURIComponent(location.hash.replace('#', ''));
     if(!h) return;

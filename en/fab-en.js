@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
   wrap.innerHTML =
     '<button type="button" class="fab hide" id="fabTop" title="Back to top" aria-label="Back to top">↑</button>' +
     '<button type="button" class="fab search" id="fabSearch" title="Search calculators" aria-label="Search calculators">🔍</button>' +
-    '<a href="/en/index.html" class="fab" title="Home" aria-label="Home">🏠</a>' +
+    '<a href="/en/" class="fab" title="Home" aria-label="Home">🏠</a>' +
     '<button type="button" class="fab more" id="fabMore" title="More" aria-label="More">⋮</button>';
   document.body.appendChild(wrap);
 
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="mo-divider"></div>' +
       '<button type="button" class="mo-item" id="moRecent">' +
       '<span class="mo-ic">🕘</span><span class="mo-text"><b>Recently viewed</b><small>See calculators you used recently</small></span></button>' +
-      '<a class="mo-item" href="/en/index.html#calcGrid">' +
+      '<a class="mo-item" href="/en/#calcGrid">' +
       '<span class="mo-ic">📋</span><span class="mo-text"><b>All calculators</b><small>Browse by category</small></span></a>';
     moreOverlay.querySelector("#moInstall").addEventListener("click", function () {
       closeMore();
