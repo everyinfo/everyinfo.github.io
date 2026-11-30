@@ -19,7 +19,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CalcLex — 실무자의 계산기 사전">
+<meta property="og:image:alt" content="CalcLex — A calculator dictionary for everyday work">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://calclex.com/og-image.png">
@@ -88,24 +88,27 @@
 
 <div class="article calc-explain">
 <h2>What is a Torque Calculator?</h2>
-<p>The torque calculator computes torque (rotational force) from force and distance from the pivot, and converts between units like N·m and kgf·m. It is used for bolt tightening and motor specs.</p>
+<p>The torque calculator works out shaft torque from motor power and rotation speed — and the torque and speed after a gear reduction. Handy for sizing motors, gearboxes and shafts, and for reading motor nameplates in either kW/hp and N·m/lbf·ft.</p>
 <h2>How it's calculated</h2>
-<p><b>Torque T = force F × distance r</b> (units: N·m)<br><b>1 kgf·m ≈ 9.807 N·m</b></p>
+<p><b>T (N·m) = 9550 × P (kW) ÷ N (rpm)</b><br><b>1 hp = 0.7457 kW</b> · <b>1 lbf·ft = 1.35582 N·m</b> · <b>1 kgf·m = 9.80665 N·m</b></p>
+<p>The constant 9550 comes from 60,000 ÷ 2π: power = torque × angular velocity, and rpm has to be converted to rad/s.</p>
 <h2>Variable definitions</h2>
 <table class="unit-confuse-table">
 <tr><th>Variable</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>T</td><td>Torque</td><td>N·m</td></tr>
-<tr><td>F</td><td>Applied force</td><td>N</td></tr>
-<tr><td>r</td><td>Distance from pivot</td><td>m</td></tr>
+<tr><td>T</td><td>Shaft torque</td><td>N·m · lbf·ft · kgf·m</td></tr>
+<tr><td>P</td><td>Power</td><td>kW · hp · PS</td></tr>
+<tr><td>N</td><td>Rotation speed</td><td>rpm</td></tr>
+<tr><td>i</td><td>Gear ratio (Z₂/Z₁)</td><td>–</td></tr>
 </table>
 <h2>Assumptions</h2>
-<p>This assumes the force is applied <b>perpendicular to the lever arm</b>. If the force is angled relative to the arm, actual torque becomes T=F×r×sinθ — smaller than the simple formula, which is exactly why turning a wrench at an angle feels weaker.</p>
+<p>This is <b>steady-state shaft torque</b> at constant speed. Starting torque, acceleration torque and efficiency losses in the motor or gearbox are not included — gear output torque is shown at 100% and 95% efficiency so you can see the effect. Torque is a vector quantity: the gear-ratio output assumes the direction of rotation is unchanged.</p>
 <h2>Worked example</h2>
 <div class="example-box">
-<p><b>A 0.3m wrench with 200N of force applied perpendicular to it</b></p>
+<p><b>A 150 hp motor running at 3,000 rpm</b></p>
 <ul>
-<li>T = 200 × 0.3 = <b>60 N·m</b></li>
-<li>In kgf·m: 60÷9.807 ≈ <b>6.1 kgf·m</b></li>
+<li>P = 150 × 0.7457 = 111.9 kW</li>
+<li>T = 9550 × 111.9 ÷ 3,000 = <b>356 N·m</b></li>
+<li>In US units: 356 ÷ 1.35582 ≈ <b>263 lbf·ft</b> (also 36.3 kgf·m)</li>
 </ul>
 </div>
 <h2>Torque vs. horsepower — what's the difference?</h2>
@@ -116,10 +119,11 @@
 <li>A longer wrench loosens a bolt more easily, but <b>over-tightening can stretch and damage the bolt</b>, which is why specifications list exact torque values for critical fasteners.</li>
 <li>The real goal of tightening a bolt is to create <b>clamping force</b> between the parts — torque is just the indirect means of producing it, which is why lubricated threads produce more clamping force at the same torque.</li>
 <li><b>N·m and Joules share the same unit components but are different physical quantities.</b> Torque produces rotation; Joules measure energy.</li>
+<li><b>Torque is force × distance</b>: 200 N on a 0.3 m wrench gives 60 N·m (about 44 lbf·ft with 45 lbf on a 1 ft wrench). Bolt specs list a torque value because that is what a torque wrench can actually measure.</li>
 <li>One <b>horsepower (HP)</b> was defined by James Watt based on the sustained work output of a horse, back when he needed a way to explain steam engine capacity to customers.</li>
 </ul>
 <h2>Frequently asked questions</h2>
-<div class="faq-item"><p class="q">Q. How do I convert kgf·m to N·m?</p><p class="a">Multiply by 9.807. 10 kgf·m is about 98.1 N·m.</p></div>
+<div class="faq-item"><p class="q">Q. How do I convert lbf·ft to N·m?</p><p class="a">Multiply by 1.35582. 100 lbf·ft is about 135.6 N·m. For kgf·m, multiply by 9.80665.</p></div>
 <div class="faq-item"><p class="q">Q. Does higher torque always mean faster?</p><p class="a">No. Torque affects acceleration and towing capacity more; horsepower affects top speed more.</p></div>
 <div class="faq-item"><p class="q">Q. What happens if I over-tighten a bolt beyond spec?</p><p class="a">The bolt can deform plastically or fracture, and thread damage can actually reduce the clamping force.</p></div>
 </div>
@@ -176,7 +180,7 @@
   <div class="f-brand">CalcLex</div>
   <div class="f-sub">Calculator Dictionary | No formulas needed, just enter your numbers</div>
   <div class="f-links">
-    <a href="/en/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/calculators/torque.html">한국어</a>
+    <a href="/en/">Home</a><a href="/en/about.html">About</a><a href="/en/contact.html">Contact</a><a href="/en/privacy.html">Privacy Policy</a><a href="/calculators/torque.html">한국어</a>
   </div>
   <div class="f-copy">&copy; 2026 CalcLex. All rights reserved.</div>
 </footer>
