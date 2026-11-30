@@ -34,12 +34,12 @@
     const c0=conf(),eff=num("tcEff"),price=num("tcPrice"),dist=num("tcDist"),cost=num("tcCost"),guide=n("tcGuide");
     const pending=ids.filter(e=>""!==n(e).value.trim()&&!touched[e]);
     if(eff&&price&&dist){const amt=dist/eff,tot=amt*price;pending.includes("tcCost")||put("tcCost",tot);guide.textContent="",
-      f(u(`For ${dist.toLocaleString("en-US")} ${c0.per}`,`$${tot.toFixed(2)}`,`${"gas"===type?"fuel":"energy"} used: ${Number(amt.toFixed(2))}${c0.amount}`)
+      f(u(`For ${dist.toLocaleString("en-US")} ${c0.per}`,`$${tot.toFixed(2)}`,`${"gas"===type?"fuel":"energy"} used: ${Number(amt.toFixed(2))} ${c0.amount}`)
         +r(`Cost per ${c0.per}`,`$${(tot/dist).toFixed(3)}`)+r("gas"===type?"Fuel economy":"Efficiency",`${eff} ${"gas"===type?(("us"===unit)?"mpg":"km/L"):(("us"===unit)?"mi/kWh":"km/kWh")}`)
         +r(`Price per ${c0.amount}`,`$${price.toFixed(2)}`)+r("Round trip",`$${(2*tot).toFixed(2)}`),reset)}
     else if(eff&&price&&cost&&!dist){const d2=cost/price*eff;put("tcDist",d2),guide.textContent="",
       f(u(`With $${cost.toFixed(2)}`,`${Number(d2.toFixed(1)).toLocaleString("en-US")} ${c0.per}`,"of driving range")
-        +r("Amount purchasable",`${Number((cost/price).toFixed(2))}${c0.amount}`)+r(`Cost per ${c0.per}`,`$${(cost/d2).toFixed(3)}`),reset)}
+        +r("Amount purchasable",`${Number((cost/price).toFixed(2))} ${c0.amount}`)+r(`Cost per ${c0.per}`,`$${(cost/d2).toFixed(3)}`),reset)}
     else if(eff&&dist&&cost&&!price){const p2=cost/(dist/eff);put("tcPrice",p2),guide.textContent="",
       f(u(`Price per ${c0.amount}`,`$${p2.toFixed(2)}`)+r("Total cost",`$${cost.toFixed(2)}`)+r("Distance",`${dist.toLocaleString("en-US")} ${c0.per}`),reset)}
     else if(price&&dist&&cost&&!eff){const e2=dist/(cost/price);put("tcEff",e2),guide.textContent="",
