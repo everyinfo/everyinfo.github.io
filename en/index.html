@@ -487,7 +487,7 @@ window.addEventListener('hashchange', function(){
       const c = byUrl[url];
       if(c && c.active && !cards.some(x => x.c.url === url)) cards.push({ c: c, visits: 0 });
     });
-    wrap.innerHTML = cards.map((item, i) => `<a class="popular-card" href="${item.c.url}">${item.visits ? `<div class="rank">${i+1}</div>` : ''}<div class="emoji">${item.c.emoji}</div><h4>${item.c.title}</h4><div class="visits">${item.visits ? 'Views ' + item.visits.toLocaleString() : 'Editor\u2019s pick'}</div></a>`).join('');
+    wrap.innerHTML = cards.map((item, i) => `<a class="popular-card" href="${item.c.url}">${item.visits ? `<div class="rank">${i+1}</div>` : ''}<div class="emoji">${item.c.emoji}</div><h4>${item.c.title}</h4></a>`).join('');
   }
 
   render();

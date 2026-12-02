@@ -353,7 +353,6 @@ function renderPopular(){
       ${item.visits ? `<div class="rank">${i+1}</div>` : ''}
       <div class="emoji">${item.c.emoji}</div>
       <h4>${item.c.title}</h4>
-      <div class="visits">${item.visits ? '방문 ' + item.visits.toLocaleString() + '회' : '기본 추천'}</div>
     `;
     wrap.appendChild(el);
   });
