@@ -165,7 +165,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
-/* ---------- 4. Home-screen install banner (2nd visit and later) ---------- */
+/* ---------- 4. Home-screen install banner (3rd visit and later) ---------- */
 (function () {
   "use strict";
   if (window.__lxPwaBanner) return;
@@ -254,7 +254,7 @@
 
   function maybeShow() {
     if (shown || !document.body) return;
-    if (visits < 2 || dismissed() || standalone()) return;
+    if (visits < 3 || dismissed() || standalone()) return;
     if (!deferred && !isIOS()) return;
     var el = document.getElementById("pwaBanner") || build();
     shown = true;
