@@ -354,3 +354,12 @@ table.gtable tr.hl td{background:rgba(46,92,138,.06)}
   .home-about{padding:18px 18px 16px}
   .hg-card{padding:14px 16px 15px}
 }
+
+/* EN desktop navigation: keep all 7 category links on one line (KO nav and mobile swipe unchanged) */
+@media (min-width:769px){
+  html[lang="en"] .nav-inner{max-width:960px}
+}
+@media (min-width:769px) and (max-width:899px){
+  html[lang="en"] .nav-inner{gap:14px}
+  html[lang="en"] .nav-links{gap:8px;font-size:12.5px}
+}
