@@ -6,7 +6,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 
 - 사이트: https://calclex.com/
 - English: https://calclex.com/en/
-- 한국어 계산기: 85개 · English calculators: 11개
+- 한국어 계산기: 85개 · English calculators: 77개
 - 사이트맵: https://calclex.com/sitemap.xml
 - 실무 가이드: https://calclex.com/guides/ · English: https://calclex.com/en/guides/
 
