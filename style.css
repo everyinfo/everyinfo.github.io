@@ -332,7 +332,7 @@ table.gtable tr.hl td{background:rgba(46,92,138,.06)}
 .hg-title{font-family:var(--sans);font-size:clamp(19px,4.6vw,23px);font-weight:800;letter-spacing:.01em;margin:0;color:var(--ink)}
 .hg-more{flex-shrink:0;font-size:12.5px;font-weight:700;color:var(--indigo);white-space:nowrap}
 .hg-more:hover{text-decoration:underline}
-.hg-sub{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.7}
+.hg-sub{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.7;word-break:keep-all}
 .hg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .hg-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 17px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s,transform .12s,box-shadow .12s}
 .hg-card:hover{border-color:var(--indigo-soft);transform:translateY(-2px);box-shadow:0 12px 24px -18px rgba(15,23,42,.35)}
