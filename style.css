@@ -325,3 +325,32 @@ table.gtable tr.hl td{background:rgba(46,92,138,.06)}
   .popular-card h4{word-break:keep-all;overflow-wrap:break-word;line-height:1.35}
 }
 .fav-toggle{border:none;background:0 0;padding:0;color:var(--gold);font-family:inherit;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;transition:background .12s,transform .12s}.fav-toggle:hover{background:rgba(168,134,47,.14)}.fav-toggle:active{transform:scale(.9)}.fav-toggle.is-fav{color:var(--gold)}.recent-card .fav-toggle{position:absolute;top:4px;right:27px;z-index:2;width:20px;height:20px;font-size:13px;background:transparent}.recent-card .fav-toggle:hover{background:rgba(168,134,47,.18)}.fav-toggle-title{vertical-align:middle;margin-left:8px;font-size:19px;width:26px;height:26px;transform:translateY(-2px)}.fav-toggle-title:hover{background:rgba(168,134,47,.14)}.pwa-banner{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 26px -20px rgba(15,23,42,.5);font-size:12.5px;color:var(--ink-soft)}.pwa-banner.show{display:flex}.pwa-banner-msg{flex:1;min-width:0;line-height:1.4}.pwa-banner-add{flex-shrink:0;border:none;border-radius:999px;background:var(--indigo);color:#F5F7FA;font-family:inherit;font-size:12px;font-weight:700;padding:8px 14px;cursor:pointer}.pwa-banner-add:hover{background:#183350}.pwa-banner-close{flex-shrink:0;width:26px;height:26px;border:none;border-radius:50%;background:var(--line-soft);color:var(--ink-soft);font-size:11px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}.pwa-banner-close:hover{background:var(--line);color:var(--ink)}body.pwa-banner-open{padding-bottom:60px}body.pwa-banner-open .fab-wrap{bottom:74px}
+
+/* 2026-12-02 Home: field guide highlight + CalcLex about, and terms page lists */
+.home-guides,.home-about{max-width:var(--maxw-wide);margin:44px auto 0;padding:0 20px}
+.hg-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.hg-title{font-family:var(--sans);font-size:clamp(19px,4.6vw,23px);font-weight:800;letter-spacing:.01em;margin:0;color:var(--ink)}
+.hg-more{flex-shrink:0;font-size:12.5px;font-weight:700;color:var(--indigo);white-space:nowrap}
+.hg-more:hover{text-decoration:underline}
+.hg-sub{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.7}
+.hg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.hg-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 17px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s,transform .12s,box-shadow .12s}
+.hg-card:hover{border-color:var(--indigo-soft);transform:translateY(-2px);box-shadow:0 12px 24px -18px rgba(15,23,42,.35)}
+.hg-cat{align-self:flex-start;font-size:10.5px;font-weight:700;color:var(--indigo);background:rgba(46,92,138,.08);padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+.hg-name{font-size:15px;font-weight:700;color:var(--ink);line-height:1.45;word-break:keep-all}
+.hg-desc{font-size:12.5px;color:var(--ink-soft);line-height:1.6;word-break:keep-all}
+.home-about{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 22px}
+.ha-title{font-family:var(--sans);font-size:clamp(18px,4.4vw,21px);font-weight:800;margin:0 0 12px;color:var(--ink);letter-spacing:.01em}
+.home-about p{font-size:14px;color:var(--ink-soft);line-height:1.8;margin:0 0 12px;word-break:keep-all}
+.home-about p:last-child{margin-bottom:0}
+.article ol{margin:0 0 14px;padding-left:22px}
+.article ol li{font-size:14px;color:var(--ink-soft);margin-bottom:8px;line-height:1.75}
+@media (max-width:640px){
+  .home-guides,.home-about{padding:0 16px}
+  .hg-grid{grid-template-columns:1fr}
+  .hg-head{flex-wrap:wrap;gap:6px 12px}
+  .hg-more{font-size:12px}
+  .hg-title{font-size:19px}
+  .home-about{padding:18px 18px 16px}
+  .hg-card{padding:14px 16px 15px}
+}
