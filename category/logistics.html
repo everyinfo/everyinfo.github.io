@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>물류 계산기 6종 — CBM·파렛트 적재·컨테이너·부피중량·관세 | CALCLEX</title>
+<meta name="description" content="CBM, 파렛트 적재 수량, 컨테이너 적입, 항공 부피중량, 관세·부가세, 목재 체적까지 수출입 실무 계산 6종.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DV1N9XSV70');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656359093051548" crossorigin="anonymous"></script>
+<meta property="og:site_name" content="CalcLex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="물류 계산기 6종 — CBM·파렛트 적재·컨테이너·부피중량·관세 | CalcLex">
+<meta property="og:description" content="CBM, 파렛트 적재 수량, 컨테이너 적입, 항공 부피중량, 관세·부가세, 목재 체적까지 수출입 실무 계산 6종.">
+<meta property="og:url" content="https://calclex.com/category/logistics.html">
+<meta property="og:image" content="https://calclex.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLex — 실무자의 계산기 사전">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calclex.com/og-image.png">
+<link rel="canonical" href="https://calclex.com/category/logistics.html">
+<link rel="alternate" hreflang="ko" href="https://calclex.com/category/logistics.html">
+<link rel="alternate" hreflang="en" href="https://calclex.com/en/category/logistics.html">
+<link rel="alternate" hreflang="x-default" href="https://calclex.com/category/logistics.html">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<script src="/pwa.js" defer></script>
+<script src="/calculators-data.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <div class="nav-links">
+      <a href="/category/unit-converter.html">단위변환</a>
+      <a href="/category/engineering.html">공학</a>
+      <a href="/category/general.html">일반</a>
+      <a href="/category/everyday.html">일상</a>
+      <a href="/category/finance.html">금융</a>
+      <a href="/category/logistics.html">물류</a>
+      <a href="/guides/">실무 가이드</a>
+    </div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">홈</a> › 물류
+</div>
+
+<div class="hero-text">
+  <span class="cat-tag">물류</span>
+  <h1 class="page-title">물류 계산기</h1>
+  <p class="page-desc">CBM, 파렛트 적재 수량, 컨테이너 적입, 항공 부피중량, 관세·부가세, 목재 체적까지 수출입 실무 계산 6종.</p>
+</div>
+
+<div class="mini-search-wrap">
+  <div class="mini-search">
+    <span class="mini-search-icon">🔍</span>
+    <input type="text" id="siteSearch" placeholder="다른 계산기 검색 (예: 환갑, 연봉, 길이)" autocomplete="off">
+  </div>
+  <div class="mini-search-results" id="siteSearchResults"></div>
+</div>
+<script>
+  (function(){
+    const input=document.getElementById('siteSearch'), results=document.getElementById('siteSearchResults');
+    if(!input) return;
+    input.addEventListener('input',function(){
+      const q=input.value.trim().toLowerCase();
+      if(!q){results.classList.remove('open');results.innerHTML='';return;}
+      const list=(window.CALCULATORS||[]).filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+      results.innerHTML=list.length===0?'<div class="mini-search-empty">일치하는 계산기가 없어요</div>'
+        :list.map(c=>`<a class="mini-search-item" href="${c.url}"><span class="ms-emoji">${c.emoji}</span><span class="ms-text"><span class="ms-title">${c.title}</span><span class="ms-desc">${c.desc}</span></span></a>`).join('');
+      results.classList.add('open');
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.mini-search-wrap'))results.classList.remove('open');});
+  })();
+</script>
+
+<div class="article calc-explain">
+<h2>물류 계산기란</h2>
+<p>수출입 현장에서 매일 쓰는 계산을 모았습니다. CBM(용적), 파렛트 적재 수량과 도면, 컨테이너 적입 수량, 항공·특송 부피중량(C/W), 관세·부가세, 목재 체적(재·보드피트) 6개입니다.</p>
+<p>파렛트와 컨테이너 계산은 규격이 기준입니다. 파렛트는 국가표준 KS T 1002(T11 1,100×1,100 / T12 1,200×1,000)와 ISO 6780, 컨테이너는 20ft·40ft·40ft HC의 실제 내경을 기준으로 계산하며, 적재 방식(블록·교호열·핀휠)에 따라 같은 박스라도 개수가 달라집니다.</p>
+<p>계산값과 실제 적재량이 다른 이유는 대부분 랩핑 두께, 박스 부풀음, 파렛트 변형입니다. 화면의 “현장에서 생기는 오차 요인”에 항목별로 정리해 두었으니, 견적 단계에서는 계산값에서 5~10% 여유를 두는 편이 안전합니다.</p>
+<h2>견적 전에 확인할 순서</h2><ul class="trivia-list"><li>박스 바깥치수(랩 포함)로 계산하세요. 스트레치 필름을 감으면 치수가 3~5mm씩 커져 한 단에 들어가던 박스가 빠집니다.</li><li>파렛트 규격을 먼저 확정하세요. T11(1,100×1,100)과 T12(1,200×1,000)는 같은 박스도 적재 개수가 달라집니다.</li><li>부피중량과 실제 중량 중 큰 값이 운임에 적용됩니다. 항공 6,000㎤/kg, 특송은 5,000㎤/kg 기준이 일반적입니다.</li></ul>
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><p class="q">Q. CBM은 어떻게 계산하나요?</p><p class="a">가로×세로×높이(m)입니다. 400×300×250mm 박스 1개는 0.4×0.3×0.25 = 0.03CBM이고, 100개면 3CBM입니다.</p></div>
+<div class="faq-item"><p class="q">Q. 항공 부피중량과 실제 중량 중 무엇이 적용되나요?</p><p class="a">둘 중 큰 값이 운임적용중량이 됩니다. 항공은 6,000㎤/kg(특송은 5,000㎤/kg) 기준으로 부피중량을 계산합니다.</p></div>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "CBM은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가로×세로×높이(m)입니다. 400×300×250mm 박스 1개는 0.4×0.3×0.25 = 0.03CBM이고, 100개면 3CBM입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "항공 부피중량과 실제 중량 중 무엇이 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "둘 중 큰 값이 운임적용중량이 됩니다. 항공은 6,000㎤/kg(특송은 5,000㎤/kg) 기준으로 부피중량을 계산합니다."
+      }
+    }
+  ]
+}
+</script>
+
+<div class="section-toolbar">
+  <span class="section-label">계산기 6</span>
+</div>
+<div class="calc-grid">
+      <a class="calc-item" href="/calculators/cbm.html"><span class="ci-emoji">📦</span><span class="ci-body"><span class="ci-title">CBM 계산기</span><span class="ci-desc">박스 규격과 수량을 넣으면 총 CBM(용적)과 컨테이너 적재 가능 수량을 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/customs.html"><span class="ci-emoji">🛃</span><span class="ci-body"><span class="ci-title">관세·부가세 계산기</span><span class="ci-desc">해외직구·수입 물품의 예상 관세와 부가세를 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/airweight.html"><span class="ci-emoji">✈️</span><span class="ci-body"><span class="ci-title">부피중량 계산기</span><span class="ci-desc">항공·특송 부피중량과 운임적용중량, 피벗 초과분을 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/container.html"><span class="ci-emoji">🚢</span><span class="ci-body"><span class="ci-title">컨테이너 적입 계산기</span><span class="ci-desc">컨테이너에 파렛트나 박스를 몇 개 실을 수 있는지 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/pallet.html"><span class="ci-emoji">🏗️</span><span class="ci-body"><span class="ci-title">파렛트 적재 계산기</span><span class="ci-desc">파렛트에 박스를 몇 개 쌓을 수 있는지 적재 방식별로 계산하고 도면으로 보여줘요.</span></span></a>
+      <a class="calc-item" href="/calculators/wood.html"><span class="ci-emoji"><svg class="ci-svg" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" role="presentation"><rect x="2" y="6.4" width="16.4" height="11.2" rx="3.4" fill="#B5804F"/><path d="M5 9.3h10.2M5 12h10.2M5 14.7h10.2" stroke="#96613A" stroke-width="1.1" stroke-linecap="round" opacity=".42"/><ellipse cx="18.4" cy="12" rx="4" ry="5.6" fill="#E3B587"/><ellipse cx="18.4" cy="12" rx="2.7" ry="3.8" fill="none" stroke="#B5804F" stroke-width="1.1"/><ellipse cx="18.4" cy="12" rx="1.2" ry="1.8" fill="none" stroke="#C08A5C" stroke-width="1"/></svg></span><span class="ci-body"><span class="ci-title">목재 체적 계산기</span><span class="ci-desc">가로·세로·길이로 목재 부피를 구하고, 재(才)당 단가로 총 금액까지 계산해요.</span></span></a>
+</div>
+
+<div class="gcta-wrap">
+  <p class="gcta-title">📘 관련 실무 가이드</p>
+  <a class="gcta" href="/guides/pallet-standards.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">실무 가이드</span><span class="gcta-n">T11 vs T12 vs 미국 GMA 파렛트 규격 총정리</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/guides/container-cbm.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">실무 가이드</span><span class="gcta-n">20ft·40ft·40HQ 컨테이너 실제 내경과 CBM 오차 줄이는 실무 팁</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/guides/airweight-customs.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">실무 가이드</span><span class="gcta-n">항공 부피무게(CW)와 관부가세 기준 총정리</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/guides/wood-sai-boardfeet.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">실무 가이드</span><span class="gcta-n">목재 사이(재) 계산법과 판재 환산</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+</div>
+
+<footer>
+  <div class="f-brand brand-caps">CalcLex</div>
+  <div class="f-sub">계산기 사전 | 수식 고민 끝, 숫자만 입력하세요</div>
+  <div class="f-links">
+    <a href="/">홈</a><a href="/guides/">실무 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관·면책</a><a href="/en/category/logistics.html">English</a>
+  </div>
+  <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
+</footer>

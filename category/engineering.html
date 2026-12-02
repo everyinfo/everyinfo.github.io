@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>공학 계산기 12종 — 응력·모멘트·토크·펌프·열관류율 | CALCLEX</title>
+<meta name="description" content="재료역학 응력, 단면 1·2차 모멘트, 토크·기어비, 펌프 동력, 배관 유속, 열관류율·결로, 열량·열교환, 이상기체, 전기, 몰농도, 금형 수축률 12종.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DV1N9XSV70');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656359093051548" crossorigin="anonymous"></script>
+<meta property="og:site_name" content="CalcLex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공학 계산기 12종 — 응력·모멘트·토크·펌프·열관류율 | CalcLex">
+<meta property="og:description" content="재료역학 응력, 단면 1·2차 모멘트, 토크·기어비, 펌프 동력, 배관 유속, 열관류율·결로, 열량·열교환, 이상기체, 전기, 몰농도, 금형 수축률 12종.">
+<meta property="og:url" content="https://calclex.com/category/engineering.html">
+<meta property="og:image" content="https://calclex.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLex — 실무자의 계산기 사전">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calclex.com/og-image.png">
+<link rel="canonical" href="https://calclex.com/category/engineering.html">
+<link rel="alternate" hreflang="ko" href="https://calclex.com/category/engineering.html">
+<link rel="alternate" hreflang="en" href="https://calclex.com/en/category/engineering.html">
+<link rel="alternate" hreflang="x-default" href="https://calclex.com/category/engineering.html">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<script src="/pwa.js" defer></script>
+<script src="/calculators-data.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <div class="nav-links">
+      <a href="/category/unit-converter.html">단위변환</a>
+      <a href="/category/engineering.html">공학</a>
+      <a href="/category/general.html">일반</a>
+      <a href="/category/everyday.html">일상</a>
+      <a href="/category/finance.html">금융</a>
+      <a href="/category/logistics.html">물류</a>
+      <a href="/guides/">실무 가이드</a>
+    </div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">홈</a> › 공학
+</div>
+
+<div class="hero-text">
+  <span class="cat-tag">공학</span>
+  <h1 class="page-title">공학 계산기</h1>
+  <p class="page-desc">재료역학 응력, 단면 1·2차 모멘트, 토크·기어비, 펌프 동력, 배관 유속, 열관류율·결로, 열량·열교환, 이상기체, 전기, 몰농도, 금형 수축률 12종.</p>
+</div>
+
+<div class="mini-search-wrap">
+  <div class="mini-search">
+    <span class="mini-search-icon">🔍</span>
+    <input type="text" id="siteSearch" placeholder="다른 계산기 검색 (예: 환갑, 연봉, 길이)" autocomplete="off">
+  </div>
+  <div class="mini-search-results" id="siteSearchResults"></div>
+</div>
+<script>
+  (function(){
+    const input=document.getElementById('siteSearch'), results=document.getElementById('siteSearchResults');
+    if(!input) return;
+    input.addEventListener('input',function(){
+      const q=input.value.trim().toLowerCase();
+      if(!q){results.classList.remove('open');results.innerHTML='';return;}
+      const list=(window.CALCULATORS||[]).filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+      results.innerHTML=list.length===0?'<div class="mini-search-empty">일치하는 계산기가 없어요</div>'
+        :list.map(c=>`<a class="mini-search-item" href="${c.url}"><span class="ms-emoji">${c.emoji}</span><span class="ms-text"><span class="ms-title">${c.title}</span><span class="ms-desc">${c.desc}</span></span></a>`).join('');
+      results.classList.add('open');
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.mini-search-wrap'))results.classList.remove('open');});
+  })();
+</script>
+
+<div class="article calc-explain">
+<h2>공학 계산기란</h2>
+<p>설계 검토에서 반복해서 다시 계산하게 되는 항목만 모았습니다. 보의 굽힘응력과 처짐, 단면 1·2차 모멘트와 단면계수, 토크·동력·회전수 환산, 펌프 축동력과 전동기 용량, 배관 유속과 마찰 손실, 열관류율(U-value)과 결로 판정, 현열·잠열 열량, 이상기체 상태, 옴의 법칙과 전압강하, 몰농도와 희석, 사출 금형 수축률까지 12개입니다.</p>
+<p>각 계산기는 어떤 공식을 썼는지 화면의 “계산 기준”에 적어 두었습니다. 예를 들어 응력 계산기는 σ = F/A에 단위 환산을 붙여 인장·압축·전단·굽힘을 같은 방식으로 처리하고, 토크 계산기는 T = 9550 × P(kW) / N(rpm)을 기준으로 N·m·lbf·ft·kgf·m를 함께 표시합니다.</p>
+<p>현장 값과 계산 값이 어긋나는 이유는 대부분 마찰계수·안전율·재질 편차 같은 가정값 때문입니다. 계산기는 가정값을 화면에 드러내고, 결과를 그대로 쓰기보다 검토 출발점으로 쓰도록 “계산 가정” 항목을 따로 두었습니다.</p>
+<h2>설계 검토에서 자주 놓치는 것</h2><ul class="trivia-list"><li>단위를 먼저 통일하세요. 응력 계산에서 힘은 N, 면적은 ㎟로 넣어야 MPa가 바로 나옵니다. kgf와 mm를 섞으면 9.8배 오차가 납니다.</li><li>가정값(마찰계수·안전율·효율)을 실제 조건으로 바꿔 두 번 계산해 보세요. 계산기는 가정값을 화면에 표시합니다.</li><li>결과는 검토 출발점입니다. 인허가·구조안전처럼 법적 판단이 따르는 계산은 적용 기준(KS·KDS·AISC 등) 원문과 대조하세요.</li></ul>
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><p class="q">Q. 응력 계산기는 어떤 단위를 지원하나요?</p><p class="a">힘은 N·kN·kgf·lbf, 면적은 ㎟·㎠·㎡·in²를 지원하며, 결과는 MPa과 psi로 함께 표시합니다.</p></div>
+<div class="faq-item"><p class="q">Q. 펌프 동력은 어떤 효율을 가정하나요?</p><p class="a">펌프 효율과 전동기 여유율을 직접 입력하도록 되어 있습니다. 기본값은 70%·10%이며 실제 선정에서는 제조사 성능곡선 값으로 바꿔야 합니다.</p></div>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "응력 계산기는 어떤 단위를 지원하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "힘은 N·kN·kgf·lbf, 면적은 ㎟·㎠·㎡·in²를 지원하며, 결과는 MPa과 psi로 함께 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "펌프 동력은 어떤 효율을 가정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "펌프 효율과 전동기 여유율을 직접 입력하도록 되어 있습니다. 기본값은 70%·10%이며 실제 선정에서는 제조사 성능곡선 값으로 바꿔야 합니다."
+      }
+    }
+  ]
+}
+</script>
+
+<div class="section-toolbar">
+  <span class="section-label">계산기 12</span>
+</div>
+<div class="calc-grid">
+      <a class="calc-item" href="/calculators/scicalc.html"><span class="ci-emoji">🔬</span><span class="ci-body"><span class="ci-title">공학용 계산기</span><span class="ci-desc">삼각함수·로그·지수·팩토리얼·조합까지, 공학 계산에 필요한 기능을 모두 담은 계산기예요.</span></span></a>
+      <a class="calc-item" href="/calculators/solution.html"><span class="ci-emoji">🧪</span><span class="ci-body"><span class="ci-title">몰농도·희석 계산기</span><span class="ci-desc">몰농도, 용액 희석(M₁V₁=M₂V₂), ppm 환산을 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/pipe.html"><span class="ci-emoji">🔧</span><span class="ci-body"><span class="ci-title">배관 유량·유속 계산기</span><span class="ci-desc">관경과 유량으로 유속·레이놀즈수·마찰 압력손실을 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/uvalue.html"><span class="ci-emoji">🏠</span><span class="ci-body"><span class="ci-title">열관류율·결로 계산기</span><span class="ci-desc">벽체 구성 층으로 U값과 열손실을 구하고 결로 발생 여부까지 판정해요.</span></span></a>
+      <a class="calc-item" href="/calculators/heat.html"><span class="ci-emoji">🔥</span><span class="ci-body"><span class="ci-title">열량·열교환 계산기</span><span class="ci-desc">현열·잠열 필요 열량과 열교환기 LMTD를 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/stress.html"><span class="ci-emoji">🏗️</span><span class="ci-body"><span class="ci-title">응력 계산기(재료역학)</span><span class="ci-desc">인장·압축·전단·굽힘응력을 힘·면적·단위를 자유롭게 골라 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/gas.html"><span class="ci-emoji">💨</span><span class="ci-body"><span class="ci-title">이상기체 계산기</span><span class="ci-desc">PV=nRT와 보일-샤를 법칙으로 기체 상태를 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/electric.html"><span class="ci-emoji">⚡</span><span class="ci-body"><span class="ci-title">전기 계산기</span><span class="ci-desc">옴의 법칙, 3상 전력·역률, 전선 전압강하를 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/torque.html"><span class="ci-emoji">🔩</span><span class="ci-body"><span class="ci-title">토크·동력·기어비 계산기</span><span class="ci-desc">토크·동력·회전수를 서로 환산하고 기어비까지 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/pump.html"><span class="ci-emoji">⚙️</span><span class="ci-body"><span class="ci-title">펌프 동력 계산기</span><span class="ci-desc">양정과 유량으로 축동력·전동기 용량·비속도를 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/moment.html"><span class="ci-emoji">📐</span><span class="ci-body"><span class="ci-title">단면 1차·2차 모멘트 계산기</span><span class="ci-desc">직사각형·원형·파이프·I형강의 단면2차모멘트와 단면계수를 구하고 굽힘응력·처짐 계산에 활용해요.</span></span></a>
+      <a class="calc-item" href="/calculators/mold.html"><span class="ci-emoji">🏭</span><span class="ci-body"><span class="ci-title">금형 수축률 계산기</span><span class="ci-desc">재질별 예상 수축률로 필요한 금형 치수를 추정해요. HDPE·PP·ABS 등 13종 재질 지원.</span></span></a>
+</div>
+
+<div class="gcta-wrap">
+  <p class="gcta-title">📘 관련 실무 가이드</p>
+  <a class="gcta" href="/guides/mold-shrinkage.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">실무 가이드</span><span class="gcta-n">금형 수축률(‰) 계산 공식과 수지별 참고표</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/guides/uvalue-condensation.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">실무 가이드</span><span class="gcta-n">열관류율(U-value) 계산법과 결로 방지 단열 두께</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/guides/beam-stress-torque.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">실무 가이드</span><span class="gcta-n">보 굽힘응력·단면2차모멘트·토크 기초</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/guides/pipe-flow-pump.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">실무 가이드</span><span class="gcta-n">배관 구경·유속과 펌프 동력 선정 기초</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+</div>
+
+<footer>
+  <div class="f-brand brand-caps">CalcLex</div>
+  <div class="f-sub">계산기 사전 | 수식 고민 끝, 숫자만 입력하세요</div>
+  <div class="f-links">
+    <a href="/">홈</a><a href="/guides/">실무 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관·면책</a><a href="/en/category/engineering.html">English</a>
+  </div>
+  <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
+</footer>

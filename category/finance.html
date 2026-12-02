@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>금융 계산기 3종 — 대출이자·알바비·연봉 실수령액 | CALCLEX</title>
+<meta name="description" content="원리금균등·원금균등·만기일시 상환 비교, 주휴수당 포함 알바비, 4대보험·소득세를 뺀 연봉 실수령액을 계산합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DV1N9XSV70');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656359093051548" crossorigin="anonymous"></script>
+<meta property="og:site_name" content="CalcLex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="금융 계산기 3종 — 대출이자·알바비·연봉 실수령액 | CalcLex">
+<meta property="og:description" content="원리금균등·원금균등·만기일시 상환 비교, 주휴수당 포함 알바비, 4대보험·소득세를 뺀 연봉 실수령액을 계산합니다.">
+<meta property="og:url" content="https://calclex.com/category/finance.html">
+<meta property="og:image" content="https://calclex.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLex — 실무자의 계산기 사전">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calclex.com/og-image.png">
+<link rel="canonical" href="https://calclex.com/category/finance.html">
+<link rel="alternate" hreflang="ko" href="https://calclex.com/category/finance.html">
+<link rel="alternate" hreflang="en" href="https://calclex.com/en/category/finance.html">
+<link rel="alternate" hreflang="x-default" href="https://calclex.com/category/finance.html">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<script src="/pwa.js" defer></script>
+<script src="/calculators-data.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <div class="nav-links">
+      <a href="/category/unit-converter.html">단위변환</a>
+      <a href="/category/engineering.html">공학</a>
+      <a href="/category/general.html">일반</a>
+      <a href="/category/everyday.html">일상</a>
+      <a href="/category/finance.html">금융</a>
+      <a href="/category/logistics.html">물류</a>
+      <a href="/guides/">실무 가이드</a>
+    </div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">홈</a> › 금융
+</div>
+
+<div class="hero-text">
+  <span class="cat-tag">금융</span>
+  <h1 class="page-title">금융 계산기</h1>
+  <p class="page-desc">원리금균등·원금균등·만기일시 상환 비교, 주휴수당 포함 알바비, 4대보험·소득세를 뺀 연봉 실수령액을 계산합니다.</p>
+</div>
+
+<div class="mini-search-wrap">
+  <div class="mini-search">
+    <span class="mini-search-icon">🔍</span>
+    <input type="text" id="siteSearch" placeholder="다른 계산기 검색 (예: 환갑, 연봉, 길이)" autocomplete="off">
+  </div>
+  <div class="mini-search-results" id="siteSearchResults"></div>
+</div>
+<script>
+  (function(){
+    const input=document.getElementById('siteSearch'), results=document.getElementById('siteSearchResults');
+    if(!input) return;
+    input.addEventListener('input',function(){
+      const q=input.value.trim().toLowerCase();
+      if(!q){results.classList.remove('open');results.innerHTML='';return;}
+      const list=(window.CALCULATORS||[]).filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+      results.innerHTML=list.length===0?'<div class="mini-search-empty">일치하는 계산기가 없어요</div>'
+        :list.map(c=>`<a class="mini-search-item" href="${c.url}"><span class="ms-emoji">${c.emoji}</span><span class="ms-text"><span class="ms-title">${c.title}</span><span class="ms-desc">${c.desc}</span></span></a>`).join('');
+      results.classList.add('open');
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.mini-search-wrap'))results.classList.remove('open');});
+  })();
+</script>
+
+<div class="article calc-explain">
+<h2>금융 계산기란</h2>
+<p>월급과 대출처럼 숫자가 바로 통장에 닿는 계산만 담았습니다. 대출이자 계산기(원리금균등·원금균등·만기일시), 알바비 계산기(주휴수당·세전·세후), 연봉 실수령액 계산기(4대보험·소득세) 3개입니다.</p>
+<p>세금과 보험료는 매년 기준이 바뀝니다. 소득세는 국세청 근로소득 간이세액표, 4대보험료는 국민연금공단·국민건강보험공단 고시 요율, 최저임금은 고용노동부 고시를 기준으로 하며, 계산 화면에 적용 연도를 표시합니다.</p>
+<p>계산 결과는 근사값입니다. 부양가족 수, 비과세 항목, 회사별 상여 지급 방식에 따라 실제 공제액이 달라지므로, 급여명세서와 차이가 날 수 있습니다.</p>
+<p>세율과 보험료율은 해마다 바뀌기 때문에 작년 기준으로 계산한 값과 올해 값이 다를 수 있습니다. 계산기는 적용 연도를 결과와 함께 표시하고, 기준이 바뀐 해에는 데이터를 갱신해 같은 입력에도 최신 값을 쓰도록 관리합니다.</p>
+<h2>급여·대출 계산의 전제</h2><ul class="trivia-list"><li>공제액은 부양가족 수, 비과세 식대, 상여 지급 방식에 따라 달라집니다. 계산 결과와 급여명세서 차이는 대부분 이 세 가지입니다.</li><li>보험료율·최저임금·간이세액표는 매년 바뀝니다. 계산 화면에 표시된 적용 연도가 올해인지 확인하세요.</li><li>대출은 총이자와 월 부담이 반대로 움직입니다. 원금균등은 총이자가 적고 초기 납입이 크며, 원리금균등은 매달 같은 금액입니다.</li></ul>
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><p class="q">Q. 연봉 실수령액은 어떤 공제를 포함하나요?</p><p class="a">국민연금·건강보험·장기요양·고용보험과 근로소득세·지방소득세를 포함합니다. 부양가족 수와 비과세 식대는 직접 입력합니다.</p></div>
+<div class="faq-item"><p class="q">Q. 주휴수당은 언제 나오나요?</p><p class="a">1주 소정근로시간이 15시간 이상이고 그 주의 근로를 개근하면 발생합니다. 알바비 계산기는 주별 근무시간을 입력받아 주휴수당 발생 여부를 표시합니다.</p></div>
+<div class="faq-item"><p class="q">Q. 대출 상환 방식은 무엇을 골라야 하나요?</p><p class="a">총 이자가 가장 적은 쪽은 원금균등이지만 초기 월 납입금이 가장 큽니다. 매달 같은 금액을 내고 싶으면 원리금균등, 중도상환을 염두에 두고 이자 부담을 줄이고 싶으면 원금균등이 일반적입니다. 계산기에서 세 방식을 같은 조건으로 나란히 비교할 수 있습니다.</p></div>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "연봉 실수령액은 어떤 공제를 포함하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국민연금·건강보험·장기요양·고용보험과 근로소득세·지방소득세를 포함합니다. 부양가족 수와 비과세 식대는 직접 입력합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 언제 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1주 소정근로시간이 15시간 이상이고 그 주의 근로를 개근하면 발생합니다. 알바비 계산기는 주별 근무시간을 입력받아 주휴수당 발생 여부를 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대출 상환 방식은 무엇을 골라야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총 이자가 가장 적은 쪽은 원금균등이지만 초기 월 납입금이 가장 큽니다. 매달 같은 금액을 내고 싶으면 원리금균등, 중도상환을 염두에 두고 이자 부담을 줄이고 싶으면 원금균등이 일반적입니다. 계산기에서 세 방식을 같은 조건으로 나란히 비교할 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+
+<div class="section-toolbar">
+  <span class="section-label">계산기 3</span>
+</div>
+<div class="calc-grid">
+      <a class="calc-item" href="/calculators/loan.html"><span class="ci-emoji">🏦</span><span class="ci-body"><span class="ci-title">대출이자 계산기</span><span class="ci-desc">원리금균등·원금균등·만기일시 상환의 월 납입금과 총 이자를 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/wage.html"><span class="ci-emoji">💵</span><span class="ci-body"><span class="ci-title">알바비 계산기</span><span class="ci-desc">달력에 근무시간을 입력하면 주휴수당 발생 여부와 세전·세후 급여를 계산해요.</span></span></a>
+      <a class="calc-item" href="/calculators/salary.html"><span class="ci-emoji">💰</span><span class="ci-body"><span class="ci-title">연봉 실수령액 계산기</span><span class="ci-desc">세전 연봉을 넣으면 4대보험·세금을 뺀 실수령액을 계산해요.</span></span></a>
+</div>
+
+<footer>
+  <div class="f-brand brand-caps">CalcLex</div>
+  <div class="f-sub">계산기 사전 | 수식 고민 끝, 숫자만 입력하세요</div>
+  <div class="f-links">
+    <a href="/">홈</a><a href="/guides/">실무 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관·면책</a><a href="/en/category/finance.html">English</a>
+  </div>
+  <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
+</footer>

@@ -57,13 +57,13 @@
   <div class="nav-inner">
     <a href="/en/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
     <div class="nav-links" id="navLinks">
-      <a href="/en/#all" class="active" data-cat="all">All</a>
-      <a href="/en/#Unit%20Converter" data-cat="Unit Converter">Unit Converter</a>
-      <a href="/en/#Engineering" data-cat="Engineering">Engineering</a>
-      <a href="/en/#General" data-cat="General">General</a>
-      <a href="/en/#Everyday" data-cat="Everyday">Everyday</a>
-      <a href="/en/#Finance" data-cat="Finance">Finance</a>
-      <a href="/en/#Logistics" data-cat="Logistics">Logistics</a>
+      <a href="#calcGrid" class="active" data-cat="all">All</a>
+      <a href="#cat-Unit-Converter" data-cat="Unit Converter">Unit Converter</a>
+      <a href="#cat-Engineering" data-cat="Engineering">Engineering</a>
+      <a href="#cat-General" data-cat="General">General</a>
+      <a href="#cat-Everyday" data-cat="Everyday">Everyday</a>
+      <a href="#cat-Finance" data-cat="Finance">Finance</a>
+      <a href="#cat-Logistics" data-cat="Logistics">Logistics</a>
       <a href="/en/guides/">Guides</a>
     </div>
   </div>
@@ -386,8 +386,8 @@
   });
   (function(){
     const catOrder = window.CATEGORY_ORDER || [];
-    navLinks.innerHTML = '<a href="/en/#all" class="active" data-cat="all">All</a>' +
-      catOrder.map(c=>`<a href="/en/#${encodeURIComponent(c)}" data-cat="${c}">${c}</a>`).join('');
+    navLinks.innerHTML = '<a href="#calcGrid" class="active" data-cat="all">All</a>' +
+      catOrder.map(c=>`<a href="#cat-${String(c).replace(/ /g,"-")}" data-cat="${c}">${c}</a>`).join('');
     navLinks.insertAdjacentHTML('beforeend', '<a href="/en/guides/">Guides</a>');
     navLinks.querySelectorAll('a[data-cat]').forEach(a=>{
       a.addEventListener('click', e=>{
@@ -395,7 +395,7 @@
         navLinks.querySelectorAll('a').forEach(x=>x.classList.remove('active'));
         a.classList.add('active');
         currentCat = a.dataset.cat;
-        try{ history.replaceState(null, '', location.pathname + '#' + encodeURIComponent(currentCat)); }catch(err){}
+        try{ history.replaceState(null, '', location.pathname + '#' + (a.dataset.cat === 'all' ? 'calcGrid' : 'cat-' + a.dataset.cat.replace(/ /g, '-'))); }catch(err){}
         render();
       });
     });
@@ -405,7 +405,7 @@
   (function(){
     const h = decodeURIComponent(location.hash.replace('#', ''));
     if(!h) return;
-    const tab = navLinks.querySelector(`a[data-cat="${h}"]`);
+    const tab = navLinks.querySelector(`a[data-cat="${h}"]`) || navLinks.querySelector(`a[href="#${h}"]`);
     if(tab){
       navLinks.querySelectorAll('a').forEach(x=>x.classList.remove('active'));
       tab.classList.add('active');
@@ -446,6 +446,16 @@
     renderHomeSuggest(searchInput.value.trim());
     render();
   });
+
+/* #cat-xxx 로 들어오거나 뒤로/앞으로 가기로 해시가 바뀌면 목록도 함께 바꾼다 */
+window.addEventListener('hashchange', function(){
+  const a = document.querySelector('#navLinks a[href="' + location.hash + '"]');
+  if(!a) return;
+  document.querySelectorAll('#navLinks a').forEach(x=>x.classList.remove('active'));
+  a.classList.add('active');
+  currentCat = a.dataset.cat;
+  render();
+});
   document.addEventListener('click', e=>{ if(!e.target.closest('.home-search-wrap') && homeResults) homeResults.classList.remove('open'); });
 
   // Popular: real local usage first, then a default shortlist so it is never empty.

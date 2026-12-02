@@ -59,15 +59,15 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/index.html" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <a href="/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
     <div class="nav-links" id="navLinks">
-      <a href="/index.html#all" class="active" data-cat="all">전체</a>
-      <a href="/index.html#단위변환" data-cat="단위변환">단위변환</a>
-      <a href="/index.html#공학" data-cat="공학">공학</a>
-      <a href="/index.html#일반" data-cat="일반">일반</a>
-      <a href="/index.html#일상" data-cat="일상">일상</a>
-      <a href="/index.html#금융" data-cat="금융">금융</a>
-      <a href="/index.html#물류" data-cat="물류">물류</a>
+      <a href="#calcGrid" class="active" data-cat="all">전체</a>
+      <a href="#cat-단위변환" data-cat="단위변환">단위변환</a>
+      <a href="#cat-공학" data-cat="공학">공학</a>
+      <a href="#cat-일반" data-cat="일반">일반</a>
+      <a href="#cat-일상" data-cat="일상">일상</a>
+      <a href="#cat-금융" data-cat="금융">금융</a>
+      <a href="#cat-물류" data-cat="물류">물류</a>
       <a href="/guides/">실무 가이드</a>
     </div>
   </div>
@@ -288,7 +288,7 @@
   <div class="f-brand brand-caps">CalcLex</div>
   <div class="f-sub">계산기 사전 | 수식 고민 끝, 숫자만 입력하세요</div>
   <div class="f-links">
-    <a href="/index.html">홈</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관·면책</a><a href="/en/">English</a>
+    <a href="/">홈</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관·면책</a><a href="/en/">English</a>
   </div>
   <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
 </footer>
@@ -563,7 +563,17 @@ document.getElementById('navLinks').addEventListener('click', function(e){
   document.querySelectorAll('.nav-links a').forEach(x=>x.classList.remove('active'));
   a.classList.add('active');
   currentCat = a.dataset.cat;
-  try{ history.replaceState(null, '', location.pathname + '#' + encodeURIComponent(currentCat)); }catch(err){}
+  try{ history.replaceState(null, '', location.pathname + '#' + (a.dataset.cat === 'all' ? 'calcGrid' : 'cat-' + a.dataset.cat.replace(/ /g, '-'))); }catch(err){}
+  render();
+});
+
+/* #cat-xxx 로 들어오거나 뒤로/앞으로 가기로 해시가 바뀌면 목록도 함께 바꾼다 */
+window.addEventListener('hashchange', function(){
+  const a = document.querySelector('#navLinks a[href="' + location.hash + '"]');
+  if(!a) return;
+  document.querySelectorAll('#navLinks a').forEach(x=>x.classList.remove('active'));
+  a.classList.add('active');
+  currentCat = a.dataset.cat;
   render();
 });
 
@@ -639,8 +649,8 @@ document.getElementById('toggleAll').addEventListener('click', function(){
     return (ia<0?99:ia)-(ib<0?99:ib);
   });
   const nav = document.getElementById('navLinks');
-  nav.innerHTML = '<a href="/index.html#all" class="active" data-cat="all">전체</a>'
-    + present.map(cat=>`<a href="/index.html#${encodeURIComponent(cat)}" data-cat="${cat}">${cat}</a>`).join('')
+  nav.innerHTML = '<a href="#calcGrid" class="active" data-cat="all">전체</a>'
+    + present.map(cat=>`<a href="#cat-${cat}" data-cat="${cat}">${cat}</a>`).join('')
     + '<a href="/guides/">실무 가이드</a>';
 })();
 
@@ -648,7 +658,7 @@ document.getElementById('toggleAll').addEventListener('click', function(){
 (function applyHash(){
   const h = decodeURIComponent(location.hash.replace('#',''));
   if(!h) return;
-  const tab = document.querySelector(`#navLinks a[data-cat="${h}"]`);
+  const tab = document.querySelector(`#navLinks a[data-cat="${h}"]`) || document.querySelector(`#navLinks a[href="#${h}"]`);
   if(tab){
     document.querySelectorAll('#navLinks a').forEach(x=>x.classList.remove('active'));
     tab.classList.add('active');

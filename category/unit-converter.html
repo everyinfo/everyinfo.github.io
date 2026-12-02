@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>단위변환 계산기 21종 — 길이·무게·부피·압력·온도 | CALCLEX</title>
+<meta name="description" content="길이, 무게, 넓이·평수, 부피, 온도, 속도, 압력, 에너지, 연비, 혈당, 환율까지 21개 단위를 서로 변환합니다. 국제단위계(SI)와 KS 환산계수 기준.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DV1N9XSV70');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656359093051548" crossorigin="anonymous"></script>
+<meta property="og:site_name" content="CalcLex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="단위변환 계산기 21종 — 길이·무게·부피·압력·온도 | CalcLex">
+<meta property="og:description" content="길이, 무게, 넓이·평수, 부피, 온도, 속도, 압력, 에너지, 연비, 혈당, 환율까지 21개 단위를 서로 변환합니다. 국제단위계(SI)와 KS 환산계수 기준.">
+<meta property="og:url" content="https://calclex.com/category/unit-converter.html">
+<meta property="og:image" content="https://calclex.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLex — 실무자의 계산기 사전">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calclex.com/og-image.png">
+<link rel="canonical" href="https://calclex.com/category/unit-converter.html">
+<link rel="alternate" hreflang="ko" href="https://calclex.com/category/unit-converter.html">
+<link rel="alternate" hreflang="en" href="https://calclex.com/en/category/unit-converter.html">
+<link rel="alternate" hreflang="x-default" href="https://calclex.com/category/unit-converter.html">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<script src="/pwa.js" defer></script>
+<script src="/calculators-data.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <div class="nav-links">
+      <a href="/category/unit-converter.html">단위변환</a>
+      <a href="/category/engineering.html">공학</a>
+      <a href="/category/general.html">일반</a>
+      <a href="/category/everyday.html">일상</a>
+      <a href="/category/finance.html">금융</a>
+      <a href="/category/logistics.html">물류</a>
+      <a href="/guides/">실무 가이드</a>
+    </div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">홈</a> › 단위변환
+</div>
+
+<div class="hero-text">
+  <span class="cat-tag">단위변환</span>
+  <h1 class="page-title">단위변환 계산기</h1>
+  <p class="page-desc">길이, 무게, 넓이·평수, 부피, 온도, 속도, 압력, 에너지, 연비, 혈당, 환율까지 21개 단위를 서로 변환합니다. 국제단위계(SI)와 KS 환산계수 기준.</p>
+</div>
+
+<div class="mini-search-wrap">
+  <div class="mini-search">
+    <span class="mini-search-icon">🔍</span>
+    <input type="text" id="siteSearch" placeholder="다른 계산기 검색 (예: 환갑, 연봉, 길이)" autocomplete="off">
+  </div>
+  <div class="mini-search-results" id="siteSearchResults"></div>
+</div>
+<script>
+  (function(){
+    const input=document.getElementById('siteSearch'), results=document.getElementById('siteSearchResults');
+    if(!input) return;
+    input.addEventListener('input',function(){
+      const q=input.value.trim().toLowerCase();
+      if(!q){results.classList.remove('open');results.innerHTML='';return;}
+      const list=(window.CALCULATORS||[]).filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+      results.innerHTML=list.length===0?'<div class="mini-search-empty">일치하는 계산기가 없어요</div>'
+        :list.map(c=>`<a class="mini-search-item" href="${c.url}"><span class="ms-emoji">${c.emoji}</span><span class="ms-text"><span class="ms-title">${c.title}</span><span class="ms-desc">${c.desc}</span></span></a>`).join('');
+      results.classList.add('open');
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.mini-search-wrap'))results.classList.remove('open');});
+  })();
+</script>
+
+<div class="article calc-explain">
+<h2>단위변환 계산기란</h2>
+<p>cm·mm·inch부터 근·돈·파운드, 갤런·말, psi·kgf/㎠까지 — 일과 생활에서 자주 마주치는 단위를 한 화면에서 서로 바꿉니다. 단위변환 카테고리에는 길이·무게·넓이·부피·온도·속도·압력·에너지·일률·힘·연비·전비·혈당·데이터·요리계량·옷·신발·각도·환율까지 21개 변환기가 있습니다.</p>
+<p>모든 변환은 국제단위계(SI)의 정의값과 한국산업표준(KS)의 환산계수를 기준으로 하며, 1인치 = 25.4mm처럼 정의값이 정해진 항목은 반올림 없이 그 값을 씁니다. 1평 = 3.3058㎡, 1근 = 600g처럼 일상에서 쓰는 단위도 같은 기준으로 맞춰 두었습니다.</p>
+<p>단위를 바꿀 때 가장 많이 틀리는 지점은 값이 아니라 “어느 단위를 뜻하는가”입니다. 갤런은 미국 갤런(3.785L)과 영국 갤런(4.546L)이 다르고, 톤은 1,000kg인 미터톤과 2,000lb인 숏톤이 다릅니다. 각 변환기 아래 “헷갈리기 쉬운 단위 요약”에 이런 차이를 표로 정리해 두었습니다.</p>
+<h2>단위를 바꾸기 전에 확인할 것</h2><ul class="trivia-list"><li>같은 이름의 다른 단위를 먼저 구분하세요. 갤런(미국 3.785L / 영국 4.546L), 톤(미터톤 1,000kg / 숏톤 907kg), 근(600g / 375g)이 대표적입니다.</li><li>계산 결과의 유효숫자를 확인하세요. 1인치 = 25.4mm처럼 정의값인 항목은 소수점 이하가 정확하지만, 평→㎡처럼 관행값인 항목은 반올림이 들어갑니다.</li><li>현장 도면·거래명세서에 쓰는 단위와 화면의 단위가 같은지 마지막에 한 번 더 확인하세요.</li></ul>
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><p class="q">Q. 평과 제곱미터는 어떻게 바꾸나요?</p><p class="a">1평 = 3.3058㎡입니다. 84㎡는 약 25.4평, 59㎡는 약 17.8평입니다. 넓이·평수 변환기에서 두 단위를 오가며 바로 확인할 수 있습니다.</p></div>
+<div class="faq-item"><p class="q">Q. 인치·피트 같은 야드파운드 단위도 정확한가요?</p><p class="a">정의값을 그대로 씁니다. 1인치 = 25.4mm, 1피트 = 304.8mm, 1파운드 = 0.45359237kg으로 1959년 국제협정에서 정해진 값입니다.</p></div>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "평과 제곱미터는 어떻게 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1평 = 3.3058㎡입니다. 84㎡는 약 25.4평, 59㎡는 약 17.8평입니다. 넓이·평수 변환기에서 두 단위를 오가며 바로 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인치·피트 같은 야드파운드 단위도 정확한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정의값을 그대로 씁니다. 1인치 = 25.4mm, 1피트 = 304.8mm, 1파운드 = 0.45359237kg으로 1959년 국제협정에서 정해진 값입니다."
+      }
+    }
+  ]
+}
+</script>
+
+<div class="section-toolbar">
+  <span class="section-label">계산기 21</span>
+</div>
+<div class="calc-grid">
+      <a class="calc-item" href="/calculators/unit-angle.html"><span class="ci-emoji">🧭</span><span class="ci-body"><span class="ci-title">각도 단위 변환</span><span class="ci-desc">도(degree), 라디안, 그라디안 각도 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-length.html"><span class="ci-emoji">📏</span><span class="ci-body"><span class="ci-title">길이 단위 변환</span><span class="ci-desc">mm, cm, m, km부터 인치, 피트, 마일까지 길이 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-area.html"><span class="ci-emoji">📐</span><span class="ci-body"><span class="ci-title">넓이·평수 변환</span><span class="ci-desc">제곱미터, 평, 헥타르, 에이커 등 넓이 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-data.html"><span class="ci-emoji">💾</span><span class="ci-body"><span class="ci-title">데이터 용량 변환</span><span class="ci-desc">bit, byte, KB, MB, GB, TB 데이터 용량 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-weight.html"><span class="ci-emoji">⚖️</span><span class="ci-body"><span class="ci-title">무게 단위 변환</span><span class="ci-desc">g, kg부터 근, 돈, 파운드, 온스까지 무게 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-density.html"><span class="ci-emoji">🧪</span><span class="ci-body"><span class="ci-title">밀도 단위 변환</span><span class="ci-desc">질량 단위와 부피 단위를 각각 골라서 밀도를 자유롭게 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-volume.html"><span class="ci-emoji">🧴</span><span class="ci-body"><span class="ci-title">부피 단위 변환</span><span class="ci-desc">mL, L부터 갤런, 컵, 액량온스까지 부피 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-speed.html"><span class="ci-emoji">🚗</span><span class="ci-body"><span class="ci-title">속도 단위 변환</span><span class="ci-desc">m/s, km/h, mph, 노트 속도 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-time.html"><span class="ci-emoji">⏱️</span><span class="ci-body"><span class="ci-title">시간 단위 변환</span><span class="ci-desc">초, 분, 시간, 일, 주, 년 등 시간 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-shoe.html"><span class="ci-emoji">👟</span><span class="ci-body"><span class="ci-title">신발 사이즈 변환</span><span class="ci-desc">mm 발길이를 US, UK, EU 신발 사이즈로 바로 변환해요. 유아·아동 사이즈도 함께 확인할 수 있어요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-pressure.html"><span class="ci-emoji">🌪️</span><span class="ci-body"><span class="ci-title">압력 단위 변환</span><span class="ci-desc">Pa, kPa, MPa, bar, atm, psi, kgf/㎠, mmHg 압력 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-energy.html"><span class="ci-emoji">🔋</span><span class="ci-body"><span class="ci-title">에너지 단위 변환</span><span class="ci-desc">J, cal, kcal, Wh, kWh, BTU 에너지 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-fuel.html"><span class="ci-emoji">⛽</span><span class="ci-body"><span class="ci-title">연비 단위 변환</span><span class="ci-desc">km/L, L/100km, mpg 연비 단위를 서로 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-temperature.html"><span class="ci-emoji">🌡️</span><span class="ci-body"><span class="ci-title">온도 단위 변환</span><span class="ci-desc">섭씨, 화씨, 켈빈 온도를 서로 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-clothing.html"><span class="ci-emoji">👕</span><span class="ci-body"><span class="ci-title">옷 사이즈 변환</span><span class="ci-desc">한국 옷 사이즈를 US, EU 사이즈로 바로 변환해요. 어린이 사이즈표도 함께 있어요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-cooking.html"><span class="ci-emoji">🥄</span><span class="ci-body"><span class="ci-title">요리계량 변환</span><span class="ci-desc">큰술, 작은술, 종이컵, 계량컵을 mL·L 단위로 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-power.html"><span class="ci-emoji">🏎️</span><span class="ci-body"><span class="ci-title">일률·마력 변환</span><span class="ci-desc">W, kW, 마력(HP), PS 등 일률 단위를 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-ev.html"><span class="ci-emoji">🔌</span><span class="ci-body"><span class="ci-title">전기차 전비 계산기</span><span class="ci-desc">km/kWh, Wh/km, kWh/100km, MPGe 등 전기차 전비 단위를 서로 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-glucose.html"><span class="ci-emoji">🩸</span><span class="ci-body"><span class="ci-title">혈당 단위 변환</span><span class="ci-desc">혈당 수치를 mg/dL과 mmol/L 단위로 바로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-currency.html"><span class="ci-emoji">💱</span><span class="ci-body"><span class="ci-title">환율 계산기</span><span class="ci-desc">원화 기준 달러, 엔, 유로 등 실시간에 가까운 환율로 변환해요.</span></span></a>
+      <a class="calc-item" href="/calculators/unit-force.html"><span class="ci-emoji">💪</span><span class="ci-body"><span class="ci-title">힘 단위 변환</span><span class="ci-desc">N, kgf, lbf, dyne 힘의 단위를 바로 변환해요.</span></span></a>
+</div>
+
+<footer>
+  <div class="f-brand brand-caps">CalcLex</div>
+  <div class="f-sub">계산기 사전 | 수식 고민 끝, 숫자만 입력하세요</div>
+  <div class="f-links">
+    <a href="/">홈</a><a href="/guides/">실무 가이드</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관·면책</a><a href="/en/category/unit-converter.html">English</a>
+  </div>
+  <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
+</footer>

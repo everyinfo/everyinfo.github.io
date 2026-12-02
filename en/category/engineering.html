@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>Engineering Calculators — Stress, Moment, Torque, Pump, U-Value | CALCLEX</title>
+<meta name="description" content="11 engineering calculators: stress, section modulus, torque and gear ratio, pump power, pipe flow, U-value and condensation, heat load, ideal gas, electrical, molarity and mold shrinkage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DV1N9XSV70');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656359093051548" crossorigin="anonymous"></script>
+<meta property="og:site_name" content="CalcLex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Engineering Calculators — Stress, Moment, Torque, Pump, U-Value | CalcLex">
+<meta property="og:description" content="11 engineering calculators: stress, section modulus, torque and gear ratio, pump power, pipe flow, U-value and condensation, heat load, ideal gas, electrical, molarity and mold shrinkage.">
+<meta property="og:url" content="https://calclex.com/en/category/engineering.html">
+<meta property="og:image" content="https://calclex.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLex — A calculator dictionary for everyday work">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calclex.com/og-image.png">
+<link rel="canonical" href="https://calclex.com/en/category/engineering.html">
+<link rel="alternate" hreflang="ko" href="https://calclex.com/category/engineering.html">
+<link rel="alternate" hreflang="en" href="https://calclex.com/en/category/engineering.html">
+<link rel="alternate" hreflang="x-default" href="https://calclex.com/category/engineering.html">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<script src="/pwa.js" defer></script>
+<script src="/en/calculators-data-en.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/en/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <div class="nav-links">
+      <a href="/en/category/unit-converter.html">Unit Converter</a>
+      <a href="/en/category/engineering.html">Engineering</a>
+      <a href="/en/category/general.html">General</a>
+      <a href="/en/category/everyday.html">Everyday</a>
+      <a href="/en/category/finance.html">Finance</a>
+      <a href="/en/category/logistics.html">Logistics</a>
+      <a href="/en/guides/">Guides</a>
+    </div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/en/">Home</a> › Engineering
+</div>
+
+<div class="hero-text">
+  <span class="cat-tag">Engineering</span>
+  <h1 class="page-title">Engineering Calculators</h1>
+  <p class="page-desc">11 engineering calculators: stress, section modulus, torque and gear ratio, pump power, pipe flow, U-value and condensation, heat load, ideal gas, electrical, molarity and mold shrinkage.</p>
+</div>
+
+<div class="mini-search-wrap">
+  <div class="mini-search">
+    <span class="mini-search-icon">🔍</span>
+    <input type="text" id="siteSearch" placeholder="Search calculators (e.g. pallet, salary, length)" autocomplete="off">
+  </div>
+  <div class="mini-search-results" id="siteSearchResults"></div>
+</div>
+<script>
+  (function(){
+    const input=document.getElementById('siteSearch'), results=document.getElementById('siteSearchResults');
+    if(!input) return;
+    input.addEventListener('input',function(){
+      const q=input.value.trim().toLowerCase();
+      if(!q){results.classList.remove('open');results.innerHTML='';return;}
+      const list=(window.CALCULATORS||[]).filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+      results.innerHTML=list.length===0?'<div class="mini-search-empty">No calculator matches that.</div>'
+        :list.map(c=>`<a class="mini-search-item" href="${c.url}"><span class="ms-emoji">${c.emoji}</span><span class="ms-text"><span class="ms-title">${c.title}</span><span class="ms-desc">${c.desc}</span></span></a>`).join('');
+      results.classList.add('open');
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.mini-search-wrap'))results.classList.remove('open');});
+  })();
+</script>
+
+<div class="article calc-explain">
+<h2>What this category covers</h2>
+<p>These are the checks that come back in every design review: bending stress and deflection, first and second moment of area, torque/power/speed conversion, pump shaft power and motor sizing, pipe velocity and friction loss, U-value and condensation risk, sensible and latent heat, ideal gas state, Ohm&#x27;s law and voltage drop, molarity and dilution, and injection-moulding shrinkage. Eleven calculators in one place.</p>
+<p>Each page states the formula it uses under &quot;Calculation basis&quot;. The stress calculator applies σ = F/A with unit conversion so tension, compression, shear and bending are handled the same way; the torque calculator works from T = 9550 × P(kW) / N(rpm) and reports N·m, lbf·ft and kgf·m together.</p>
+<p>Field values rarely match the calculation exactly, and the gap is usually an assumption — friction factor, safety factor, material scatter. The calculators show those assumptions rather than hiding them, so the result is a starting point for review, not a substitution for it.</p>
+<h2>Frequently asked</h2>
+<div class="faq-item"><p class="q">Q. Which units does the stress calculator accept?</p><p class="a">Force in N, kN, kgf or lbf; area in mm², cm², m² or in². Results are shown in MPa and psi.</p></div>
+<div class="faq-item"><p class="q">Q. What efficiency does the pump calculator assume?</p><p class="a">Pump efficiency and motor margin are inputs. The defaults are 70% and 10%; for real selection, use the manufacturer&#x27;s curve.</p></div>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which units does the stress calculator accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Force in N, kN, kgf or lbf; area in mm², cm², m² or in². Results are shown in MPa and psi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What efficiency does the pump calculator assume?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pump efficiency and motor margin are inputs. The defaults are 70% and 10%; for real selection, use the manufacturer's curve."
+      }
+    }
+  ]
+}
+</script>
+
+<div class="section-toolbar">
+  <span class="section-label">calculators 11</span>
+</div>
+<div class="calc-grid">
+      <a class="calc-item" href="/en/calculators/uvalue.html"><span class="ci-emoji">🏠</span><span class="ci-body"><span class="ci-title">U-Value &amp; Condensation Calculator</span><span class="ci-desc">Calculate thermal transmittance (U-value) from a wall assembly, and check for surface condensation risk and insulation code compliance.</span></span></a>
+      <a class="calc-item" href="/en/calculators/pipe.html"><span class="ci-emoji">🔧</span><span class="ci-body"><span class="ci-title">Pipe Flow &amp; Velocity Calculator</span><span class="ci-desc">Calculate pipe flow velocity, Reynolds number, friction loss, and pressure drop from pipe diameter and flow rate.</span></span></a>
+      <a class="calc-item" href="/en/calculators/pump.html"><span class="ci-emoji">⚙️</span><span class="ci-body"><span class="ci-title">Pump Power Calculator</span><span class="ci-desc">Calculate a pump&#x27;s water power and shaft power from flow rate and total head, with standard motor sizing.</span></span></a>
+      <a class="calc-item" href="/en/calculators/torque.html"><span class="ci-emoji">🔩</span><span class="ci-body"><span class="ci-title">Torque &amp; Gear Ratio Calculator</span><span class="ci-desc">Calculate shaft torque from power and rotation speed, with gear reduction output torque.</span></span></a>
+      <a class="calc-item" href="/en/calculators/stress.html"><span class="ci-emoji">🏗️</span><span class="ci-body"><span class="ci-title">Stress Calculator (Mechanics of Materials)</span><span class="ci-desc">Calculate tensile, compressive, shear, or bending stress from load and section data, in your chosen unit.</span></span></a>
+      <a class="calc-item" href="/en/calculators/electric.html"><span class="ci-emoji">⚡</span><span class="ci-body"><span class="ci-title">Electrical Calculator</span><span class="ci-desc">Ohm&#x27;s law, 3-phase power, and voltage drop calculations.</span></span></a>
+      <a class="calc-item" href="/en/calculators/heat.html"><span class="ci-emoji">🔥</span><span class="ci-body"><span class="ci-title">Heat &amp; Heat Exchanger Calculator</span><span class="ci-desc">Sensible heat, latent heat, and heat exchanger LMTD calculations.</span></span></a>
+      <a class="calc-item" href="/en/calculators/solution.html"><span class="ci-emoji">🧪</span><span class="ci-body"><span class="ci-title">Molarity &amp; Dilution Calculator</span><span class="ci-desc">Molarity, dilution (M1V1=M2V2), and ppm conversion calculations.</span></span></a>
+      <a class="calc-item" href="/en/calculators/gas.html"><span class="ci-emoji">💨</span><span class="ci-body"><span class="ci-title">Ideal Gas Law Calculator</span><span class="ci-desc">Solve PV=nRT for pressure, volume, moles, or temperature, plus the Combined Gas Law.</span></span></a>
+      <a class="calc-item" href="/en/calculators/moment.html"><span class="ci-emoji">📐</span><span class="ci-body"><span class="ci-title">Moment of Inertia Calculator</span><span class="ci-desc">Calculate a cross-section&#x27;s moment of inertia, section modulus, and radius of gyration by shape.</span></span></a>
+      <a class="calc-item" href="/en/calculators/mold.html"><span class="ci-emoji">🏭</span><span class="ci-body"><span class="ci-title">Mold Shrinkage Calculator</span><span class="ci-desc">Estimate the required mold dimension based on expected material shrinkage. Supports 13 common materials.</span></span></a>
+</div>
+
+<div class="gcta-wrap">
+  <p class="gcta-title">📘 Related guides</p>
+  <a class="gcta" href="/en/guides/mold-shrinkage.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">Guide</span><span class="gcta-n">Mold Shrinkage (‰): Formula and Resin Reference Table</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/en/guides/uvalue-condensation.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">Guide</span><span class="gcta-n">U-Value Formula and Insulation Thickness Against Condensation</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/en/guides/beam-stress-torque.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">Guide</span><span class="gcta-n">Beam Bending Stress, Second Moment of Area and Torque</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+  <a class="gcta" href="/en/guides/pipe-flow-pump.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">Guide</span><span class="gcta-n">Pipe Size, Velocity and Pump Power Selection</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+</div>
+
+<footer>
+  <div class="f-brand brand-caps">CalcLex</div>
+  <div class="f-sub">Calculator Dictionary | No formulas needed, just enter your numbers</div>
+  <div class="f-links">
+    <a href="/en/">Home</a><a href="/en/guides/">Guides</a><a href="/en/about.html">About</a><a href="/en/contact.html">Contact</a><a href="/en/privacy.html">Privacy Policy</a><a href="/en/terms.html">Terms &amp; Disclaimer</a><a href="/category/engineering.html">한국어</a>
+  </div>
+  <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
+</footer>
+<script src="/en/fab-en.js"></script>
+<script src="/lang-switch.js"></script>
+</body>
+</html>
