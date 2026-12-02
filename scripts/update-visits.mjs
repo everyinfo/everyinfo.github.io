@@ -55,7 +55,7 @@ function updateFile(filePath, viewsMap) {
   let updatedCount = 0;
 
   // 계산기 객체 하나하나({...})를 찾아서 그 안의 url과 visits를 매칭
-  src = src.replace(/\{[^{}]*?url:\s*'([^']+)'[^{}]*?\}/g, (block, url) => {
+  src = src.replace(/\{[^{}]*?url:\s*['"]([^'"]+)['"][^{}]*?\}/g, (block, url) => {
     const views = viewsMap[url] || 0;
     const newBlock = block.replace(/visits:\s*\d+/, `visits: ${views}`);
     if (newBlock !== block) updatedCount++;
