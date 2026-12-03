@@ -919,6 +919,13 @@
 
   /* ---------------- 초기화 ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
+    var hint = $('#srchHint');
+    if (hint) {
+      var n = visibleProducts().length;
+      hint.textContent = IS_EN
+        ? (n + ' products · English or Korean name · spaces do not matter')
+        : ('인기 제품 ' + n + '종 · 한글·영문 모두 OK · 띄어쓰기 몰라도 돼요');
+    }
     renderAll();
     updateIngLinks();
 
