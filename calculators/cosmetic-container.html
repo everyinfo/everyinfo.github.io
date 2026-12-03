@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<!--
+  CalcLex (calclex.com) | Copyright (c) 2026 CalcLex. All rights reserved.
+  Proprietary source code. Unauthorized copying, scraping, redistribution, or AI-assisted reproduction is strictly prohibited.
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>화장품 소분 용기 적합성 계산기 — 공병 재질별 적합·부적합 | CALCLEX</title>
+<meta name="description" content="토너·크림·클렌징오일·선크림·향수를 공병에 담아도 될까요? 제품명(한글·영문)이나 제형을 고르고 공병 재질만 누르면 적합·부적합과 이유, 세척법까지 바로 알려드려요. 화해 랭킹·글로벌 베스트셀러 361종 수록.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/cosmetic.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DV1N9XSV70');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656359093051548" crossorigin="anonymous"></script>
+<script src="/calculators-data.js"></script>
+<script src="/policy-data.js"></script>
+<script src="/metrics.js"></script>
+<script src="/related-sections.js"></script>
+<script src="/recent-calculators.js"></script>
+<meta property="og:site_name" content="CalcLex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="화장품 소분 용기 적합성 계산기 | CalcLex">
+<meta property="og:description" content="제품명과 공병 재질만 고르면 소분해도 되는지, 왜 안 되는지, 쓰면 어떻게 되는지까지 알려드려요.">
+<meta property="og:url" content="https://calclex.com/calculators/cosmetic-container.html">
+<meta property="og:image" content="https://calclex.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLex — 실무자의 계산기 사전">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calclex.com/og-image.png">
+<link rel="canonical" href="https://calclex.com/calculators/cosmetic-container.html">
+<link rel="alternate" hreflang="ko" href="https://calclex.com/calculators/cosmetic-container.html">
+<link rel="alternate" hreflang="en" href="https://calclex.com/en/calculators/cosmetic-container.html">
+<link rel="alternate" hreflang="x-default" href="https://calclex.com/calculators/cosmetic-container.html">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<script src="/pwa.js" defer></script>
+</head>
+<body>
+
+<!-- 재활용 삼각형 마크(직접 그린 SVG) · 유리병 아이콘 : 페이지 어디서나 <use>로 재사용 -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="rec-arrows" viewBox="0 0 48 48">
+    <g fill="currentColor">
+      <path d="M25.8 8.3L36.5 26.8" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"/>
+      <path d="M31.9 29.5L39.9 32.6L41.1 24.2Z"/>
+      <path d="M37.0 34.0L15.6 34.0" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"/>
+      <path d="M15.6 28.7L9.0 34.0L15.6 39.3Z"/>
+      <path d="M9.1 30.9L19.8 12.3" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"/>
+      <path d="M24.4 15.0L23.2 6.5L15.2 9.7Z"/>
+    </g>
+  </symbol>
+  <symbol id="glass-bottle" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+      <rect x="21" y="4.6" width="6" height="5" rx="1.2" fill="currentColor" stroke="none"/>
+      <path d="M24 9.6v6"/>
+      <path d="M17.6 20a5 5 0 0 1 5-5h2.8a5 5 0 0 1 5 5v17.3a4 4 0 0 1-4 4h-4.8a4 4 0 0 1-4-4z"/>
+    </g>
+  </symbol>
+</svg>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <div class="nav-links">
+      <a href="/category/unit-converter.html">단위변환</a>
+      <a href="/category/engineering.html">공학</a>
+      <a href="/category/general.html">일반</a>
+      <a href="/category/everyday.html" class="active">일상</a>
+      <a href="/category/finance.html">금융</a>
+      <a href="/category/logistics.html">물류</a>
+      <a href="/guides/">실무 가이드</a>
+    </div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">홈</a> › <a href="/category/everyday.html">일상</a> › 화장품 소분 용기 적합성 계산기
+</div>
+
+<div class="mini-search-wrap">
+  <div class="mini-search">
+    <span class="mini-search-icon">🔍</span>
+    <input type="text" id="siteSearch" placeholder="다른 계산기 검색 (예: 환갑, 연봉, 길이)" autocomplete="off">
+  </div>
+  <div class="mini-search-results" id="siteSearchResults"></div>
+</div>
+
+<div class="hero-text">
+  <span class="cat-tag">일상</span>
+  <h1 class="page-title">🧴 화장품 소분 용기 적합성 계산기</h1>
+  <p class="page-desc">제품명을 치면 어떤 공병에 담아야 하는지 바로 알려드려요. 갖고 있는 공병 재질을 누르면 왜 안 되는지, 쓰면 실제로 어떻게 되는지까지 짚어드립니다.</p>
+</div>
+
+<div class="calc-card">
+  <div class="card">
+    <button type="button" class="top-reset" id="resetBtn" title="처음부터" aria-label="처음부터">↺</button>
+
+    <!-- ===== 1단계 : 내 화장품 찾기 ===== -->
+    <div class="cintro step-head"><b>1</b> 내 화장품 찾기 <span class="sub">제품명을 치면 바로 추천이 나와요</span></div>
+
+    <div class="search-hero">
+      <label for="prodSearch" class="sr-only">제품명으로 찾기</label>
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input type="text" id="prodSearch" placeholder="제품명으로 찾기 — 아쿠아퍼 · Aquaphor · 설화수 · Sulwhasoo" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="search-clear" id="searchClear" aria-label="지우기">✕</button>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+      <div class="srch-hint">인기 제품 361종 · 한글·영문 모두 OK · 띄어쓰기 몰라도 돼요</div>
+
+      <div class="selected-prod" id="selectedProd" hidden></div>
+
+      <div class="drawer" id="formDrawer">
+        <button type="button" class="drawer-btn" id="formToggle" aria-expanded="false" aria-controls="formPanel">
+          <span class="db-closed">제품을 모르면 <b>제형으로 직접 고르기</b> ▾</span>
+          <span class="db-open">▲ 제형 선택 접기</span>
+        </button>
+        <div class="drawer-panel" id="formPanel" hidden>
+          <p class="form-note">내 제품이 어떤 제형인지 모르겠으면 <b>쓰는 느낌이 비슷한 것</b>을 고르세요. 하나만 누르면 바로 추천이 나와요.</p>
+          <div class="pick-grid form-grid" id="formGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <details class="adv" id="advBox">
+      <summary class="adv-summary">
+        <span class="adv-toggle adv-closed">⚙️ 용량·보관기간 바꾸기 ▾</span>
+        <span class="adv-toggle adv-opened">▲ 고급 입력 접기</span>
+      </summary>
+      <div class="adv-body">
+        <div class="adv-flash" id="advFlash" hidden></div>
+        <div class="cintro small">전성분을 붙여넣으면 에탄올·비타민C·레티놀·아세톤·향료를 자동으로 찾아 판정에 반영해요.</div>
+
+        <div class="ing-tools">
+          <button type="button" class="itool primary" id="pasteBtn">📋 클립보드에서 바로 붙여넣기</button>
+          <button type="button" class="itool" id="googleLinkIng">🔍 구글에서 전성분 가져오기</button>
+        </div>
+        <div class="google-note" id="googleNote" hidden>구글에서 전성분을 복사한 뒤 여기에서 <b>[📋 클립보드에서 바로 붙여넣기]</b>를 눌러주세요.</div>
+        <div class="google-fallback" id="googleFallback" hidden>팝업이 차단되었나요? <a id="googleFallbackLink" href="#" target="_blank" rel="noopener noreferrer">새 탭으로 구글 검색 열기 ↗</a></div>
+        <div class="paste-note" id="pasteNote" hidden></div>
+
+        <textarea id="ingText" rows="4" placeholder="예) 정제수, 변성알코올, 부틸렌글라이콜, 글리세린, 리모넨, 향료 …"></textarea>
+        <div class="detect" id="detect" hidden></div>
+
+        <div class="adv-row">
+          <div class="adv-col">
+            <label for="volInput">소분 용량</label>
+            <div class="vol-wrap">
+              <input id="volInput" type="number" min="1" max="1000" step="1" value="50" inputmode="numeric">
+              <span>mL</span>
+            </div>
+          </div>
+          <div class="adv-col">
+            <label>보관 기간</label>
+            <div class="cseg" id="periodSeg">
+              <button type="button" data-v="short">1주 이내</button>
+              <button type="button" data-v="long" class="on">한 달 이상</button>
+            </div>
+          </div>
+        </div>
+        <div class="adv-col">
+          <label>여행 기내 반입</label>
+          <div class="cseg" id="travelSeg">
+            <button type="button" data-v="no" class="on">아니요</button>
+            <button type="button" data-v="yes">네</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div id="step1Out"></div>
+
+    <!-- ===== 2단계 : 공병 재질 ===== -->
+    <div class="step2" id="step2">
+      <div class="cintro step-head"><b>2</b> 갖고 있는 공병 재질 고르기 <span class="sub">용기 바닥을 뒤집으면 삼각형 화살표 마크가 있어요</span></div>
+
+      <div class="rm-how">
+        <div class="rm-how-row">
+          <span class="rm-how-mark">
+            <svg class="rm-mini" viewBox="0 0 48 48" aria-hidden="true"><use href="#rec-arrows"/><text class="rm-num" x="24" y="31" text-anchor="middle">1</text></svg>
+          </span>
+          <p><b>수입·해외 공병</b> — 삼각형 <b>안의 숫자</b>를 보세요.<span class="rm-map">1 PET · 2 HDPE · 4 LDPE · 5 PP · 6 PS · 7 기타</span></p>
+        </div>
+        <div class="rm-how-row">
+          <span class="rm-how-mark">
+            <svg class="rm-mini" viewBox="0 0 48 48" aria-hidden="true"><use href="#rec-arrows"/></svg>
+            <span class="rm-mini-cap">PP</span>
+          </span>
+          <p><b>한국 제품</b> — 삼각형 <b>아래 영문</b>이 재질 이름이에요.<span class="rm-map">PET · PP · HDPE · LDPE · PS</span></p>
+        </div>
+      </div>
+
+      <div class="pick-grid mat-grid" id="matGrid"></div>
+
+      <button type="button" class="mat-guide-btn" id="guideBtn" aria-expanded="false">숫자를 못 찾겠어요 · 재질 확인 가이드</button>
+      <div class="mat-guide" id="matGuide" hidden>
+        <div class="mg-row"><span class="mg-q">손으로 눌러서 말랑하다</span><span class="mg-a">LDPE · 실리콘</span></div>
+        <div class="mg-row"><span class="mg-q">유리처럼 맑고 딱딱한데 가볍다</span><span class="mg-a">PS · 아크릴 · PET</span></div>
+        <div class="mg-row"><span class="mg-q">반투명하고 뿌옇다</span><span class="mg-a">PP · HDPE</span></div>
+        <div class="mg-row"><span class="mg-q">무겁고 차갑다</span><span class="mg-a">유리</span></div>
+        <div class="mg-note">숫자가 없으면 <b>삼각형 표시가 없는 용기</b>일 수 있어요. 그런 용기는 대부분 PP·PS이고, 화장품 원래 용기(정품 공병)를 그대로 쓰는 게 가장 안전해요.</div>
+      </div>
+    </div>
+
+    <div id="calcResult"></div>
+  </div>
+</div>
+
+<div class="article calc-explain">
+<h2>화장품 소분 용기 계산기란</h2>
+<p>토너나 크림을 여행용 공병에 덜어 담을 때, 어떤 용기는 며칠 만에 뿌옇게 변하거나 바닥이 녹습니다. 이 계산기는 <b>제형(내용물)과 공병 재질</b>을 짝지어 적합·부적합을 판정하고, 왜 그런지와 쓰면 실제로 어떻게 되는지를 알려줍니다.</p>
+<p>화장품 제조사는 새 용기를 정할 때 몇 주씩 실제 제품을 담아 두고 시험합니다. 집에서 소분할 때 그 시험을 할 수는 없으니, 재질별로 알려진 반응을 기준으로 미리 걸러 주는 셈입니다. 제품명은 화해 카테고리 랭킹과 글로벌 베스트셀러를 기준으로 361종을 넣었고, 한글·영문 이름과 줄임말로 모두 찾을 수 있습니다.</p>
+
+<h2>공병 재질, 어디를 보면 알 수 있나요</h2>
+<p>대부분의 플라스틱 용기 바닥에는 <b>재활용 표시</b>(삼각형 화살표)가 있습니다. 삼각형 안의 숫자, 또는 삼각형 아래의 영문으로 재질을 알 수 있어요.</p>
+<div class="code-table-wrap">
+<table class="code-table">
+<thead><tr><th>마크</th><th>재질</th><th>생김새</th><th>대표 용도</th></tr></thead>
+<tbody>
+<tr><td><svg class="rm-tbl" viewBox="0 0 48 48" aria-hidden="true"><use href="#rec-arrows"/><text class="rm-num" x="24" y="31" text-anchor="middle">1</text></svg></td><td>PET</td><td>투명·단단</td><td>생수병, 투명 공병</td></tr>
+<tr><td><svg class="rm-tbl" viewBox="0 0 48 48" aria-hidden="true"><use href="#rec-arrows"/><text class="rm-num" x="24" y="31" text-anchor="middle">2</text></svg></td><td>HDPE</td><td>불투명·단단</td><td>우유통, 흰 로션통</td></tr>
+<tr><td><svg class="rm-tbl" viewBox="0 0 48 48" aria-hidden="true"><use href="#rec-arrows"/><text class="rm-num" x="24" y="31" text-anchor="middle">4</text></svg></td><td>LDPE</td><td>말랑함</td><td>튜브, 안약병</td></tr>
+<tr><td><svg class="rm-tbl" viewBox="0 0 48 48" aria-hidden="true"><use href="#rec-arrows"/><text class="rm-num" x="24" y="31" text-anchor="middle">5</text></svg></td><td>PP</td><td>반투명·뿌연 느낌</td><td>크림통, 펌프, 샤워용기</td></tr>
+<tr><td><svg class="rm-tbl" viewBox="0 0 48 48" aria-hidden="true"><use href="#rec-arrows"/><text class="rm-num" x="24" y="31" text-anchor="middle">6</text></svg></td><td>PS</td><td>유리처럼 맑고 딱딱</td><td>고급 크림통</td></tr>
+<tr><td><svg class="rm-tbl" viewBox="0 0 48 48" aria-hidden="true"><use href="#rec-arrows"/><text class="rm-num" x="24" y="31" text-anchor="middle">7</text></svg></td><td>아크릴·PETG·실리콘 등</td><td>맑고 두꺼움 · 말랑함</td><td>고급 크림통, 실리콘 튜브</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cnote"><b>숫자는 전 세계가 똑같지 않아요.</b> 1~7 번호는 미국·유럽에서 쓰는 공통 표기이고, <b>7번은 "기타"</b>라서 아크릴·PETG·실리콘·폴리카보네이트가 모두 7번입니다. 한국 제품은 숫자 대신 삼각형 아래에 <b>재질 이름(PET·PP)</b>을 적는 경우가 많아요. 3번(PVC)은 화장품 용기로 거의 쓰지 않고, 숫자가 없는 용기도 많습니다. 그럴 때는 위 계산기의 <b>재질 확인 가이드</b>를 눌러 보세요.</p>
+
+<h2>판정 기준</h2>
+<ul class="trivia-list">
+<li><b>🟢 적합</b> — 제형 성분과 재질이 부딪히지 않아요. 그대로 써도 됩니다.</li>
+<li><b>🟡 1주 이내만</b> — 짧게 쓰면 괜찮지만, 한 달을 넘기면 실금·변색·향 손실이 생겨요. 여행용에 알맞습니다.</li>
+<li><b>🔴 절대 비추천</b> — 재질이 녹거나 갈라지고, 내용물이 새거나 성분이 용출될 수 있어요.</li>
+</ul>
+<p>판정은 <b>내용물의 성분</b>(에탄올·오일·향료·아세톤·계면활성제)과 <b>재질의 내화학성</b>을 짝지어 계산합니다. 같은 크림이라도 향료가 강하면 판정이 달라져요. 산성 성분(AHA·BHA·비타민C)은 판정과 별도로 <b>금속 스프링 주의</b> 안내를 함께 보여줍니다.</p>
+
+<h2>적합 판정 예시</h2>
+<div class="example-box">
+<p><b>예시: 마녀공장 퓨어 클렌징 오일 200mL를 투명 공병(PET)에 30mL 소분</b></p>
+<ul>
+<li>클렌징 오일 × PET → <b>🟢 적합</b>. 오일 자체는 PET가 잘 견뎌요(식용유도 PET병에 담아요). 다만 향료가 강한 제품이면 오래 두었을 때 안쪽이 뿌옇게 될 수 있어요.</li>
+<li>같은 오일 × <b>고급 크림통(PS·아크릴)</b> → <b>🔴 절대 비추천</b>. 오일과 리모넨이 PS를 녹여 바닥이 끈적해지고, 아크릴에는 실금이 번져요.</li>
+<li>예상 충진 중량: 30mL × 0.91 = <b>약 27g</b> (오일은 물보다 가벼워요)</li>
+<li>기내 반입: 100mL 이하라 1L 지퍼백에 넣으면 통과됩니다.</li>
+</ul>
+</div>
+
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><p class="q">Q. 다이소 공병은 대부분 무슨 재질인가요?</p><p class="a">투명한 생수병 모양은 PET, 뿌연 펌프·스프레이 용기는 PP가 많아요. 같은 매장에서 팔아도 제품마다 다르니 바닥 숫자를 확인하는 게 가장 확실합니다.</p></div>
+<div class="faq-item"><p class="q">Q. 용기를 씻어서 다시 쓰면 안 되나요?</p><p class="a">같은 제품을 계속 담는 건 괜찮지만, 다른 제형으로 바꿀 때는 잘 씻어도 남은 향료·오일이 새 내용물과 섞여 문제를 만들 수 있어요. 특히 향수·클렌징오일 용기를 토너용으로 돌려 쓰는 건 피하세요.</p></div>
+<div class="faq-item"><p class="q">Q. 아크릴 크림통은 예쁜데 왜 안 되나요?</p><p class="a">아크릴은 크림에는 아주 잘 맞아요. 문제는 알코올과 에센셜오일이에요. 에탄올이 든 토너나 향수를 담으면 며칠 만에 표면에 실금이 번집니다.</p></div>
+
+<h2>알아두면 좋은 이야기</h2>
+<ul class="trivia-list">
+<li>플라스틱 용기는 <b>내용물이 담긴 채로</b> 시험해야 정확해요. 빈 용기에 물만 넣어 봐서는 오일·향료의 공격을 알 수 없습니다.</li>
+<li>제조사가 몇 주씩 시험하는 이유는 <b>응력 균열</b>이 늦게 나타나기 때문이에요. 뚜껑을 조이는 목 부분과 바닥 모서리부터 갈라집니다.</li>
+<li>향수는 에탄올이 60~80%라 <b>용기뿐 아니라 분사구 패킹</b>까지 알코올을 견뎌야 해요. 시중 스프레이 캡을 그대로 쓰는 게 안전한 이유입니다.</li>
+<li>비타민C·레티놀은 빛에 약해서 <b>갈색 유리</b>가 정답이에요. 투명 용기에 담으면 며칠 만에 누렇게 변합니다.</li>
+<li>선스틱·멀티밤 같은 <b>고체 스틱</b>은 녹여서 옮기면 왁스 결정이 깨져 제형이 무너져요. 본품 그대로 들고 다니는 편이 안전합니다.</li>
+</ul>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "다이소 공병은 대부분 무슨 재질인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "투명한 생수병 모양은 PET, 뿌연 펌프·스프레이 용기는 PP가 많아요. 바닥 숫자를 확인하는 게 가장 확실합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "아크릴 크림통은 예쁜데 왜 안 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아크릴은 크림에는 잘 맞지만 알코올과 에센셜오일에 약합니다. 에탄올이 든 토너나 향수를 담으면 며칠 만에 표면에 실금이 번집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "선스틱을 녹여서 공병에 담아도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "권하지 않습니다. 고체 왁스 구조가 다시 굳으면서 결정이 깨져 발림성과 차단력이 달라집니다. 선스틱은 본품 그대로 쓰는 편이 안전합니다." }
+    }
+  ]
+}
+</script>
+
+<div class="ad-slot"><!-- Ad Slot --></div>
+
+<div id="relatedSections"></div>
+
+<div id="fullCategoryList"></div>
+
+<footer>
+  <div class="f-brand brand-caps">CalcLex</div>
+  <div class="f-sub">계산기 사전 | 수식 고민 끝, 숫자만 입력하세요</div>
+  <div class="f-links">
+    <a href="/">홈</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관·면책</a><a href="/en/calculators/cosmetic-container.html">English</a>
+  </div>
+  <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
+</footer>
+
+<script src="/cosmetic-data.js"></script>
+<script src="/cosmetic.js"></script>
+<script>
+  renderRelatedSections('/calculators/cosmetic-container.html');
+  recordRecentCalculator('/calculators/cosmetic-container.html');
+  (function(){
+    const input=document.getElementById('siteSearch'), results=document.getElementById('siteSearchResults');
+    if(!input) return;
+    input.addEventListener('input',function(){
+      const q=input.value.trim().toLowerCase();
+      if(!q){results.classList.remove('open');results.innerHTML='';return;}
+      const list=(window.CALCULATORS||[]).filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+      results.innerHTML=list.length===0?'<div class="mini-search-empty">일치하는 계산기가 없어요</div>'
+        :list.map(c=>`<a class="mini-search-item ${c.active?'':'disabled'}" href="${c.active?c.url:'#'}"><span class="ms-emoji">${c.emoji}</span><span class="ms-text"><span class="ms-title">${c.title}${c.active?'':' <em>(준비 중)</em>'}</span><span class="ms-desc">${c.desc}</span></span></a>`).join('');
+      results.classList.add('open');
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.mini-search-wrap'))results.classList.remove('open');});
+  })();
+</script>
+<script src="/fab.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/input-enhance.js"></script>
+<script src="/full-category-list.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 
 - 사이트: https://calclex.com/
 - English: https://calclex.com/en/
-- 한국어 계산기: 85개 · English calculators: 77개
+- 한국어 계산기: 86개 · English calculators: 78개
 - 사이트맵: https://calclex.com/sitemap.xml
 - 실무 가이드: https://calclex.com/guides/ · English: https://calclex.com/en/guides/
 
@@ -104,7 +104,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 - [내신 등급 계산기](https://calclex.com/calculators/grade.html): 석차를 넣으면 9등급제 기준 등급을 계산해요.
 - [수능 표준점수 계산기](https://calclex.com/calculators/suneung.html): 원점수와 평균·표준편차로 표준점수를 근사 계산해요.
 
-### 일상 (10)
+### 일상 (11)
 
 - [D-Day 계산기](https://calclex.com/calculators/dday.html): 목표 날짜까지 며칠 남았는지 D-Day로 계산해요.
 - [날짜 사이 일수 계산기](https://calclex.com/calculators/datediff.html): 두 날짜 사이가 며칠인지, 평일·주말은 며칠인지 계산해요.
@@ -116,6 +116,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 - [금액 한글 변환기](https://calclex.com/calculators/krwword.html): 숫자 금액을 계약서용 한글 표기로 바꿔줘요.
 - [더치페이 계산기](https://calclex.com/calculators/dutch.html): 총 금액을 인원수로 나눠 1인당 낼 금액을 계산해요.
 - [부가세 계산기](https://calclex.com/calculators/vat.html): 공급가액과 부가세, 합계 금액을 서로 변환해요.
+- [화장품 소분 용기 적합성 계산기](https://calclex.com/calculators/cosmetic-container.html): 토너·크림·클렌징오일·선크림·향수를 공병에 담아도 되는지, 재질별 적합·부적합과 이유를 알려드려요. 화해 랭킹·글로벌 베스트셀러 361종 수록.
 
 ### 금융 (3)
 
@@ -147,6 +148,10 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 - [Ideal Gas Law Calculator](https://calclex.com/en/calculators/gas.html): Solve PV=nRT for pressure, volume, moles, or temperature, plus the Combined Gas Law.
 - [Moment of Inertia Calculator](https://calclex.com/en/calculators/moment.html): Calculate a cross-section's moment of inertia, section modulus, and radius of gyration by shape.
 - [Mold Shrinkage Calculator](https://calclex.com/en/calculators/mold.html): Estimate the required mold dimension based on expected material shrinkage. Supports 13 common materials.
+
+### Everyday (1)
+
+- [Cosmetic Container Compatibility Calculator](https://calclex.com/en/calculators/cosmetic-container.html): Check whether a toner, cream, cleansing oil, sunscreen or perfume can be decanted into a travel bottle, by resin code (1–7), with the reason and the cleanup.
 
 ## 실무 가이드
 
