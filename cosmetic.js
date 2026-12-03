@@ -162,7 +162,7 @@
         if (t === 'retinol' || t === 'photo') p.photo = true;
         if (t === 'essential') p.essential = true;
         if (t === 'alcohol') p.ethanol = p.ethanol === 'low' ? 'mid' : p.ethanol;
-        if (t === 'acid') { p.acid = true; p.photo = true; }
+        if (t === 'acid') p.acid = true;   /* 산성은 판정이 아니라 별도 안내로만 반영 */
         if (t === 'surfactant') p.surfactant = true;
       });
     }
