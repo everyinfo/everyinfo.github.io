@@ -468,6 +468,15 @@
         '<div class="v-line">' + vline + '</div>' +
         '</div>';
 
+      /* 핵심 증상 화인 — 해당되는 증상을 빠짐없이 그림으로 */
+      if (window.COSMETIC_PICTO) {
+        var hazList = window.COSMETIC_PICTO.symptoms({
+          subs: subs, level: worst.level, heat: !!worst.heat,
+          acid: !!p.acid, stick: !!(prod && prod.stick)
+        });
+        html += window.COSMETIC_PICTO.html(hazList);
+      }
+
       if (prod && prod.stick) html += stickNote();
       if (p.acid) html += acidNote();
 
