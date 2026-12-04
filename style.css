@@ -371,3 +371,15 @@ table.gtable tr.hl td{background:rgba(46,92,138,.06)}
   .calc-toolbar:has(#lgCopyText) .ctool{flex:1 1 calc(50% - 4px);padding:11px 6px}
   .calc-toolbar:has(#lgCopyText) .ctool.primary{flex:1 1 100%}
 }
+
+/* 컨테이너 계산기 — 프리셋 규격 + 내부 치수 통합 (container-preset-dims.js) */
+.ctp .ctp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ctp .ctp-head label{margin:0}
+.ctp-reset{border:0;background:none;padding:0;margin:0;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--indigo);cursor:pointer;white-space:nowrap;line-height:1.5;border-bottom:1px dotted rgba(46,92,138,.55)}
+.ctp-reset:hover{color:#183350}
+.ctp-reset[disabled]{color:var(--ink-faint);border-bottom-color:transparent;cursor:default}
+
+/* 본문 규격표가 좁은 화면에서 페이지 전체를 밀어내지 않도록 표 안에서만 가로 스크롤 */
+@media (max-width:600px){
+  .calc-explain .unit-confuse-table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
