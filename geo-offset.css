@@ -11,7 +11,7 @@
 .geo-stage{display:grid;gap:8px 10px;background:#FBFCFD;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;margin:12px auto 0;max-width:430px}
 
 /* 피타고라스: 빗변 c(위 왼쪽) · 높이 a(오른쪽) · 밑변 b(아래) */
-.geo-pyth{grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"c a" "fig a" "b b";align-items:center}
+.geo-pyth{grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"c ." "fig a" "b b";align-items:center}
 .geo-pyth .geo-chip[data-k="c"]{grid-area:c;justify-self:start}
 .geo-pyth .geo-chip[data-k="a"]{grid-area:a;align-self:center;justify-self:stretch}
 .geo-pyth .geo-chip[data-k="b"]{grid-area:b;justify-self:center}
@@ -30,11 +30,11 @@
 
 .geo-chip{display:flex;flex-direction:column;gap:1px;width:100%;max-width:128px;min-width:0;background:#fff;border:1.5px solid #CBD5E1;border-radius:12px;padding:5px 9px 4px;transition:border-color .15s,background .15s,box-shadow .15s}
 .geo-chip-lab{font-size:10.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
-.geo-chip-in{display:flex;align-items:baseline;gap:1px;min-width:0}
+.geo-chip-in{display:flex;align-items:center;gap:1px;min-width:0}
 .geo-chip input{flex:1 1 auto;width:100%;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);padding:0;line-height:1.35}
 .geo-chip input::placeholder{color:#B8C2CF;font-weight:700}
 .geo-chip:focus-within{border-color:var(--indigo-soft);box-shadow:0 0 0 3px rgba(31,60,99,.10)}
-.geo-unit{font-size:11px;font-weight:800;color:var(--ink-faint);flex-shrink:0}
+.geo-unit{font-size:10.5px;font-weight:800;color:var(--ink-faint);flex-shrink:0;line-height:1;position:relative;top:1px}
 .geo-chip.calc{background:#EEF4FF;border-color:#9DB8E8}
 .geo-chip.calc .geo-chip-lab{color:#3E6293}
 .geo-chip.calc input{color:#1E3A6D}
