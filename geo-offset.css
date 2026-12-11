@@ -8,7 +8,7 @@
 .geo-title{font-size:13.5px;font-weight:800;color:var(--indigo);line-height:1.5;word-break:keep-all}
 .geo-sub{font-size:11.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5;word-break:keep-all}
 
-.geo-stage{display:grid;gap:8px 10px;background:#FBFCFD;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;margin-top:12px}
+.geo-stage{display:grid;gap:8px 10px;background:#FBFCFD;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;margin:12px auto 0;max-width:430px}
 
 /* 피타고라스: 빗변 c(위 왼쪽) · 높이 a(오른쪽) · 밑변 b(아래) */
 .geo-pyth{grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"c a" "fig a" "b b";align-items:center}
