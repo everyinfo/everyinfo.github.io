@@ -157,10 +157,10 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 
 CalcLex 계산기와 같은 수치로 정리한 실무·학습 가이드입니다. 계산식과 기준, 예시를 본문에 담아 AI 검색·인용의 근거로 쓸 수 있습니다.
 
-- [실무 가이드 전체 목록](https://calclex.com/guides/): 파렛트·컨테이너 CBM·금형 수축률·단열·소금물·항공 부피무게·목재·보·배관·약수까지 10편 목록
+- [실무 가이드 전체 목록](https://calclex.com/guides/): 파렛트·컨테이너 CBM·금형 수축률·단열·소금물·항공 부피무게·목재·보·배관·약수·골판지 압축강도까지 11편 목록
 - [All practical guides](https://calclex.com/en/guides/): Ten guides on pallets, CBM, mold shrinkage, insulation, saltwater, chargeable weight, lumber, beams, pipes and GCD
 
-### 한국어 실무 가이드 (10)
+### 한국어 실무 가이드 (11)
 
 - [T11 vs T12 vs 미국 GMA 파렛트 규격 총정리](https://calclex.com/guides/pallet-standards.html): T11·T12·GMA·EUR1 파렛트 치수와 같은 박스의 적재 개수, 컨테이너 바닥 적입 매수를 비교합니다.
 - [20ft·40ft·40HQ 컨테이너 실제 내경과 CBM 오차 줄이는 실무 팁](https://calclex.com/guides/container-cbm.html): 20ft·40ft·40HQ 실제 내경과 이론 CBM, 40HQ와 40DV의 차이, LCL 운임톤 계산을 정리합니다.
@@ -172,6 +172,7 @@ CalcLex 계산기와 같은 수치로 정리한 실무·학습 가이드입니�
 - [보 굽힘응력·단면2차모멘트·토크 기초](https://calclex.com/guides/beam-stress-torque.html): 힘·응력·모멘트의 구분, 단면2차모멘트 I=bh³/12, 허용응력과 안전율, 토크·회전수·동력 관계를 정리합니다.
 - [배관 구경·유속과 펌프 동력 선정 기초](https://calclex.com/guides/pipe-flow-pump.html): 호칭경과 실제 내경의 차이, Q=Av에서 관경 2배가 유속 1/4이 되는 원리, 레이놀즈수와 펌프 동력 선정을 정리합니다.
 - [약수·최대공약수·최소공배수와 도형 넓이·부피 총정리](https://calclex.com/guides/gcd-lcm-shapes.html): 최대공약수·최소공배수를 문장제에서 구분하는 법과 원의 넓이·원주, 뿔의 ÷3, cm²·cm³ 혼동을 정리합니다.
+- [골판지 상자 압축강도와 적재 단수](https://calclex.com/guides/corrugated-box-compression.html): 켈리커트(맥키)식 BCT 계산, 두께·ECT의 영향, 습도·기간 보정과 유통조건별 안전계수로 창고·해상 적재 단수를 구하는 법을 정리합니다.
 
 ### English guides (10)
 

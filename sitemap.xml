@@ -127,6 +127,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calclex.com/guides/gcd-lcm-shapes.html"/>
   </url>
   <url>
+    <loc>https://calclex.com/guides/corrugated-box-compression.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://calclex.com/guides/corrugated-box-compression.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calclex.com/guides/corrugated-box-compression.html"/>
+  </url>
+  <url>
     <loc>https://calclex.com/en/guides/pallet-standards.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
