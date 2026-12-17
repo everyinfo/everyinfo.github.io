@@ -445,7 +445,8 @@
     /* --- 1단계 : 추천 용기 (용기 형태를 제목으로, 재질은 설명·표에서) --- */
     var recs = recommendedFor(p, null);
     var recTop = recs.length ? recs[0].key : null;
-    var recRest = recs.slice(1, 3).map(function (r) { return matT(r.key).name; });
+    var recKeys = recs.slice(0, 3).map(function (r) { return r.key; });
+    var recRest = recKeys.slice(1);
 
     html += basisBar();
     html += '<div class="step-kicker">' + u('step1Tag') + '</div>';
@@ -456,7 +457,7 @@
       html += '<p class="hero-desc">' + u('stickNote') + '</p>';
     } else if (recTop) {
       var recList = '<strong>' + matGloss(recTop) + '</strong>' +
-        (recRest.length ? ', ' + recRest.map(esc).join(', ') : '');
+        (recRest.length ? ', ' + recRest.map(function (k) { return matGloss(k); }).join(', ') : '');
       html += '<p class="hero-desc">' + u(recRest.length ? 'heroDesc' : 'heroDescOne', { list: recList }) + '</p>';
     } else {
       html += '<p class="hero-desc">' + u('heroDescNone') + '</p>';
@@ -468,8 +469,9 @@
     if (isStick) {
       matVal = esc(u('stickDispense'));
     } else if (recTop) {
-      matVal = '<span class="spec-line">' + matGloss(recTop, true) + '</span>' +
-        (recRest.length ? '<span class="spec-line">' + recRest.map(esc).join(' · ') + '</span>' : '');
+      matVal = recKeys.map(function (k, i) {
+        return '<span class="spec-line">' + matGloss(k, i === 0) + '</span>';
+      }).join('');
     } else {
       matVal = '—';
     }
