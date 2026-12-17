@@ -13,6 +13,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<style>
+  /* Display face for step titles and the hero title only */
+  @font-face {
+    font-family: 'GmarketSansBold';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  }
+</style>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/cosmetic.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
@@ -108,7 +118,7 @@
   <div class="card">
     <button type="button" class="top-reset" id="resetBtn" title="Start over" aria-label="Start over">↺</button>
 
-    <div class="cintro step-head"><b>1</b> Find your product <span class="sub">Type a name for an instant recommendation</span></div>
+    <div class="cintro step-head">Find your product <span class="sub">Type a name for an instant recommendation</span></div>
 
     <div class="search-hero">
       <label for="prodSearch" class="sr-only">Search by product</label>
@@ -183,7 +193,7 @@
     <div id="step1Out"></div>
 
     <div class="step2" id="step2">
-      <div class="cintro step-head"><b>2</b> Pick your container material <span class="sub">Turn the container over — the recycling mark is on the bottom</span></div>
+      <div class="cintro step-head">Pick your container material <span class="sub">Turn the container over — the recycling mark is on the bottom</span></div>
 
       <div class="rm-how">
         <div class="rm-how-row">

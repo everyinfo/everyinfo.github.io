@@ -37,11 +37,16 @@
     guideNote: '숫자가 없으면 <b>삼각형 표시가 없는 용기</b>일 수 있어요. 그런 용기는 대부분 PP·PS이고, 화장품 원래 용기(정품 공병)를 그대로 쓰는 게 가장 안전해요.',
     selectedClear: '선택 해제',
     basis: '적용 기준', basisForm: '제형을 직접 골랐어요', basisIng: '+ 직접 붙여넣은 전성분',
-    step1Tag: '1단계 · 추천', step2Tag: '2단계 · 판정',
-    capDecant: ' 소분', noRec: '추천 재질 없음', pickAmong: '{names} 중에서 고르세요',
-    rsMat: '추천 재질', rsDisp: '추천 토출구', rsWeight: '예상 충진 중량',
-    matCta: '내 공병, 써도 될까? 아래에서 재질 고르기',
+    step1Tag: '1단계 · 추천 용기', step2Tag: '2단계 · 내 공병 판정',
+    capDecant: ' 소분용',
+    heroDesc: '용기 재질은 {list} 중에서 고르세요.',
+    heroDescOne: '용기 재질은 {list} 하나면 충분해요.',
+    heroDescNone: '이 제형은 원래 용기(정품 공병)를 그대로 쓰는 게 가장 안전해요.',
+    stickVessel: '스틱 원용기',
+    rsMat: '추천 용기 재질', rsDisp: '추천 토출구', rsWeight: '예상 충진 중량',
+    matCta: '내 공병 재질 확인하기 ↓',
     vGreenLine: '큰 문제는 없어요. 아래 주의점만 확인하세요.',
+    vYellowLine: '1주일 안에 쓰면 괜찮아요. 한 달을 넘기면 용기가 상할 수 있어요.',
     vRedHard: '쓰면 내용물이 새거나 용기가 갈라져요. 다른 재질로 바꾸세요.',
     vRedSoft: '한 달 넘게 두면 서서히 상해요. 길게 쓸 거라면 다른 재질로 바꾸세요.',
     mixedNote: '이 버튼은 재질이 두 가지예요. 어느 쪽인지 모르면 <b>두 판정 중 나쁜 쪽</b>을 기준으로 보세요.',
@@ -116,6 +121,31 @@
     var f = FORMULATIONS[k];
     if (IS_EN && EXT.formulations && EXT.formulations[k]) return EXT.formulations[k];
     return { label: f.label, desc: f.desc, form: f.dispense.form, short: (KO_UI.formShort[k] || ''), note: f.dispense.note };
+  }
+  /* 히어로 큰 제목 = 용기 형태 (재질 이름을 붙이지 않아 'PP 크림' 같은 표기가 나오지 않음) */
+  function formVessel(k) {
+    var f = FORMULATIONS[k];
+    if (!f || !f.vessel) return '';
+    return IS_EN ? (f.vessel.en || f.vessel.ko) : f.vessel.ko;
+  }
+  /* 재질 약어 옆에 붙는 플라스틱 번호·성상 */
+  var MAT_GLOSS = {
+    pet: { ko: '플라스틱 1번·투명', en: 'Plastic #1 · clear' },
+    hdpe: { ko: '플라스틱 2번·불투명', en: 'Plastic #2 · opaque' },
+    ldpe: { ko: '플라스틱 4번·말랑한', en: 'Plastic #4 · squeezable' },
+    pp: { ko: '플라스틱 5번·반투명', en: 'Plastic #5 · translucent' },
+    ps: { ko: '플라스틱 6번', en: 'Plastic #6' },
+    acrylic: { ko: '플라스틱 7번', en: 'Plastic #7' },
+    petg: { ko: '플라스틱 7번', en: 'Plastic #7' },
+    silicone: { ko: '플라스틱 7번', en: 'Plastic #7' }
+  };
+  function matGloss(k, muted) {
+    var name = esc(matT(k).name);
+    var g = MAT_GLOSS[k];
+    if (!g) return name;
+    var note = esc(IS_EN ? g.en : g.ko);
+    if (muted) return '<b>' + name + '</b> <span class="muted">(' + note + ')</span>';
+    return name + ' (' + note + ')';
   }
   function matT(k) {
     var m = MATERIALS[k];
@@ -352,21 +382,24 @@
     });
   }
 
-  /* ---------------- 적용 기준 배지 ---------------- */
-  function basisBadge() {
+  /* ---------------- 적용 기준 (한 줄) ---------------- */
+  function basisBar() {
     var prod = productById(state.product);
     var name = prod ? prodLabel(prod) : (state.form ? formT(state.form).label : '');
     if (!name) return '';
+    var hasIng = !!(state.ing && state.ing.trim());
     var sub = prod
       ? (IS_EN ? '' : (prod.en ? '<span class="basis-sub">' + esc(prod.en) + '</span>' : ''))
       : '<span class="basis-sub">' + u('basisForm') + '</span>';
-    var hasIng = !!(state.ing && state.ing.trim());
-    return '<div class="basis">' +
-      '<span class="basis-k">' + u('basis') + '</span>' +
-      '<span class="basis-main"><span class="basis-line"><b>' + esc(name) + '</b>' +
-      (hasIng ? '<span class="basis-tag">' + u('basisIng') + '</span>' : '') +
-      '</span>' + sub + '</span>' +
-      '</div>';
+    return '<div class="basis-bar">' +
+      '<span class="basis-label">' + u('basis') + '</span>' +
+      '<span class="basis-value">' + esc(name) + sub +
+      (hasIng ? '<span class="basis-sub">' + u('basisIng') + '</span>' : '') +
+      '</span></div>';
+  }
+
+  function specRow(k, v) {
+    return '<div class="spec-row"><span class="spec-k">' + k + '</span><span class="spec-v">' + v + '</span></div>';
   }
 
   function stickNote() {
@@ -379,11 +412,9 @@
   }
 
   /* ---------------- 렌더: 결과 ---------------- */
-  function matCta() {
-    return '<button type="button" class="mat-cta" id="matCtaBtn">' +
-      '<span class="mc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5v12M6.5 11.5l5.5 5.5 5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-      '<span class="mc-txt"><b>' + u('matCta') + '</b></span>' +
-      '</button>';
+  /* 하단 CTA — 꽉 찬 남색 버튼 하나 (노란 배너 대신) */
+  function renderCta() {
+    return '<button type="button" class="cta-btn" id="matCtaBtn">' + u('matCta') + '</button>';
   }
 
   function renderResult() {
@@ -408,28 +439,47 @@
 
     var f = FORMULATIONS[state.form], ft = formT(state.form);
     var prod0 = productById(state.product);
+    var isStick = !!(prod0 && prod0.stick);
     var html = '';
 
-    /* --- 1단계 --- */
+    /* --- 1단계 : 추천 용기 (용기 형태를 제목으로, 재질은 설명·표에서) --- */
     var recs = recommendedFor(p, null);
-    var recNames = recs.slice(0, 3).map(function (r) { return matT(r.key).name; });
-    var best = recs.length ? matT(recs[0].key) : null;
+    var recTop = recs.length ? recs[0].key : null;
+    var recRest = recs.slice(1, 3).map(function (r) { return matT(r.key).name; });
 
-    html += basisBadge();
-    if (prod0 && prod0.stick) html += stickNote();
-    html += '<div class="step-block">';
-    html += '<div class="step-tag">' + u('step1Tag') + '</div>';
-    html += '<div class="rs-hero">' +
-      '<div class="cap">' + f.emoji + ' ' + ft.label + u('capDecant') + '</div>' +
-      '<div class="big">' + (prod0 && prod0.stick ? u('stickDispense') : (best ? best.name + ' ' + ft.short : u('noRec'))) + '</div>' +
-      '<div class="sub">' + (recNames.length ? u('pickAmong', { names: recNames.join(' · ') }) : '') + '</div>' +
-      '</div>';
-    html += '<div class="rs-row"><span class="k">' + u('rsMat') + '</span><span class="v">' + (recNames.join(' · ') || '—') + '</span></div>';
-    html += '<div class="rs-row"><span class="k">' + u('rsDisp') + '</span><span class="v">' + (prod0 && prod0.stick ? u('stickDispense') : ft.form) + '</span></div>';
-    html += '<div class="rs-row"><span class="k">' + u('rsWeight') + '</span><span class="v">' + state.volume + 'mL ≈ ' + Math.round(state.volume * f.density) + 'g</span></div>';
+    html += basisBar();
+    html += '<div class="step-kicker">' + u('step1Tag') + '</div>';
+    html += '<div class="hero-block">';
+    html += '<div class="hero-cap">' + f.emoji + ' ' + ft.label + u('capDecant') + '</div>';
+    html += '<h2 class="hero-title">' + esc(isStick ? u('stickVessel') : formVessel(state.form)) + '</h2>';
+    if (isStick) {
+      html += '<p class="hero-desc">' + u('stickNote') + '</p>';
+    } else if (recTop) {
+      var recList = '<strong>' + matGloss(recTop) + '</strong>' +
+        (recRest.length ? ', ' + recRest.map(esc).join(', ') : '');
+      html += '<p class="hero-desc">' + u(recRest.length ? 'heroDesc' : 'heroDescOne', { list: recList }) + '</p>';
+    } else {
+      html += '<p class="hero-desc">' + u('heroDescNone') + '</p>';
+    }
     html += '</div>';
+
+    html += '<div class="spec-list">';
+    var matVal;
+    if (isStick) {
+      matVal = esc(u('stickDispense'));
+    } else if (recTop) {
+      matVal = '<span class="spec-line">' + matGloss(recTop, true) + '</span>' +
+        (recRest.length ? '<span class="spec-line">' + recRest.map(esc).join(' · ') + '</span>' : '');
+    } else {
+      matVal = '—';
+    }
+    html += specRow(u('rsMat'), matVal);
+    html += specRow(u('rsDisp'), esc(isStick ? u('stickDispense') : ft.form));
+    html += specRow(u('rsWeight'), state.volume + 'mL ≈ ' + Math.round(state.volume * f.density) + 'g');
+    html += '</div>';
+
     html += acidNote();
-    html += matCta();
+    html += renderCta();
 
     out1.innerHTML = html;
     out1.style.display = 'block';
@@ -440,33 +490,30 @@
         if (s2) s2.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
-    html = state.mat ? basisBadge() : '';
 
-    /* --- 2단계 --- */
+    html = '';
+
+    /* --- 2단계 : 내 공병 판정 --- */
     if (state.mat) {
       var opt = materialByOption(state.mat);
       var subs = opt.members.map(function (k) { return judge(k, p, state.period); });
       var worst = subs.slice().sort(function (a, b) { return b.rating - a.rating; })[0];
       var meta = LEVEL_META[worst.level];
-      var vline = (worst.level === 'green' && worst.reasons.length)
-        ? u('vGreenLine')
-        : (worst.level === 'red'
-          ? (worst.rating >= 4 ? u('vRedHard') : u('vRedSoft'))
-          : LEVEL_META[worst.level].grade);
+      var vline = worst.level === 'red'
+        ? (worst.rating >= 4 ? u('vRedHard') : u('vRedSoft'))
+        : (worst.level === 'yellow' ? u('vYellowLine') : u('vGreenLine'));
       var shortJudge = subs.slice().map(function (k) { return judge(k.mat, p, 'short'); })
         .sort(function (a, b) { return b.rating - a.rating; })[0];
       var titleName = opt.members.map(function (k) { return matT(k).name; }).join('·');
       var prod = productById(state.product);
       var target = prod ? prodLabel(prod) : ft.label;
 
-      html += '<div class="step-block verdict-wrap">';
-      html += '<div class="step-tag">' + u('step2Tag') + '</div>';
-      html += '<div class="verdict v-' + worst.level + '">' +
-        '<div class="v-head"><span class="v-icon">' + meta.icon + '</span><span class="v-grade">' + meta.grade + '</span></div>' +
-        '<div class="v-title">' + titleName + ' × ' + esc(target) + '</div>' +
+      html += '<div class="step-kicker">' + u('step2Tag') + '</div>';
+      html += '<div class="verdict-head v-' + worst.level + '">' +
+        '<span class="v-icon">' + meta.icon + '</span><span class="v-grade">' + meta.grade + '</span></div>' +
+        '<h3 class="v-title">' + esc(titleName) + ' × ' + esc(target) + '</h3>' +
         (prod ? '<div class="v-cat">' + f.emoji + ' ' + ft.label + '</div>' : '') +
-        '<div class="v-line">' + vline + '</div>' +
-        '</div>';
+        '<p class="v-line">' + vline + '</p>';
 
       /* 핵심 증상 화인 — 해당되는 증상을 빠짐없이 그림으로 */
       if (window.COSMETIC_PICTO) {
@@ -481,9 +528,9 @@
       if (p.acid) html += acidNote();
 
       if (opt.members.length > 1) {
-        html += '<div class="sub-judge">' + subs.map(function (s) {
+        html += '<div class="judge-list">' + subs.map(function (s) {
           var mm = LEVEL_META[s.level];
-          return '<div class="sj-row"><span class="sj-k">' + matT(s.mat).name + '</span><span class="sj-v s-' + s.level + '">' + mm.icon + ' ' + mm.grade + '</span></div>';
+          return '<div class="judge-row"><span class="judge-k">' + matT(s.mat).name + '</span><span class="judge-v s-' + s.level + '">' + mm.icon + ' ' + mm.grade + '</span></div>';
         }).join('') + '</div>';
         html += '<div class="cnote">' + u('mixedNote') + '</div>';
       }
@@ -521,14 +568,16 @@
       var alts = recommendedFor(p, opt.members[0]).slice(0, 2);
       if (alts.length && worst.level !== 'green') {
         html += '<div class="alt-head">' + u('altHead') + '</div><div class="chips">' +
-          alts.map(function (a) { return '<span class="chip alt">' + matT(a.key).name + '</span>'; }).join('') + '</div>';
+          alts.map(function (a) { return '<span class="chip alt">' + matGloss(a.key) + '</span>'; }).join('') + '</div>';
       }
 
-      html += '<div class="bonus">';
       var travel = travelInfo();
-      html += '<div class="rs-row"><span class="k">' + u('travelKey') + '</span><span class="v ' + (travel.ok ? '' : 'bad') + '">' + travel.text + '</span></div>';
-      html += '</div>';
-      html += '<div class="clean-box"><b>' + u('cleanHead') + '</b><p>' + matT(opt.members[0]).clean + '</p></div>';
+      html += '<div class="spec-list">' +
+        specRow(u('travelKey'), '<span class="' + (travel.ok ? '' : 'bad') + '">' + travel.text + '</span>') +
+        '</div>';
+
+      html += '<div class="info-block"><div class="info-k">' + u('cleanHead') + '</div>' +
+        '<p class="info-t">' + matT(opt.members[0]).clean + '</p></div>';
 
       if (opt.members[0] === 'pet' || opt.members[0] === 'acrylic' || opt.members[0] === 'petg') {
         html += '<div class="cnote warn">' + u('noAlcWipe') + '</div>';
@@ -545,7 +594,6 @@
         '<button type="button" class="ctool" id="printBtn">' + u('printBtn') + '</button>' +
         '<button type="button" class="ctool" id="resetBtn2">' + u('resetBtn') + '</button>' +
         '</div>';
-      html += '</div>';
     }
 
     if (html) {

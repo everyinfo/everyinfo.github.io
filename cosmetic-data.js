@@ -10,54 +10,63 @@ const FORMULATIONS = {
   toner: {
     key: 'toner', label: '물처럼 흐르는 스킨·토너', emoji: '💧', desc: '묽어서 흘러내림 · 물 90% 이상',
     density: 1.00,
+    vessel: { ko: '가는 목 토너병', en: 'Narrow-Neck Toner Bottle' },
     profile: { water: true, ethanol: 'low', oil: 'none', surfactant: false, photo: false, heat: 0 },
     dispense: { form: '펌프형 · 스포이드', short: '펌프', note: '미스트는 눈·기침 자극이 있고, 넓은 크림자는 손가락으로 찍어 쓰다 보면 세균이 옮아요.' }
   },
   cream: {
     key: 'cream', label: '꾸덕한 수분·탄력 크림', emoji: '🧴', desc: '손가락으로 덜어 쓰는 · 물+오일 15~30%',
     density: 0.97,
+    vessel: { ko: '넓은 입구 크림통', en: 'Wide-Mouth Cream Jar' },
     profile: { water: true, ethanol: 'none', oil: 'mid', surfactant: false, photo: false, heat: 0 },
     dispense: { form: '넓은 입구 크림통 + 스패출러', short: '크림통', note: '손가락으로 덜어 쓰면 세균이 들어가요. 스패출러나 에어리스 펌프를 쓰세요.' }
   },
   serum: {
     key: 'serum', label: '고기능성 세럼 (비타민C·레티놀)', emoji: '💉', desc: '빛·공기에 약한 성분 · 물처럼 흐르거나 살짝 끈적',
     density: 1.02,
+    vessel: { ko: '갈색 스포이드병', en: 'Amber Dropper Bottle' },
     profile: { water: true, ethanol: 'low', oil: 'low', surfactant: false, photo: true, heat: 0 },
     dispense: { form: '갈색 유리 스포이드 · 에어리스 펌프', short: '스포이드', note: '비타민C·레티놀은 빛과 공기에 약해요. 스포이드를 뽑았다 넣을 때 공기가 들어가는 것도 영향이 있어요.' }
   },
   oil: {
     key: 'oil', label: '미끈한 클렌징·아로마 오일', emoji: '🫒', desc: '오일 70% 이상 · 물과 안 섞임',
     density: 0.91,
+    vessel: { ko: '넓은 입구 펌프병', en: 'Wide-Mouth Pump Bottle' },
     profile: { water: false, ethanol: 'none', oil: 'high', surfactant: false, photo: false, heat: 0 },
     dispense: { form: '펌프형 · 스크류 캡(넓은 입구)', short: '펌프', note: '오일은 점도가 있어 스포이드가 잘 안 빨려요. 넓은 입구에 그대로 붓는 게 편해요.' }
   },
   sun: {
     key: 'sun', label: '선크림 (자외선차단)', emoji: '☀️', desc: '에탄올+오일 · 열에 약함',
     density: 1.05,
+    vessel: { ko: '넓은 노즐 튜브', en: 'Wide-Nozzle Tube' },
     profile: { water: true, ethanol: 'mid', oil: 'mid', surfactant: false, photo: true, heat: 0 },
     dispense: { form: '튜브(넓은 노즐) · 에어리스 펌프', short: '튜브', note: '선크림은 열에 약해요. 차 안이나 욕실 난방기 옆에 두지 마세요.' }
   },
   perfume: {
     key: 'perfume', label: '향수·고에탄올 미스트', emoji: '🌸', desc: '에탄올 60~80% · 향료 강함',
     density: 0.85,
+    vessel: { ko: '미스트 스프레이병', en: 'Mist Spray Bottle' },
     profile: { water: false, ethanol: 'high', oil: 'low', essential: true, surfactant: false, photo: false, heat: 0 },
     dispense: { form: '미스트 스프레이 (유리 · PET)', short: '미스트', note: '분사구 패킹까지 알코올을 견뎌야 해요. 시중 스프레이 캡을 그대로 쓰는 게 안전해요.' }
   },
   wash: {
     key: 'wash', label: '바디로션·샴푸·워시', emoji: '🧼', desc: '물+계면활성제 · 거품·미끌미끌',
     density: 1.01,
+    vessel: { ko: '대용량 펌프병', en: 'Large Pump Bottle' },
     profile: { water: true, ethanol: 'none', oil: 'low', surfactant: true, photo: false, heat: 0 },
     dispense: { form: '펌프형 (대용량)', short: '펌프', note: '욕실에서 쓰면 물이 들어가요. 펌프 입구에 물이 고이지 않는 형태가 좋아요.' }
   },
   balm: {
     key: 'balm', label: '꾸덕한 밤·연고 (아쿠아퍼 같은)', emoji: '🕯️', desc: '오일·왁스 100% · 데우지 않기',
     density: 0.88,
+    vessel: { ko: '넓은 입구 연고통', en: 'Wide-Mouth Ointment Jar' },
     profile: { water: false, ethanol: 'none', oil: 'high', surfactant: false, photo: false, heat: 60 },
     dispense: { form: '넓은 입구 크림통 + 스패출러 · 오인트먼트 튜브', short: '크림통', note: '데워서 붓지 마세요. 식힌 뒤 스패출러로 눌러 담으면 용기를 상하게 하지 않아요.' }
   },
   remover: {
     key: 'remover', label: '아세톤 리무버', emoji: '💅', desc: '아세톤 50~100% · 잘 녹임',
     density: 0.79,
+    vessel: { ko: '넓은 입구 스크류병', en: 'Wide-Mouth Screw Bottle' },
     profile: { water: false, ethanol: 'none', oil: 'none', surfactant: false, photo: false, heat: 0, acetone: true },
     dispense: { form: '병 + 스크류 캡 (넓은 입구)', short: '스크류 병', note: '아세톤은 증발이 빨라요. 펌프는 내부 개스킷을 녹일 수 있어 뚜껑형이 안전해요.' }
   }
