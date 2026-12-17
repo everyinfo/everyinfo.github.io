@@ -572,7 +572,10 @@ document.getElementById('navLinks').addEventListener('click', function(e){
 
 /* #cat-xxx 로 들어오거나 뒤로/앞으로 가기로 해시가 바뀌면 목록도 함께 바꾼다 */
 window.addEventListener('hashchange', function(){
-  const a = document.querySelector('#navLinks a[href="' + location.hash + '"]');
+  // 한글 카테고리 해시(#cat-공학 등)는 location.hash가 퍼센트 인코딩으로 오므로 풀어서 찾는다
+  let h = location.hash;
+  try{ h = decodeURIComponent(h); }catch(err){}
+  const a = document.querySelector('#navLinks a[href="' + h + '"]');
   if(!a) return;
   document.querySelectorAll('#navLinks a').forEach(x=>x.classList.remove('active'));
   a.classList.add('active');
