@@ -147,6 +147,12 @@
     if (muted) return '<b>' + name + '</b> <span class="muted">(' + note + ')</span>';
     return name + ' (' + note + ')';
   }
+  /* 문장 안에 들어가는 재질 이름: 영문은 두문자(PET·PP)가 아닌 말만 소문자로 */
+  function listName(k) {
+    var s = matGloss(k);
+    if (!IS_EN) return s;
+    return s.replace(/^([A-Z])(?=[a-z])/, function (c) { return c.toLowerCase(); });
+  }
   function matT(k) {
     var m = MATERIALS[k];
     if (IS_EN && EXT.materials && EXT.materials[k]) return EXT.materials[k];
@@ -456,8 +462,8 @@
     if (isStick) {
       html += '<p class="hero-desc">' + u('stickNote') + '</p>';
     } else if (recTop) {
-      var recList = '<strong>' + matGloss(recTop) + '</strong>' +
-        (recRest.length ? ', ' + recRest.map(function (k) { return matGloss(k); }).join(', ') : '');
+      var recList = '<strong>' + listName(recTop) + '</strong>' +
+        (recRest.length ? ', ' + recRest.map(listName).join(', ') : '');
       html += '<p class="hero-desc">' + u(recRest.length ? 'heroDesc' : 'heroDescOne', { list: recList }) + '</p>';
     } else {
       html += '<p class="hero-desc">' + u('heroDescNone') + '</p>';
