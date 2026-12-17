@@ -92,6 +92,16 @@
   })();
 </script>
 
+<div class="section-toolbar" style="max-width:720px;margin:22px auto 0;padding:0 20px;">
+  <span class="section-label">🔬 Scientific calculator — calculate right away</span>
+</div>
+<div class="calc-card">
+  <div class="card">
+    <div id="calcBody"></div>
+    <div id="calcResult"></div>
+  </div>
+</div>
+
 <div class="article calc-explain">
 <h2>What this category covers</h2>
 <p>These are the checks that come back in every design review: bending stress and deflection, first and second moment of area, torque/power/speed conversion, pump shaft power and motor sizing, pipe velocity and friction loss, U-value and condensation risk, sensible and latent heat, ideal gas state, Ohm&#x27;s law and voltage drop, molarity and dilution, and injection-moulding shrinkage. Eleven calculators in one place.</p>
@@ -177,6 +187,15 @@
   </div>
   <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
 </footer>
+<script src="/sci-calc-en.js"></script>
+<script>
+  initSciCalc();
+  // Readers landing on a category page should not get the on-screen keyboard on load
+  setTimeout(function(){
+    var el = document.getElementById('sciExpr');
+    if(el && document.activeElement === el) el.blur();
+  }, 150);
+</script>
 <script src="/en/fab-en.js"></script>
 <script src="/lang-switch.js"></script>
 </body>

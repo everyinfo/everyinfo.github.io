@@ -337,6 +337,8 @@
     resultLabel.textContent = searching ? `Search: "${currentQuery}"` : (isAll ? 'All Calculators' : currentCat);
     catDescLine.style.display = (!isAll && !searching && window.CATEGORY_DESC && window.CATEGORY_DESC[currentCat]) ? 'block' : 'none';
     if(catDescLine.style.display==='block') catDescLine.textContent = window.CATEGORY_DESC[currentCat];
+    // Engineering tab puts the home widget straight into scientific mode
+    if(typeof window.applyHomeCalcCategory === 'function') window.applyHomeCalcCategory(currentCat === 'Engineering');
 
     let filtered = CALCULATORS.filter(c=>{
       const catMatch = isAll || c.cat === currentCat;
@@ -502,10 +504,14 @@ window.addEventListener('hashchange', function(){
 // Home calculator widget: Basic/Scientific tabs, remembers last choice
 (function(){
   const KEY = 'homeCalcMode';
-  let mode = 'basic';
-  try{ mode = localStorage.getItem(KEY) || 'basic'; }catch(e){}
+  let userMode = 'basic';
+  try{ userMode = localStorage.getItem(KEY) || 'basic'; }catch(e){}
+  let mode = null;               // mode currently painted
+  let forced = false;            // true while a category tab decides the mode
+  const tabs = document.querySelector('#homeCalcWidget .hcw-tabs');
 
   function paint(m){
+    mode = m;
     document.getElementById('hcwBasicTab').classList.toggle('on', m==='basic');
     document.getElementById('hcwEngTab').classList.toggle('on', m==='eng');
     const body = document.getElementById('calcBody');
@@ -513,13 +519,30 @@ window.addEventListener('hashchange', function(){
     if(m === 'basic' && typeof initBasicCalc === 'function') initBasicCalc('calcBody');
     else if(m === 'eng' && typeof initSciCalc === 'function') initSciCalc();
   }
-  document.getElementById('hcwBasicTab').addEventListener('click', ()=>{
-    mode='basic'; try{ localStorage.setItem(KEY, mode); }catch(e){} paint(mode);
-  });
-  document.getElementById('hcwEngTab').addEventListener('click', ()=>{
-    mode='eng'; try{ localStorage.setItem(KEY, mode); }catch(e){} paint(mode);
-  });
-  paint(mode);
+  function choose(m){
+    forced = false;
+    userMode = m;
+    try{ localStorage.setItem(KEY, m); }catch(e){}
+    if(mode !== m) paint(m);
+  }
+  // Top category tab decides the widget mode: Engineering pins the scientific calculator, other tabs go back to the visitor's own choice.
+  window.applyHomeCalcCategory = function(forceEng){
+    if(tabs) tabs.style.display = forceEng ? 'none' : '';
+    if(forceEng){
+      forced = true;
+      if(mode !== 'eng') paint('eng');
+    } else if(forced){
+      forced = false;
+      if(mode !== userMode) paint(userMode);
+    }
+  };
+  document.getElementById('hcwBasicTab').addEventListener('click', ()=>choose('basic'));
+  document.getElementById('hcwEngTab').addEventListener('click', ()=>choose('eng'));
+  paint(userMode);
+  // render() runs before this widget is defined, so re-apply the tab state once here (e.g. /en/#cat-Engineering)
+  const activeTab = document.querySelector('#navLinks a.active');
+  const activeCat = (activeTab && activeTab.dataset) ? activeTab.dataset.cat : 'all';
+  window.applyHomeCalcCategory(activeCat === 'Engineering');
 })();
 </script>
 <script src="/en/fab-en.js"></script>

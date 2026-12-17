@@ -435,7 +435,10 @@ function render(){
   document.getElementById('homeHero').style.display = (isAll && !searching) ? '' : 'none';
   document.getElementById('popularSection').style.display = (isAll && !searching) ? '' : 'none';
   const hcw = document.getElementById('homeCalcWidget');
-  if(hcw) hcw.style.display = (isAll && !searching) ? '' : 'none';
+  // '전체' 탭에서는 기존처럼 보여 주고, '공학' 탭에서는 공학용 계산기 모드로 바로 띄운다
+  const hcwShown = !searching && (isAll || currentCat === '공학');
+  if(hcw) hcw.style.display = hcwShown ? '' : 'none';
+  if(hcwShown && typeof window.applyHomeCalcCategory === 'function') window.applyHomeCalcCategory(currentCat === '공학');
   document.getElementById('recentSection').style.display = (isAll && !searching) ? '' : 'none';
 
   // 특정 카테고리 선택 시 소개 문구 표시
@@ -669,10 +672,14 @@ document.getElementById('toggleAll').addEventListener('click', function(){
 // 홈 상단 계산기 위젯: 기본/공학 탭, 마지막 선택을 기억함 (처음 방문자는 '기본'이 기본값)
 (function(){
   const KEY = 'homeCalcMode';
-  let mode = 'basic';
-  try{ mode = localStorage.getItem(KEY) || 'basic'; }catch(e){}
+  let userMode = 'basic';
+  try{ userMode = localStorage.getItem(KEY) || 'basic'; }catch(e){}
+  let mode = null;               // 지금 화면에 그려져 있는 모드
+  let forced = false;            // 카테고리 탭이 모드를 정하고 있는 중인지
+  const tabs = document.querySelector('#homeCalcWidget .hcw-tabs');
 
   function paint(m){
+    mode = m;
     document.getElementById('hcwBasicTab').classList.toggle('on', m==='basic');
     document.getElementById('hcwEngTab').classList.toggle('on', m==='eng');
     const body = document.getElementById('calcBody');
@@ -680,13 +687,26 @@ document.getElementById('toggleAll').addEventListener('click', function(){
     if(m === 'basic' && typeof initBasicCalc === 'function') initBasicCalc('calcBody');
     else if(m === 'eng' && typeof initSciCalc === 'function') initSciCalc();
   }
-  document.getElementById('hcwBasicTab').addEventListener('click', ()=>{
-    mode='basic'; try{ localStorage.setItem(KEY, mode); }catch(e){} paint(mode);
-  });
-  document.getElementById('hcwEngTab').addEventListener('click', ()=>{
-    mode='eng'; try{ localStorage.setItem(KEY, mode); }catch(e){} paint(mode);
-  });
-  paint(mode);
+  function choose(m){
+    forced = false;
+    userMode = m;
+    try{ localStorage.setItem(KEY, m); }catch(e){}
+    if(mode !== m) paint(m);
+  }
+  // 상단 카테고리 탭이 위젯 모드를 정한다: '공학' 탭이면 공학용 계산기 고정, '전체' 탭이면 방문자가 마지막으로 고른 모드
+  window.applyHomeCalcCategory = function(forceEng){
+    if(tabs) tabs.style.display = forceEng ? 'none' : '';
+    if(forceEng){
+      forced = true;
+      if(mode !== 'eng') paint('eng');
+    } else if(forced){
+      forced = false;
+      if(mode !== userMode) paint(userMode);
+    }
+  };
+  document.getElementById('hcwBasicTab').addEventListener('click', ()=>choose('basic'));
+  document.getElementById('hcwEngTab').addEventListener('click', ()=>choose('eng'));
+  paint(userMode);
 })();
 
 render();

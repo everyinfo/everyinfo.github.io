@@ -92,6 +92,16 @@
   })();
 </script>
 
+<div class="section-toolbar" style="max-width:720px;margin:22px auto 0;padding:0 20px;">
+  <span class="section-label">🔬 공학용 계산기 — 바로 계산</span>
+</div>
+<div class="calc-card">
+  <div class="card">
+    <div id="calcBody"></div>
+    <div id="calcResult"></div>
+  </div>
+</div>
+
 <div class="article calc-explain">
 <h2>공학 계산기란</h2>
 <p>설계 검토에서 반복해서 다시 계산하게 되는 항목만 모았습니다. 보의 굽힘응력과 처짐, 단면 1·2차 모멘트와 단면계수, 토크·동력·회전수 환산, 펌프 축동력과 전동기 용량, 배관 유속과 마찰 손실, 열관류율(U-value)과 결로 판정, 현열·잠열 열량, 이상기체 상태, 옴의 법칙과 전압강하, 몰농도와 희석, 사출 금형 수축률까지 12개입니다.</p>
@@ -180,6 +190,15 @@
   <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
 </footer>
 
+<script src="/sci-calc.js"></script>
+<script>
+  initSciCalc();
+  // 카테고리 페이지에서는 글을 읽으러 온 방문자가 많으므로 첫 화면에서 키보드가 올라오지 않게 입력 포커스만 해제
+  setTimeout(function(){
+    var el = document.getElementById('sciExpr');
+    if(el && document.activeElement === el) el.blur();
+  }, 150);
+</script>
 <script src="/fab.js"></script>
 <script src="/lang-switch.js"></script>
 </body>
