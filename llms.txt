@@ -12,7 +12,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 
 ## 주요 계산 기준
 
-- **단위·공학 계산**: SI 단위계와 KS(한국산업표준), ISO/IEC 국제규격의 정의와 수식을 사용합니다. (예: 팔레트 규격 ISO 6780, 저장 용량의 SI/IEC 표기 차이, 열관류율·배관 마찰손실 계산)
+- **단위·공학 계산**: 일부 계산기는 근거 표준(KS·ISO·BIPM 등)을 각 페이지에 명시하고, 나머지는 공학·금융 기본 공식을 바탕으로 제공합니다. (예: 팔레트 규격 ISO 6780, 저장 용량의 SI/IEC 표기 차이, 열관류율·배관 마찰손실 계산)
 - **급여·노무**: 근로기준법(주 15시간 이상 근로 시 주휴수당 등)과 고용노동부 고시(최저임금)를 기준으로 계산합니다.
 - **세금**: 국세청 홈택스 근로소득 간이세액표 등 국세청 기준 세율·공제를 적용합니다.
 - **관세·물류**: 관세청 유니패스의 개인통관·관세율 기준과 국제 운송 실무 규정(CBM, 컨테이너 적재)을 참고합니다.
@@ -42,7 +42,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 - [일률·마력 변환](https://calclex.com/calculators/unit-power.html): W, kW, 마력(HP), PS 등 일률 단위를 바로 변환해요.
 - [전기차 전비 계산기](https://calclex.com/calculators/unit-ev.html): km/kWh, Wh/km, kWh/100km, MPGe 등 전기차 전비 단위를 서로 바로 변환해요.
 - [혈당 단위 변환](https://calclex.com/calculators/unit-glucose.html): 혈당 수치를 mg/dL과 mmol/L 단위로 바로 변환해요.
-- [환율 계산기](https://calclex.com/calculators/unit-currency.html): 원화 기준 달러, 엔, 유로 등 실시간에 가까운 환율로 변환해요.
+- [환율 계산기](https://calclex.com/calculators/unit-currency.html): 원화 기준 달러, 엔, 유로 등을 일 단위 시장 기준환율(기준일 표시)로 변환해요.
 - [힘 단위 변환](https://calclex.com/calculators/unit-force.html): N, kgf, lbf, dyne 힘의 단위를 바로 변환해요.
 
 ### 공학 (12)
