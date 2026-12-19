@@ -10,7 +10,7 @@
 "use strict";
 
 const CACHE_PREFIX = "calclex-";
-const CACHE_NAME = "calclex-v2";
+const CACHE_NAME = "calclex-v3";
 const SHELL_CACHE = CACHE_NAME;
 const PRECACHE_CONCURRENCY = 5;
 const PRECACHE_STAMP_CACHE = CACHE_NAME + "-meta";
@@ -226,6 +226,32 @@ const PRECACHE_URLS = [
   "/about.html",
   "/contact.html",
   "/privacy.html",
+  "/calculators/cosmetic-container.html",
+  "/calculators/quickratio.html",
+  "/category/engineering.html",
+  "/category/everyday.html",
+  "/category/finance.html",
+  "/category/general.html",
+  "/category/logistics.html",
+  "/category/unit-converter.html",
+  "/en/about.html",
+  "/en/calculators/cosmetic-container.html",
+  "/en/calculators/quickratio.html",
+  "/en/category/engineering.html",
+  "/en/category/everyday.html",
+  "/en/category/finance.html",
+  "/en/category/general.html",
+  "/en/category/logistics.html",
+  "/en/category/unit-converter.html",
+  "/en/contact.html",
+  "/en/guides/index.html",
+  "/en/index.html",
+  "/en/privacy.html",
+  "/en/terms.html",
+  "/guides/corrugated-box-compression.html",
+  "/guides/index.html",
+  "/index.html",
+  "/terms.html",
   "/style.css",
   "/manifest.webmanifest",
   "/icon-192.png",
@@ -241,7 +267,6 @@ const PRECACHE_URLS = [
   "/calc-engine.js",
   "/calc-intent-data.js",
   "/calc-intent.js",
-  "/calculators-data-en.js",
   "/calculators-data.js",
   "/elementary-en.js",
   "/elementary.js",
@@ -252,7 +277,6 @@ const PRECACHE_URLS = [
   "/fab.js",
   "/full-category-list-en.js",
   "/full-category-list.js",
-  "/i18n.js",
   "/input-enhance.js",
   "/lang-switch.js",
   "/logistics-en.js",
