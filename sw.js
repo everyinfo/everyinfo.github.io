@@ -10,7 +10,7 @@
 "use strict";
 
 const CACHE_PREFIX = "calclex-";
-const CACHE_NAME = "calclex-v3";
+const CACHE_NAME = "calclex-v4";
 const SHELL_CACHE = CACHE_NAME;
 const PRECACHE_CONCURRENCY = 5;
 const PRECACHE_STAMP_CACHE = CACHE_NAME + "-meta";
@@ -273,7 +273,6 @@ const PRECACHE_URLS = [
   "/engineering-en.js",
   "/engineering.js",
   "/everyday-en.js",
-  "/fab-en.js",
   "/fab.js",
   "/full-category-list-en.js",
   "/full-category-list.js",
