@@ -107,6 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   ensurePWAMeta();
+  ensureAnchorAdOffset();
 });
 
 /* ---- Make PWA installable (inject manifest/icons/theme-color via JS on every page) ---- */
@@ -114,7 +115,7 @@ function ensurePWAMeta() {
   if (document.querySelector('link[rel="manifest"]')) return;
   const head = document.head;
   const manifest = document.createElement("link");
-  manifest.rel = "manifest"; manifest.href = "/manifest.json";
+  manifest.rel = "manifest"; manifest.href = "/manifest.webmanifest";
   head.appendChild(manifest);
   const iconSvg = document.createElement("link");
   iconSvg.rel = "icon"; iconSvg.type = "image/svg+xml"; iconSvg.href = "/favicon.svg";
@@ -128,6 +129,29 @@ function ensurePWAMeta() {
   const theme = document.createElement("meta");
   theme.name = "theme-color"; theme.content = "#000000";
   head.appendChild(theme);
+}
+
+
+/* ---- Keep floating buttons above AdSense bottom anchor ads ---- */
+function ensureAnchorAdOffset() {
+  const root = document.documentElement;
+  function sync() {
+    let h = 0;
+    const ads = document.querySelectorAll('ins.adsbygoogle[data-anchor-status="displayed"]');
+    for (const ad of ads) {
+      const r = ad.getBoundingClientRect();
+      if (r.height > 0 && r.bottom >= window.innerHeight - 2) h = Math.max(h, Math.round(r.height));
+    }
+    root.style.setProperty("--anchor-ad-h", h + "px");
+  }
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(sync).observe(document.body, {
+      childList: true, subtree: true, attributes: true,
+      attributeFilter: ["data-anchor-status", "style"]
+    });
+  }
+  window.addEventListener("resize", sync, { passive: true });
+  sync();
 }
 
 /* ---- Install trigger ----

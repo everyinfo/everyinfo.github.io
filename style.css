@@ -387,3 +387,7 @@ table.gtable tr.hl td{background:rgba(46,92,138,.06)}
 /* 가이드 한/영 페이지 — 브레드크럼 아래 언어 전환 링크 (B안, 크롤 가능한 <a>) */
 .guide-lang{display:block;max-width:var(--maxw);margin:6px auto 0;padding:0 20px;font-size:12.5px;font-weight:600;color:var(--indigo);text-decoration:none;line-height:1.5}
 .guide-lang:hover{text-decoration:underline}
+
+/* Keep floating buttons above AdSense bottom anchor ads when shown (height reported by fab.js) */
+.fab-wrap{bottom:calc(18px + var(--anchor-ad-h, 0px))}
+body.pwa-banner-open .fab-wrap{bottom:calc(74px + var(--anchor-ad-h, 0px))}
