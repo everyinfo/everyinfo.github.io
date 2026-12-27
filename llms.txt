@@ -6,7 +6,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 
 - 사이트: https://calclex.com/
 - English: https://calclex.com/en/
-- 한국어 계산기: 86개 · English calculators: 78개
+- 한국어 계산기: 87개 · English calculators: 79개
 - 사이트맵: https://calclex.com/sitemap.xml
 - 실무 가이드: https://calclex.com/guides/ · English: https://calclex.com/en/guides/
 
@@ -124,7 +124,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 - [알바비 계산기](https://calclex.com/calculators/wage.html): 달력에 근무시간을 입력하면 주휴수당 발생 여부와 세전·세후 급여를 계산해요.
 - [연봉 실수령액 계산기](https://calclex.com/calculators/salary.html): 세전 연봉을 넣으면 4대보험·세금을 뺀 실수령액을 계산해요.
 
-### 물류 (6)
+### 물류 (7)
 
 - [CBM 계산기](https://calclex.com/calculators/cbm.html): 박스 규격과 수량을 넣으면 총 CBM(용적)과 컨테이너 적재 가능 수량을 계산해요.
 - [관세·부가세 계산기](https://calclex.com/calculators/customs.html): 해외직구·수입 물품의 예상 관세와 부가세를 계산해요.
@@ -132,6 +132,7 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 - [컨테이너 적입 계산기](https://calclex.com/calculators/container.html): 컨테이너에 파렛트나 박스를 몇 개 실을 수 있는지 계산해요.
 - [파렛트 적재 계산기](https://calclex.com/calculators/pallet.html): 파렛트에 박스를 몇 개 쌓을 수 있는지 적재 방식별로 계산하고 도면으로 보여줘요.
 - [목재 체적 계산기](https://calclex.com/calculators/wood.html): 가로·세로·길이로 목재 부피를 구하고, 재(才)당 단가로 총 금액까지 계산해요.
+- [과대포장 판정기](https://calclex.com/calculators/overpackaging.html): 제품·박스 안치수와 포장횟수를 넣으면 법정 포장공간비율(10~35%)과 포장횟수 적합 여부를 판정해요.
 
 ## English calculators
 
@@ -152,6 +153,10 @@ CalcLex는 엔지니어와 직장인이 실제 업무에서 쓰는 계산(단위
 ### Everyday (1)
 
 - [Cosmetic Container Compatibility Calculator](https://calclex.com/en/calculators/cosmetic-container.html): Check whether a toner, cream, cleansing oil, sunscreen or perfume can be decanted into a travel bottle, by resin code (1–7), with the reason and the cleanup.
+
+### Logistics (1)
+
+- [Box Void Ratio & Fill Efficiency Calculator](https://calclex.com/en/calculators/box-fill-efficiency.html): Measure box inner volume, void ratio, and fill efficiency from product and box dimensions.
 
 ## 실무 가이드
 

@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "id": "overpackaging",
+    "lang": "ko",
+    "title": "과대포장 판정기",
+    "as_of": "2026-12-26",
+    "basis_summary": "자원재활용법 제9조 · 제품포장규칙 별표 1(2025. 10. 1. 개정) · 간이측정방법(기후에너지환경부고시 제2026-101호, 2026. 4. 20. 시행)",
+    "disclaimer": "간이측정방법 별표 2·3의 산식을 옮긴 참고용 판정입니다. 최종 적합 여부는 검사전문기관의 실측에 따릅니다."
+  },
+  "law_sources": [
+    {
+      "id": "recycling_act",
+      "label": "자원의 절약과 재활용촉진에 관한 법률",
+      "article": "제9조",
+      "effective_date": "2026-08-20",
+      "url": "https://www.law.go.kr/법령/자원의절약과재활용촉진에관한법률",
+      "http_status": 200
+    },
+    {
+      "id": "packaging_rule",
+      "label": "제품의 포장재질ㆍ포장방법에 관한 기준 등에 관한 규칙",
+      "article": "별표 1",
+      "effective_date": "2026-06-22",
+      "note": "별표 1 개정 2025. 10. 1.",
+      "url": "https://www.law.go.kr/법령/제품의포장재질ㆍ포장방법에관한기준등에관한규칙",
+      "http_status": 200
+    },
+    {
+      "id": "simple_method",
+      "label": "제품의 포장재질 및 포장방법에 대한 간이측정방법",
+      "article": "별표 2·별표 3",
+      "effective_date": "2026-04-20",
+      "notice_no": "기후에너지환경부고시 제2026-101호",
+      "url": "https://www.law.go.kr/행정규칙/제품의포장재질및포장방법에대한간이측정방법",
+      "http_status": 200
+    }
+  ],
+  "product_types": [
+    {
+      "id": "food_processed",
+      "group": "음식료품류",
+      "name": "가공식품",
+      "ratio_limit": 15,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "beverage",
+      "group": "음식료품류",
+      "name": "음료",
+      "ratio_limit": 10,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "liquor",
+      "group": "음식료품류",
+      "name": "주류",
+      "ratio_limit": 10,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "confectionery",
+      "group": "음식료품류",
+      "name": "제과류",
+      "ratio_limit": 20,
+      "count_limit": 2,
+      "kind": "unit",
+      "note": "장식 케이크(decoration cake)는 35% 이하"
+    },
+    {
+      "id": "health_food",
+      "group": "음식료품류",
+      "name": "건강기능식품",
+      "ratio_limit": 15,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "cosmetic_cleansing",
+      "group": "화장품류",
+      "name": "인체 및 두발 세정용 제품류",
+      "ratio_limit": 15,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "cosmetic_other",
+      "group": "화장품류",
+      "name": "그 밖의 화장품류(방향제 포함)",
+      "ratio_limit": 10,
+      "count_limit": 2,
+      "kind": "unit",
+      "note": "향수는 제외"
+    },
+    {
+      "id": "detergent",
+      "group": "세제류",
+      "name": "세제류",
+      "ratio_limit": 15,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "toy_doll",
+      "group": "잡화류",
+      "name": "완구·인형류",
+      "ratio_limit": 35,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "stationery",
+      "group": "잡화류",
+      "name": "문구류",
+      "ratio_limit": 30,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "personal_accessory",
+      "group": "잡화류",
+      "name": "신변잡화류(지갑 및 허리띠)",
+      "ratio_limit": 30,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "quasi_drug",
+      "group": "의약외품류",
+      "name": "의약외품류",
+      "ratio_limit": 20,
+      "count_limit": 2,
+      "kind": "unit"
+    },
+    {
+      "id": "apparel",
+      "group": "의류",
+      "name": "와이셔츠류·내의류",
+      "ratio_limit": 10,
+      "count_limit": 1,
+      "kind": "unit"
+    },
+    {
+      "id": "electronics",
+      "group": "전자제품류",
+      "name": "차량용 충전기·케이블·이어폰·헤드셋·마우스·블루투스 스피커",
+      "ratio_limit": 35,
+      "count_limit": 2,
+      "kind": "unit",
+      "note": "300g 이하 휴대용 제품에 한함"
+    },
+    {
+      "id": "combined",
+      "group": "종합제품",
+      "name": "종합제품(2개 이상의 최소 판매단위를 함께 포장)",
+      "ratio_limit": 25,
+      "count_limit": 2,
+      "kind": "combined",
+      "note": "복합합성수지·PVC·합성섬유 받침/완충재를 쓰면 20% 이하"
+    }
+  ],
+  "measurement_rules": {
+    "cushion_add_mm": 5,
+    "cushion_add_mm_per_side": 2.5,
+    "round_decimals": 1,
+    "floor_zero": true,
+    "box_thickness_free_mm": 10,
+    "box_thickness_formula_note": "박스 두께가 10mm를 넘으면 초과 두께 2배를 더해 포장용적에 산입(별표 2 2-1 나)",
+    "combined_plate_reduction_pctp": 5
+  },
+  "shipping": {
+    "label": "일회용 수송포장(택배)",
+    "base_ratio_limit": 50,
+    "count_limit": 1,
+    "size_sum_exempt_mm": 500,
+    "auto_equipment_add_mm": 100,
+    "sales_exempt_under_krw": 50000000000,
+    "paper_ratio_limit": 70,
+    "recycled_plastic_ratio_limit": 60,
+    "recycled_content_min_pct": 20,
+    "flex_bag_two_side_exempt_mm": 600,
+    "effective_note": "2024. 4. 30. 시행(2년 계도) → 2026. 4. 30. 전면 시행. 평균매출액 500억 원 미만 사업자는 적용 제외.",
+    "flex_allowance_table": [
+      { "product_sum_over": 320, "product_sum_upto": 390, "pack_sum_upto": 600 },
+      { "product_sum_over": 390, "product_sum_upto": 450, "pack_sum_upto": 700 },
+      { "product_sum_over": 450, "product_sum_upto": 520, "pack_sum_upto": 800 },
+      { "product_sum_over": 520, "product_sum_upto": 580, "pack_sum_upto": 900 },
+      { "product_sum_over": 580, "product_sum_upto": 650, "pack_sum_upto": 1000 },
+      { "product_sum_over": 650, "product_sum_upto": 710, "pack_sum_upto": 1100 },
+      { "product_sum_over": 710, "product_sum_upto": 780, "pack_sum_upto": 1200 },
+      { "product_sum_over": 780, "product_sum_upto": 840, "pack_sum_upto": 1300 }
+    ],
+    "material_options": [
+      {
+        "id": "standard",
+        "name": "일반 포장재",
+        "ratio_limit": 50
+      },
+      {
+        "id": "paper",
+        "name": "종이 완충재·종이 봉투",
+        "ratio_limit": 70
+      },
+      {
+        "id": "recycled",
+        "name": "재생플라스틱 20% 이상",
+        "ratio_limit": 60
+      }
+    ]
+  },
+  "exemptions": [
+    {
+      "key": "small_volume",
+      "text": "내용물 30mL·30g 이하이고 총중량 50g 이하인 단위제품은 포장공간비율 기준 미적용(전자제품은 30g 이하여도 적용)."
+    },
+    {
+      "key": "health_food_small",
+      "text": "포장내용물 80mL·80g 이하이고 총중량 150g 이하인 건강기능식품은 포장공간비율 기준 미적용."
+    },
+    {
+      "key": "cosmetic_weight",
+      "text": "화장품은 총중량 기준을 적용하지 않고, 유리병 용기는 총중량 기준을 적용하지 않음."
+    },
+    {
+      "key": "long_flat",
+      "text": "긴 제품(짧은 두 변이 각각 가장 긴 변의 20% 이하)과 납작한 제품(두 번째로 긴 변이 가장 짧은 변의 4배 이상)은 포장공간비율 기준 미적용."
+    },
+    {
+      "key": "individual_bundled",
+      "text": "낱개 포장 후 여러 개를 함께 포장하는 단위제품은 낱개 포장을 비율·횟수 산정에서 제외."
+    },
+    {
+      "key": "cushion_count",
+      "text": "부스러짐 방지·자동화용 받침접시는 포장횟수에서 제외. 제품 보호용 완충·고정재를 쓰면 제품 치수에 좌우·상하 각 2.5mm(합 5mm)를 더해 계산."
+    },
+    {
+      "key": "cosmetic_film",
+      "text": "화장품 2차 포장 바깥의 투명 필름(뚜껑 필름 제외)은 포장횟수 산정 대상에서 제외."
+    },
+    {
+      "key": "direct_use",
+      "text": "티백처럼 포장과 함께 직접 사용하는 제품은 포장공간비율·횟수 적용 대상에서 제외."
+    },
+    {
+      "key": "combined_plate",
+      "text": "종합제품에 복합합성수지·PVC·합성섬유 받침 또는 완충재를 쓰면 포장공간비율 기준을 5%p 낮춰 적용(25% → 20%)."
+    },
+    {
+      "key": "standard_agri",
+      "text": "「농수산물 품질관리법」에 따라 표준규격을 표시한 농수산물은 포장공간비율 기준 미적용."
+    },
+    {
+      "key": "air_filled_food",
+      "text": "유연성 높은 플라스틱 필름·종이 1차 포장에 공기를 주입한 음식료품은 35% 이하(캔 포장은 20% 이하)."
+    },
+    {
+      "key": "shipping_size",
+      "text": "일회용 수송포장은 가로·세로·높이 합이 50cm 이하여야 비율 기준 면제(자동포장 장비는 최소 크기 산정 시 10cm 가산)."
+    },
+    {
+      "key": "shipping_sales",
+      "text": "일회용 수송포장은 「중소기업기본법 시행령」 제7조 평균매출액등 500억 원 미만 사업자가 포장하는 경우 비율·횟수 기준 모두 미적용."
+    },
+    {
+      "key": "shipping_material",
+      "text": "일회용 수송포장에 종이 완충재·종이 봉투를 쓰면 70% 이하, 폐플라스틱 재활용 원료 20% 이상 포장재를 쓰면 60% 이하로 완화."
+    }
+  ]
+}

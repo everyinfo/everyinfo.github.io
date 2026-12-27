@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<!--
+  CalcLex (calclex.com) | Copyright (c) 2026 CalcLex. All rights reserved.
+  Proprietary source code. Unauthorized copying, scraping, redistribution, or AI-assisted reproduction is strictly prohibited.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>Box Void Ratio &amp; Fill Efficiency Calculator | CALCLEX</title>
+<meta name="description" content="Enter your product and inner box dimensions to find box volume, void ratio, and fill efficiency. A general geometric calculator that does not apply any country's packaging regulation.">
+<meta property="og:site_name" content="CalcLex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Box Void Ratio &amp; Fill Efficiency Calculator | CALCLEX">
+<meta property="og:description" content="Enter your product and inner box dimensions to find box volume, void ratio, and fill efficiency. A general geometric calculator that does not apply any country's packaging regulation.">
+<meta property="og:url" content="https://calclex.com/en/calculators/box-fill-efficiency.html">
+<meta property="og:image" content="https://calclex.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLex — A calculator dictionary for everyday work">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calclex.com/og-image.png">
+<meta name="twitter:title" content="Box Void Ratio &amp; Fill Efficiency Calculator | CalcLex">
+<meta name="twitter:description" content="Enter your product and inner box dimensions to find box volume, void ratio, and fill efficiency.">
+<link rel="canonical" href="https://calclex.com/en/calculators/box-fill-efficiency.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'GmarketSansBold';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  }
+</style>
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DV1N9XSV70');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656359093051548" crossorigin="anonymous"></script>
+<script src="/en/calculators-data-en.js"></script>
+<script src="/metrics.js"></script>
+<script src="/related-sections-en.js"></script>
+<script src="/recent-calculators-en.js"></script>
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<script src="/pwa.js" defer></script>
+<style>
+  /* 2026-12-27 minimal pass: cool grays, one navy (#1E3A5F), no tinted boxes */
+  :root{
+    --paper:#F8FAFC;--card:#FFFFFF;--ink:#111827;--ink-soft:#374151;--ink-faint:#6B7280;
+    --indigo:#1E3A5F;--indigo-soft:#2F5580;--brick:#B9382C;
+    --line:#E2E8F0;--line-soft:#F1F5F9;
+  }
+  .nav{background:#FFFFFF;border-bottom-color:var(--line)}
+  .cat-tag{background:#FFFFFF;color:var(--indigo);border:1px solid var(--indigo);border-radius:10px;padding:3px 9px;font-size:11.5px;font-weight:700}
+  h1.page-title{font-family:'GmarketSansBold',var(--sans);font-weight:700;font-size:29px;letter-spacing:0}
+  .op-note{font-size:11.5px;color:var(--ink-soft);line-height:1.55;margin:7px 0 0}
+  .op-section{border-top:1px solid var(--line-soft);margin-top:18px;padding-top:16px}
+  .op-section:first-child{border-top:0;margin-top:0;padding-top:0}
+  .op-sec-title{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em;margin:0 0 10px}
+  .op-dim-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .op-dim label{display:block;font-size:10.5px;font-weight:600;color:var(--ink-faint);margin-bottom:4px}
+  .op-dim input{width:100%;padding:11px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:center;outline:0}
+  .op-dim input:focus{border-color:var(--indigo-soft);box-shadow:0 0 0 3px rgba(31,60,99,.1)}
+  .op-field{min-width:0}
+  .op-field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+  .op-stepper{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .op-stepper button{width:40px;border:0;background:#fff;font-family:inherit;font-size:18px;font-weight:700;color:var(--indigo);cursor:pointer;flex-shrink:0}
+  .op-stepper button:hover{background:var(--line-soft)}
+  .op-stepper input{flex:1 1 0;width:0;min-width:0;border:0;border-left:1px solid var(--line-soft);border-right:1px solid var(--line-soft);padding:11px 4px;text-align:center;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);outline:0;background:#fff}
+  .op-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--ink-soft);line-height:1.45;margin-top:10px;cursor:pointer}
+  .op-check input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--indigo)}
+  .op-error{display:none;margin-top:10px;font-size:12px;color:var(--brick);font-weight:600}
+  .op-error.show{display:block}
+  .op-empty{margin-top:20px;padding:20px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FFFFFF;border-radius:0;text-align:center;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  #enResult{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .en-verdict{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .en-cap{font-size:11.5px;color:var(--ink-soft);margin-bottom:2px}
+  .en-num{font-family:'GmarketSansBold',var(--sans);font-weight:700;font-size:38px;line-height:1.1;color:var(--indigo);letter-spacing:-.01em}
+  .en-num small{font-family:var(--sans);font-size:16px;font-weight:700;margin-left:2px}
+  .en-sub{font-size:11.5px;color:var(--ink-soft);margin-top:4px}
+  /* Fill efficiency — plain right-aligned typography, no tinted box */
+  .en-fill{text-align:right;flex-shrink:0}
+  .en-fill-cap{font-size:11.5px;color:var(--ink-soft);margin-bottom:2px}
+  .en-fill-num{font-family:'GmarketSansBold',var(--sans);font-weight:700;font-size:26px;line-height:1.1;color:var(--indigo);letter-spacing:-.01em}
+  .en-fill-num small{font-family:var(--sans);font-size:14px;font-weight:700;margin-left:2px}
+  /* Diagrams — no boxes, hairline rules only */
+  .op-diagrams{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:0;padding:14px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .op-diagram{background:#FFFFFF;border:0;border-radius:0;padding:0;min-width:0}
+  .op-diagram-title{font-size:11.5px;font-weight:700;color:var(--ink);padding:0 0 2px;display:block}
+  .op-diagram svg{width:100%;height:auto;display:block}
+  .op-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+  .op-legend span{display:inline-flex;align-items:center;gap:6px}
+  .op-legend b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+  .op-sw{display:inline-block;width:11px;height:11px;border:1.5px solid var(--indigo);flex-shrink:0}
+  .op-sw-empty{background:repeating-linear-gradient(45deg,#FFFFFF 0 2.6px,#CBD5E1 2.6px 3.8px)}
+  .op-sw-prod{background:var(--indigo)}
+  .en-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0}
+  .en-table td{padding:9px 0;border-bottom:1px solid var(--line-soft);vertical-align:baseline}
+  .en-table tr:last-child td{border-bottom:0}
+  .en-table td.k{color:var(--ink-soft);width:48%}
+  .en-table td.v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  /* Formula — white surface with hairline rules, monospace equation, navy result only */
+  .op-formula{margin:0;padding:11px 0 12px;background:#FFFFFF;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;font-size:11.5px;color:#4B5563;line-height:1.7}
+  .op-flabel{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink);margin-right:6px}
+  .op-eq{font-family:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#4B5563;font-variant-numeric:tabular-nums}
+  .op-eq b{font-weight:800;color:var(--indigo)}
+  .en-law-note{margin-top:16px;padding:2px 0 2px 12px;border-left:3px solid #CBD5E1;border-radius:0;background:#FFFFFF;font-size:11.5px;color:var(--ink-soft);line-height:1.65}
+  .en-law-note b{color:var(--ink)}
+  .en-toolbar{display:flex;gap:8px;margin-top:14px}
+  .en-toolbar button{flex:1;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer}
+  .en-toolbar button:hover{border-color:var(--indigo-soft);color:var(--indigo)}
+  @media (max-width:560px){h1.page-title{font-size:25px}.calc-card{padding:12px}.card{padding:20px 16px 18px;border-radius:16px}.op-diagrams{grid-template-columns:1fr;gap:12px}.op-diagram+.op-diagram{border-top:1px solid var(--line);padding-top:12px}.en-num{font-size:32px}.en-fill-num{font-size:22px}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/en/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <div class="nav-links">
+      <a href="/en/category/unit-converter.html">Unit Converter</a>
+      <a href="/en/category/engineering.html">Engineering</a>
+      <a href="/en/category/general.html">General</a>
+      <a href="/en/category/everyday.html">Everyday</a>
+      <a href="/en/category/finance.html">Finance</a>
+      <a href="/en/category/logistics.html">Logistics</a>
+      <a href="/en/guides/">Guides</a>
+    </div>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/en/">Home</a> &rsaquo; <a href="/en/category/logistics.html">Logistics</a> &rsaquo; Box Void Ratio &amp; Fill Efficiency
+</div>
+
+<div class="mini-search-wrap">
+  <div class="mini-search">
+    <span class="mini-search-icon">🔍</span>
+    <input type="text" id="siteSearch" placeholder="Search other calculators" autocomplete="off">
+  </div>
+  <div class="mini-search-results" id="siteSearchResults"></div>
+</div>
+
+<div class="hero-text">
+  <span class="cat-tag">Logistics</span>
+  <h1 class="page-title">Box Void Ratio &amp; Fill Efficiency</h1>
+  <p class="page-desc">Measure how much of a box's inner volume is empty space — and how efficiently the product fills it.</p>
+</div>
+
+<div class="calc-card"><div class="card">
+  <div class="op-section">
+    <h2 class="op-sec-title">1. Product outer dimensions</h2>
+    <div class="op-dim-grid">
+      <div class="op-dim"><label for="enPL">Length (mm)</label><input type="text" id="enPL" inputmode="decimal" placeholder="150"></div>
+      <div class="op-dim"><label for="enPW">Width (mm)</label><input type="text" id="enPW" inputmode="decimal" placeholder="100"></div>
+      <div class="op-dim"><label for="enPH">Height (mm)</label><input type="text" id="enPH" inputmode="decimal" placeholder="50"></div>
+    </div>
+    <label class="op-check"><input type="checkbox" id="enCushion"><span><b>Add 2.5 mm clearance per side</b> (5 mm to each dimension) for cushioning or fit allowance</span></label>
+  </div>
+
+  <div class="op-section">
+    <h2 class="op-sec-title">2. Box inner dimensions</h2>
+    <div class="op-dim-grid">
+      <div class="op-dim"><label for="enBL">Length (mm)</label><input type="text" id="enBL" inputmode="decimal" placeholder="180"></div>
+      <div class="op-dim"><label for="enBW">Width (mm)</label><input type="text" id="enBW" inputmode="decimal" placeholder="130"></div>
+      <div class="op-dim"><label for="enBH">Height (mm)</label><input type="text" id="enBH" inputmode="decimal" placeholder="80"></div>
+    </div>
+  </div>
+
+  <div class="op-section">
+    <h2 class="op-sec-title">3. Quantity</h2>
+    <div class="op-field" style="max-width:180px">
+      <label for="enQty">Units per box</label>
+      <div class="op-stepper">
+        <button type="button" id="enQtyMinus" aria-label="Decrease quantity">−</button>
+        <input type="text" id="enQty" inputmode="numeric" value="1">
+        <button type="button" id="enQtyPlus" aria-label="Increase quantity">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="op-error" id="enError" role="alert"></div>
+  <div class="op-empty" id="enEmpty">Enter product and inner box dimensions to calculate box volume, void ratio, and fill efficiency.</div>
+
+  <div id="enResult" aria-live="polite">
+    <div class="en-verdict">
+      <div>
+        <div class="en-cap">Void ratio</div>
+        <div class="en-num"><span id="enVoid">0.0</span><small>%</small></div>
+        <div class="en-sub" id="enVoidSub">Empty space ÷ box inner volume</div>
+      </div>
+      <div class="en-fill"><div class="en-fill-cap">Fill efficiency</div><div class="en-fill-num"><span id="enFill">0.0</span><small>%</small></div></div>
+    </div>
+    <div class="op-diagrams">
+      <div class="op-diagram"><span class="op-diagram-title" id="enPlanTitle">Top view · L × W</span><svg id="enPlanSvg" viewBox="0 0 300 198" role="img" aria-label="Top view comparing box footprint and product footprint"></svg></div>
+      <div class="op-diagram"><span class="op-diagram-title">Section · L × H</span><svg id="enSideSvg" viewBox="0 0 300 198" role="img" aria-label="Section view comparing box height and product height"></svg></div>
+    </div>
+    <div class="op-legend">
+      <span><i class="op-sw op-sw-empty"></i>Void <b id="enLegendVoid">0.0%</b></span>
+      <span><i class="op-sw op-sw-prod"></i>Product <b id="enLegendFill">0.0%</b></span>
+    </div>
+    <table class="en-table">
+      <tr><td class="k">Box inner volume (C)</td><td class="v" id="enC"></td></tr>
+      <tr><td class="k">Product volume, total (V)</td><td class="v" id="enV"></td></tr>
+      <tr><td class="k">Void volume (C − V)</td><td class="v" id="enVoidV"></td></tr>
+    </table>
+    <p class="op-formula" id="enFormula"></p>
+    <div class="en-toolbar"><button type="button" id="enReset">Reset inputs</button></div>
+    <div class="en-law-note"><b>What this covers</b> — Void ratio = (C − V) ÷ C × 100. Fill efficiency = V ÷ C × 100. This is a general geometric estimate only; it does not apply any country-specific packaging regulation. Product dimensions are treated as the outer bounding cuboid.</div>
+  </div>
+</div></div>
+
+<div class="article calc-explain">
+  <h2>How to read the result</h2>
+  <p>A higher void ratio means more empty space inside the carton. Fill efficiency is simply the opposite side of the same calculation: <b>void ratio + fill efficiency = 100%</b>. If you add clearance for cushioning, the adjusted product volume is used so the allowance is not counted as void space.</p>
+  <h2>Formula</h2>
+  <p>Box inner volume C = L × W × H. Product volume V = (product L × W × H) × quantity. Void ratio (%) = (C − V) ÷ C × 100, rounded to one decimal place and floored at 0 if the product volume meets or exceeds the box volume.</p>
+  <h2>FAQ</h2>
+  <div class="faq-item"><p class="q">Q. Should I use the box's outer or inner dimensions?</p><p class="a">Use inner dimensions for the box. The usable space inside the carton is what determines the void ratio.</p></div>
+  <div class="faq-item"><p class="q">Q. Does this check any packaging law or standard?</p><p class="a">No. It is a universal void-ratio and fill-efficiency tool. Country-specific rules are handled separately.</p></div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I use the box's outer or inner dimensions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use inner dimensions for the box. The usable space inside the carton is what determines the void ratio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this check any packaging law or standard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a universal void-ratio and fill-efficiency tool. Country-specific rules are handled separately."
+      }
+    }
+  ]
+}
+</script>
+
+<div class="ad-slot"><!-- Ad Slot --></div>
+
+<div class="gcta-wrap">
+  <p class="gcta-title">📘 Related guides</p>
+  <a class="gcta" href="/en/guides/container-cbm.html">
+    <span class="gcta-ico">📘</span>
+    <span class="gcta-txt"><span class="gcta-k">Guide</span><span class="gcta-n">Container internal dimensions and CBM accuracy</span></span>
+    <span class="gcta-a">→</span>
+  </a>
+</div>
+
+<div id="relatedSections"></div>
+
+<div id="fullCategoryList"></div>
+
+<footer>
+  <div class="f-brand">CalcLex</div>
+  <div class="f-sub">Calculator Dictionary | No formulas needed, just enter your numbers</div>
+  <div class="f-links">
+    <a href="/en/">Home</a><a href="/en/about.html">About</a><a href="/en/contact.html">Contact</a><a href="/en/privacy.html">Privacy Policy</a><a href="/en/terms.html">Terms &amp; Disclaimer</a><a href="/">한국어</a>
+  </div>
+  <div class="f-copy">&copy; 2026 CalcLex. All rights reserved.</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){return document.getElementById(id);}
+  function num(id){var s=$(id).value.trim(); if(!s) return NaN; var x=Number(s); return isFinite(x)?x:NaN;}
+  function fmt(x,d){var v=d==null?x:Number(x.toFixed(d));return v.toLocaleString('en-US',{maximumFractionDigits:d==null?2:d});}
+  function fmtInt(x){return Math.round(x).toLocaleString('en-US');}
+  function round1(x){return Math.round((x+1e-9)*10)/10;}
+  function svgDefs(id){return '<defs><pattern id="'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="7" stroke="#DDE3EA" stroke-width="1.6"/></pattern></defs>';}
+  function dimH(x1,x2,y,label){var mx=(x1+x2)/2;return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#6B7280" stroke-width="1"/><line x1="'+x1+'" y1="'+(y-4)+'" x2="'+x1+'" y2="'+(y+4)+'" stroke="#6B7280" stroke-width="1"/><line x1="'+x2+'" y1="'+(y-4)+'" x2="'+x2+'" y2="'+(y+4)+'" stroke="#6B7280" stroke-width="1"/><text x="'+mx+'" y="'+(y+13)+'" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6B7280">'+label+'</text>';}
+  function dimV(x,y1,y2,label){var my=(y1+y2)/2;return '<line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'" stroke="#6B7280" stroke-width="1"/><line x1="'+(x-4)+'" y1="'+y1+'" x2="'+(x+4)+'" y2="'+y1+'" stroke="#6B7280" stroke-width="1"/><line x1="'+(x-4)+'" y1="'+y2+'" x2="'+(x+4)+'" y2="'+y2+'" stroke="#6B7280" stroke-width="1"/><text x="'+(x+11)+'" y="'+my+'" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6B7280" transform="rotate(-90 '+(x+11)+' '+my+')">'+label+'</text>';}
+  function draw(v,r){
+    var X0=34,Y0=18,AW=210,AH=138;
+    var scP=Math.min(AW/v.bL,AH/v.bW), bw=v.bL*scP, bh=v.bW*scP, bx=X0+(AW-bw)/2, by=Y0+(AH-bh)/2;
+    var pw=r.pLe*scP, ph=r.pWe*scP, px=bx+(bw-pw)/2, py=by+(bh-ph)/2;
+    var lbl=(pw>44&&ph>18)?'<text x="'+(px+pw/2)+'" y="'+(py+ph/2+4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Product</text>':'';
+    $('enPlanSvg').innerHTML=svgDefs('enHatchP')+'<rect x="0" y="0" width="300" height="198" fill="#FFFFFF"/><rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" fill="url(#enHatchP)" stroke="#1E3A5F" stroke-width="1.8"/><rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" fill="#1E3A5F"/>'+lbl+dimH(bx,bx+bw,by+bh+20,'L '+fmtInt(v.bL))+dimV(bx+bw+22,by,by+bh,'W '+fmtInt(v.bW))+'<text x="292" y="191" text-anchor="end" font-size="9.5" fill="#6B7280">calclex.com</text>';
+    var scS=Math.min(AW/v.bL,AH/v.bH), sw=v.bL*scS, sh=v.bH*scS, sx=X0+(AW-sw)/2, sy=Y0+(AH-sh)/2;
+    var spw=r.pLe*scS, sph=r.pHe*scS, spx=sx+(sw-spw)/2, spy=sy+sh-sph;
+    var lblS=(spw>44&&sph>18)?'<text x="'+(spx+spw/2)+'" y="'+(spy+sph/2+4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Product</text>':'';
+    $('enSideSvg').innerHTML=svgDefs('enHatchS')+'<rect x="0" y="0" width="300" height="198" fill="#FFFFFF"/><rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" fill="url(#enHatchS)" stroke="#1E3A5F" stroke-width="1.8"/><rect x="'+spx+'" y="'+spy+'" width="'+spw+'" height="'+sph+'" fill="#1E3A5F"/>'+lblS+dimH(sx,sx+sw,sy+sh+20,'L '+fmtInt(v.bL))+dimV(sx+sw+22,sy,sy+sh,'H '+fmtInt(v.bH))+'<text x="292" y="191" text-anchor="end" font-size="9.5" fill="#6B7280">calclex.com</text>';
+  }
+  function update(){
+    var v={pL:num('enPL'),pW:num('enPW'),pH:num('enPH'),bL:num('enBL'),bW:num('enBW'),bH:num('enBH'),qty:num('enQty')};
+    var any=['enPL','enPW','enPH','enBL','enBW','enBH'].some(function(id){return $(id).value.trim()!=='';});
+    var err=$('enError');
+    if(!any){err.className='op-error';err.textContent='';$('enResult').style.display='none';$('enEmpty').style.display='block';return;}
+    if(!(v.pL>0&&v.pW>0&&v.pH>0&&v.bL>0&&v.bW>0&&v.bH>0)){err.textContent='Enter all six dimensions as numbers greater than 0.';err.classList.add('show');$('enResult').style.display='none';$('enEmpty').style.display='none';return;}
+    if(!(v.qty>=1)||Math.floor(v.qty)!==v.qty){err.textContent='Quantity must be a whole number of 1 or more.';err.classList.add('show');$('enResult').style.display='none';$('enEmpty').style.display='none';return;}
+    var add=$('enCushion').checked?5:0;
+    if(v.bL<v.pL+add||v.bW<v.pW+add||v.bH<v.pH+add){err.textContent='The inner box dimensions are smaller than the product dimensions. Check the measurements.';err.classList.add('show');$('enResult').style.display='none';$('enEmpty').style.display='none';return;}
+    err.className='op-error';err.textContent='';$('enEmpty').style.display='none';$('enResult').style.display='block';
+    var C=v.bL*v.bW*v.bH, pLe=v.pL+add, pWe=v.pW+add, pHe=v.pH+add, V1=pLe*pWe*pHe, V=V1*v.qty;
+    var raw=(C-V)/C*100, ratio=raw<=0?0:round1(raw), fill=raw<=0?100:round1(V/C*100), empty=Math.max(0,C-V);
+    $('enVoid').textContent=fmt(ratio,1);$('enFill').textContent=fmt(fill,1);
+    $('enLegendVoid').textContent=fmt(ratio,1)+'%';$('enLegendFill').textContent=fmt(fill,1)+'%';
+    $('enPlanTitle').textContent='Top view · L × W'+(v.qty>1?' · ×'+v.qty:'');
+    $('enC').textContent=fmtInt(C/1000)+' cm³ ('+fmtInt(C)+' mm³)';
+    $('enV').textContent=fmtInt(V/1000)+' cm³ ('+fmtInt(V)+' mm³)';
+    $('enVoidV').textContent=fmtInt(empty/1000)+' cm³ ('+fmt(ratio,1)+'% of C)';
+    $('enFormula').innerHTML='<span class="op-flabel">Formula</span><span class="op-eq">('+fmtInt(C)+' − '+fmtInt(V)+') ÷ '+fmtInt(C)+' × 100 = <b>'+fmt(ratio,1)+'% void</b></span>'+(add?' · 5 mm clearance added to each product dimension':'');
+    draw(v,{pLe:pLe,pWe:pWe,pHe:pHe});
+  }
+  ['enPL','enPW','enPH','enBL','enBW','enBH'].forEach(function(id){$(id).addEventListener('input',function(){var c=this.value.replace(/[^0-9.]/g,'');var p=c.split('.');if(p.length>2)c=p[0]+'.'+p.slice(1).join('');this.value=c;update();});});
+  function step(d){var x=parseInt($('enQty').value,10);if(!isFinite(x))x=1;$('enQty').value=Math.max(1,Math.min(9999,x+d));update();}
+  $('enQtyMinus').addEventListener('click',function(){step(-1);});
+  $('enQtyPlus').addEventListener('click',function(){step(1);});
+  $('enQty').addEventListener('input',function(){this.value=this.value.replace(/[^0-9]/g,'').slice(0,4);update();});
+  $('enCushion').addEventListener('change',update);
+  $('enReset').addEventListener('click',function(){['enPL','enPW','enPH','enBL','enBW','enBH'].forEach(function(id){$(id).value='';});$('enQty').value='1';$('enCushion').checked=false;update();});
+  update();
+})();
+</script>
+<script>
+  renderRelatedSections('/en/calculators/box-fill-efficiency.html');
+  recordRecentCalculator('/en/calculators/box-fill-efficiency.html');
+  (function(){
+    const input=document.getElementById('siteSearch'), results=document.getElementById('siteSearchResults');
+    if(!input) return;
+    input.addEventListener('input',function(){
+      const q=input.value.trim().toLowerCase();
+      if(!q){results.classList.remove('open');results.innerHTML='';return;}
+      const list=(window.CALCULATORS||[]).filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+      results.innerHTML=list.length===0?'<div class="mini-search-empty">No matching calculators</div>'
+        :list.map(c=>`<a class="mini-search-item ${c.active?'':'disabled'}" href="${c.active?c.url:'#'}"><span class="ms-emoji">${c.emoji}</span><span class="ms-text"><span class="ms-title">${c.title}${c.active?'':' <em>(coming soon)</em>'}</span><span class="ms-desc">${c.desc}</span></span></a>`).join('');
+      results.classList.add('open');
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.mini-search-wrap'))results.classList.remove('open');});
+  })();
+</script>
+<script src="/input-enhance.js"></script>
+<script src="/topreset.js"></script>
+<script src="/en/fab-en.js"></script>
+<script src="/full-category-list-en.js"></script>
+<script src="/lang-switch.js"></script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<!--
+  CalcLex (calclex.com) | Copyright (c) 2026 CalcLex. All rights reserved.
+  Proprietary source code. Unauthorized copying, scraping, redistribution, or AI-assisted reproduction is strictly prohibited.
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>과대포장 판정기 — 포장공간비율·포장횟수 적합 판정 | CALCLEX</title>
+<meta name="description" content="제품·박스 안치수와 포장횟수를 넣으면 법정 포장공간비율(10~35%)과 포장횟수 적합 여부를 바로 판정해요. 일반 제품포장과 일회용 수송포장(택배) 기준을 함께 지원합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'GmarketSansBold';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  }
+</style>
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV1N9XSV70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DV1N9XSV70');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7656359093051548" crossorigin="anonymous"></script>
+<script src="/calculators-data.js"></script>
+<script src="/metrics.js"></script>
+<script src="/related-sections.js"></script>
+<script src="/recent-calculators.js"></script>
+<meta property="og:site_name" content="CalcLex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="과대포장 판정기 — 포장공간비율·포장횟수 적합 판정 | CalcLex">
+<meta property="og:description" content="제품·박스 안치수와 포장횟수를 넣으면 법정 포장공간비율(10~35%)과 포장횟수 적합 여부를 바로 판정해요. 일반 제품포장과 일회용 수송포장(택배) 기준을 함께 지원합니다.">
+<meta property="og:url" content="https://calclex.com/calculators/overpackaging.html">
+<meta property="og:image" content="https://calclex.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcLex — 실무자의 계산기 사전">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://calclex.com/og-image.png">
+<meta name="twitter:title" content="과대포장 판정기 | CalcLex">
+<meta name="twitter:description" content="제품·박스 안치수와 포장횟수를 넣으면 법정 포장공간비율(10~35%)과 포장횟수 적합 여부를 바로 판정해요.">
+<link rel="canonical" href="https://calclex.com/calculators/overpackaging.html">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<script src="/pwa.js" defer></script>
+<style>
+  /* 과대포장 판정기 — 2026-12-27 미니멀 개정: 쿨 그레이·네이비 1색(#1E3A5F)·초과 1색(#B9382C), 연한 배경 박스 금지 */
+  :root{
+    --paper:#F8FAFC;--card:#FFFFFF;--ink:#111827;--ink-soft:#374151;--ink-faint:#6B7280;
+    --indigo:#1E3A5F;--indigo-soft:#2F5580;--brick:#B9382C;
+    --line:#E2E8F0;--line-soft:#F1F5F9;
+  }
+  .nav{background:#FFFFFF;border-bottom-color:var(--line)}
+  .cat-tag{background:#FFFFFF;color:var(--indigo);border:1px solid var(--indigo);border-radius:10px;padding:3px 9px;font-size:11.5px;font-weight:700}
+  .asof-badge{background:#FFFFFF;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 12px;margin-bottom:18px;font-size:12px;color:#4B5563}
+  h1.page-title{font-family:'GmarketSansBold',var(--sans);font-weight:700;font-size:29px;letter-spacing:0}
+  .op-note{font-size:11.5px;color:var(--ink-soft);line-height:1.55;margin:7px 0 0}
+  .op-section{border-top:1px solid var(--line-soft);margin-top:18px;padding-top:16px}
+  .op-section:first-child{border-top:0;margin-top:0;padding-top:0}
+  .op-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .op-sec-title{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em;margin:0}
+  .op-sec-sub{font-size:11px;color:var(--ink-faint)}
+  .op-dim-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .op-dim{min-width:0}
+  .op-dim label{display:block;font-size:10.5px;font-weight:600;color:var(--ink-faint);margin-bottom:4px}
+  .op-dim input{width:100%;padding:11px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:center;outline:0;transition:border-color .15s,box-shadow .15s}
+  .op-dim input:focus{border-color:var(--indigo-soft);box-shadow:0 0 0 3px rgba(31,60,99,.1)}
+  .op-dim input::placeholder{font-weight:400;color:var(--ink-faint)}
+  .op-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .op-field{min-width:0}
+  .op-field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+  .op-field label .sub{font-weight:400;color:var(--ink-faint);font-size:10.5px}
+  .op-field select{width:100%;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);outline:0}
+  .op-field select:focus{border-color:var(--indigo-soft);box-shadow:0 0 0 3px rgba(31,60,99,.1)}
+  .op-stepper{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .op-stepper button{width:40px;border:0;background:#fff;font-family:inherit;font-size:18px;font-weight:700;color:var(--indigo);cursor:pointer;transition:background .13s;flex-shrink:0}
+  .op-stepper button:hover{background:var(--line-soft)}
+  .op-stepper button:active{transform:scale(.97)}
+  .op-stepper input{flex:1 1 0;width:0;min-width:0;border:0;border-left:1px solid var(--line-soft);border-right:1px solid var(--line-soft);padding:11px 4px;text-align:center;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);outline:0;background:#fff}
+  .op-checks{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+  .op-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--ink-soft);line-height:1.45;cursor:pointer}
+  .op-check input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--indigo);flex-shrink:0}
+  .op-check b{color:var(--ink);font-weight:700}
+  .op-check.hidden{display:none}
+  .op-seg{display:flex;gap:6px}
+  .op-seg button{flex:1;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:.13s;line-height:1.35}
+  .op-seg button.on{background:var(--indigo);border-color:var(--indigo);color:#F5F7FA}
+  .op-seg button:hover:not(.on){border-color:var(--indigo-soft);color:var(--indigo)}
+  .op-seg button:active{transform:scale(.98)}
+  .op-empty{margin-top:20px;padding:20px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FFFFFF;border-radius:0;text-align:center;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .op-error{display:none;margin-top:10px;font-size:12px;color:var(--brick);font-weight:600}
+  .op-error.show{display:block}
+  .op-error.show + .op-empty{display:none}
+  #opResult{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .op-verdict{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .op-verdict-main{min-width:0}
+  .op-verdict-cap{font-size:11.5px;color:var(--ink-soft);margin-bottom:2px}
+  .op-verdict-num{font-family:'GmarketSansBold',var(--sans);font-weight:700;font-size:38px;line-height:1.1;color:var(--indigo);letter-spacing:-.01em}
+  .op-verdict-num small{font-family:var(--sans);font-size:16px;font-weight:700;margin-left:2px}
+  .op-verdict-limit{font-size:11.5px;color:var(--ink-soft);margin-top:4px}
+  /* 판정 태그 — 색 글자 + 1px 테두리만, 채움 배경 없음 */
+  .op-badge{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:1px solid currentColor;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:800;line-height:1.2;letter-spacing:.02em;text-align:center;white-space:nowrap;flex-shrink:0}
+  .op-badge.pass{color:var(--indigo)}
+  .op-badge.fail{color:var(--brick)}
+  .op-badge.exempt{color:var(--indigo)}
+  /* 판정 설명 — 순백 바탕 + 좌측 3px 강조선 */
+  .op-judge-line{font-size:12.5px;color:var(--ink-soft);background:#FFFFFF;border-left:3px solid var(--indigo);border-radius:0;padding:2px 0 2px 13px;line-height:1.6;margin:0 0 16px}
+  .op-judge-line b{color:var(--indigo);font-weight:800}
+  .op-judge-line.bad{border-left-color:var(--brick)}
+  .op-judge-line.bad b{color:var(--brick)}
+  /* 도식 — 상자 없이 위아래 헤어라인만 */
+  .op-diagrams{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:0;padding:14px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .op-diagram{background:#FFFFFF;border:0;border-radius:0;padding:0;min-width:0}
+  .op-diagram-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 0 2px;gap:6px}
+  .op-diagram-title{font-size:11.5px;font-weight:700;color:var(--ink)}
+  .op-diagram-sub{font-size:10px;color:var(--ink-faint);white-space:nowrap}
+  .op-diagram svg{width:100%;height:auto;display:block}
+  .op-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:9px 0 0;font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+  .op-legend span{display:inline-flex;align-items:center;gap:6px}
+  .op-legend b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+  .op-sw{display:inline-block;width:11px;height:11px;border:1.5px solid var(--indigo);flex-shrink:0}
+  .op-sw-empty{background:repeating-linear-gradient(45deg,#FFFFFF 0 2.6px,#CBD5E1 2.6px 3.8px)}
+  .op-sw-prod{background:var(--indigo)}
+  .op-table-vals{width:100%;border-collapse:collapse;font-size:12.5px;margin:0}
+  .op-table-vals td{padding:9px 0;border-bottom:1px solid var(--line-soft);vertical-align:baseline}
+  .op-table-vals tr:last-child td{border-bottom:0}
+  .op-table-vals td.k{color:var(--ink-soft);width:46%}
+  .op-table-vals td.v{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  /* 산식 — 순백 바탕 + 위아래 헤어라인, 식은 모노스페이스·결과만 네이비 */
+  .op-formula{margin:0;padding:11px 0 12px;background:#FFFFFF;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;font-size:11.5px;color:#4B5563;line-height:1.7}
+  .op-flabel{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink);margin-right:6px}
+  .op-eq{font-family:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#4B5563;font-variant-numeric:tabular-nums}
+  .op-eq b{font-weight:800;color:var(--indigo)}
+  .op-toolbar{display:flex;gap:8px;margin-top:14px}
+  .op-toolbar button{flex:1;padding:10px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:.13s}
+  .op-toolbar button:hover{border-color:var(--indigo-soft);color:var(--indigo)}
+  .op-toolbar button:active{transform:scale(.98)}
+  .op-law{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-soft);line-height:1.65}
+  .op-law b{color:var(--ink);font-weight:700}
+  .op-law a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px;margin-right:8px}
+  .op-law a:last-child{margin-right:0}
+  .op-ref-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table.op-ref{border-collapse:collapse;width:100%;min-width:470px;font-size:12px}
+  table.op-ref th,table.op-ref td{border-bottom:1px solid var(--line-soft);padding:8px 10px;text-align:left;vertical-align:middle}
+  table.op-ref th{background:var(--indigo);color:#F5F7FA;font-size:11px;font-weight:700;white-space:nowrap}
+  table.op-ref tr:last-child td{border-bottom:0}
+  table.op-ref td.num{text-align:right;white-space:nowrap;font-weight:700;color:var(--indigo)}
+  table.op-ref td.grp{color:var(--ink-soft);white-space:nowrap}
+  table.op-ref td small{display:block;color:var(--ink-soft);font-size:10.5px;font-weight:400}
+  details.op-details{border-top:1px solid var(--line-soft);padding:12px 0 2px}
+  details.op-details:first-of-type{border-top:0}
+  details.op-details summary{cursor:pointer;list-style:none;font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px}
+  details.op-details summary::-webkit-details-marker{display:none}
+  details.op-details summary::after{content:'+';font-size:17px;font-weight:400;color:var(--indigo);line-height:1}
+  details.op-details[open] summary::after{content:'−'}
+  details.op-details ul{margin:10px 0 0;padding-left:18px}
+  details.op-details li{font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-bottom:6px}
+  .op-details-body{font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:10px}
+  .op-details-body p{margin:0 0 9px}
+  .op-details-body b{color:var(--ink)}
+  .op-tag{display:inline;font-weight:800;color:var(--indigo);background:none;padding:0;border-radius:0;margin-right:2px}
+  @media (max-width:560px){
+    h1.page-title{font-size:25px}
+    .calc-card{padding:12px}
+    .card{padding:20px 16px 18px;border-radius:16px}
+    .op-verdict-num{font-size:32px}
+    .op-badge{padding:7px 11px;font-size:12.5px}
+    .op-diagrams{grid-template-columns:1fr;gap:12px}
+    .op-diagram + .op-diagram{border-top:1px solid var(--line);padding-top:12px}
+    .op-sec-head{flex-direction:column;gap:2px}
+    #opRefTable{min-width:0}
+    #opRefTable thead{display:none}
+    #opRefTable tbody{display:block}
+    #opRefTable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line-soft)}
+    #opRefTable tr:last-child{border-bottom:0}
+    #opRefTable td{padding:0;border:0}
+    #opRefTable td.grp{display:none}
+    #opRefTable td:nth-child(2){grid-column:1;grid-row:1 / span 2;font-weight:700;color:var(--ink);font-size:12px}
+    #opRefTable td:nth-child(2) small{font-weight:400}
+    #opRefTable td:nth-child(3){grid-column:2;grid-row:1;font-size:11.5px}
+    #opRefTable td:nth-child(4){grid-column:2;grid-row:2;font-size:11px;color:var(--ink-soft)}
+    #opFlexTable{min-width:0}
+    #opFlexTable th,#opFlexTable td{padding:8px 7px;font-size:11px}
+  }
+  .asof-badge{padding-right:40px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand brand-caps"><span class="mark"></span>CalcLex</a>
+    <div class="nav-links">
+      <a href="/category/unit-converter.html">단위변환</a>
+      <a href="/category/engineering.html">공학</a>
+      <a href="/category/general.html">일반</a>
+      <a href="/category/everyday.html">일상</a>
+      <a href="/category/finance.html">금융</a>
+      <a href="/category/logistics.html">물류</a>
+      <a href="/guides/">실무 가이드</a>
+    </div>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">홈</a> › <a href="/category/logistics.html">물류</a> › 과대포장 판정기
+</div>
+
+<div class="mini-search-wrap">
+  <div class="mini-search">
+    <span class="mini-search-icon">🔍</span>
+    <input type="text" id="siteSearch" placeholder="다른 계산기 검색 (예: 환갑, 연봉, 길이)" autocomplete="off">
+  </div>
+  <div class="mini-search-results" id="siteSearchResults"></div>
+</div>
+
+<div class="hero-text">
+  <span class="cat-tag">물류</span>
+  <h1 class="page-title">📦 과대포장 판정기</h1>
+  <p class="page-desc">제품·박스 안치수와 포장횟수를 넣으면 법정 포장공간비율(10~35%)과 포장횟수 적합 여부를 판정해요.</p>
+</div>
+
+<div class="calc-card">
+  <div class="card">
+    <div class="asof-badge">📅 <b>2026. 12. 26.</b> 기준 · 제품포장규칙 별표 1(2025. 10. 1. 개정) · 간이측정방법(고시 제2026-101호)</div>
+
+    <div class="op-section">
+      <div class="op-sec-head">
+        <h2 class="op-sec-title">1. 어떤 기준으로 볼까요</h2>
+        <span class="op-sec-sub">포장 종류 선택</span>
+      </div>
+      <div class="op-seg" id="opMode" role="group" aria-label="포장 기준 선택">
+        <button type="button" class="on" data-mode="normal">일반 제품포장</button>
+        <button type="button" data-mode="shipping">일회용 수송포장(택배)</button>
+      </div>
+      <p class="op-note" id="opModeNote">공산품·화장품·식품 등을 소비자에게 팔 때 쓰는 제품포장 기준입니다.</p>
+    </div>
+
+    <div class="op-section" id="opTypeWrap">
+      <div class="op-field">
+        <label for="opProduct">제품 종류 <span class="sub">별표 1 기준</span></label>
+        <select id="opProduct"></select>
+      </div>
+      <p class="op-note" id="opProductNote"></p>
+    </div>
+
+    <div class="op-section" id="opShippingWrap" style="display:none">
+      <div class="op-field">
+        <label for="opShippingMaterial">수송포장재</label>
+        <select id="opShippingMaterial"></select>
+      </div>
+      <div class="op-checks">
+        <label class="op-check"><input type="checkbox" id="opAutoPack"><span>자동포장 장비로 포장 <span style="color:var(--ink-faint)">· 최소 크기 10cm 가산해 50cm 면제 판단</span></span></label>
+      </div>
+      <p class="op-note">별표 1 제1호·제2호 제품을 소비자에게 보내는 1회용 포장이 대상입니다. 가로+세로+높이 50cm 이하면 비율 기준을 적용하지 않아요.</p>
+    </div>
+
+    <div class="op-section">
+      <div class="op-sec-head">
+        <h2 class="op-sec-title">2. 제품 치수</h2>
+        <span class="op-sec-sub">mm · 외접 직육면체</span>
+      </div>
+      <div class="op-dim-grid">
+        <div class="op-dim"><label for="opPL">가로 L</label><input type="text" id="opPL" inputmode="decimal" placeholder="150" autocomplete="off"></div>
+        <div class="op-dim"><label for="opPW">세로 W</label><input type="text" id="opPW" inputmode="decimal" placeholder="100" autocomplete="off"></div>
+        <div class="op-dim"><label for="opPH">높이 H</label><input type="text" id="opPH" inputmode="decimal" placeholder="50" autocomplete="off"></div>
+      </div>
+      <div class="op-checks">
+        <label class="op-check" id="opCushionWrap"><input type="checkbox" id="opCushion"><span><b>완충재·고정재 사용</b> — 제품 치수에 좌우·상하 각 2.5mm(합 5mm)를 더해 계산</span></label>
+      </div>
+    </div>
+
+    <div class="op-section">
+      <div class="op-sec-head">
+        <h2 class="op-sec-title">3. 박스 안치수</h2>
+        <span class="op-sec-sub">mm · 안쪽 실측</span>
+      </div>
+      <div class="op-dim-grid">
+        <div class="op-dim"><label for="opBL">가로 L</label><input type="text" id="opBL" inputmode="decimal" placeholder="153" autocomplete="off"></div>
+        <div class="op-dim"><label for="opBW">세로 W</label><input type="text" id="opBW" inputmode="decimal" placeholder="103" autocomplete="off"></div>
+        <div class="op-dim"><label for="opBH">높이 H</label><input type="text" id="opBH" inputmode="decimal" placeholder="52" autocomplete="off"></div>
+      </div>
+      <p class="op-note">박스 두께가 10mm를 넘으면 초과 두께 2배를 더해 포장용적에 산입합니다(별표 2 2-1 나).</p>
+    </div>
+
+    <div class="op-section">
+      <div class="op-sec-head">
+        <h2 class="op-sec-title">4. 수량·포장횟수</h2>
+        <span class="op-sec-sub">1차·2차 포함</span>
+      </div>
+      <div class="op-inline">
+        <div class="op-field">
+          <label for="opQty">제품 수량 <span class="sub">개</span></label>
+          <div class="op-stepper">
+            <button type="button" id="opQtyMinus" aria-label="수량 1 줄이기">−</button>
+            <input type="text" id="opQty" inputmode="numeric" value="1" autocomplete="off">
+            <button type="button" id="opQtyPlus" aria-label="수량 1 늘리기">+</button>
+          </div>
+        </div>
+        <div class="op-field">
+          <label for="opCount">포장 횟수 <span class="sub">회</span></label>
+          <div class="op-stepper">
+            <button type="button" id="opCountMinus" aria-label="포장 횟수 1 줄이기">−</button>
+            <input type="text" id="opCount" inputmode="numeric" value="1" autocomplete="off">
+            <button type="button" id="opCountPlus" aria-label="포장 횟수 1 늘리기">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="op-checks">
+        <label class="op-check hidden" id="opCombinedPlateWrap"><input type="checkbox" id="opCombinedPlate"><span><b>종합제품에 복합합성수지·PVC·합성섬유 받침/완충재 사용</b> — 기준 5%p 낮춤(25% → 20%)</span></label>
+      </div>
+    </div>
+
+    <div class="op-error" id="opError" role="alert"></div>
+    <div class="op-empty" id="opEmpty">제품 치수와 박스 안치수를 입력하면<br>법정 포장공간비율과 적합 여부가 여기에 표시돼요.</div>
+
+    <div id="opResult" aria-live="polite">
+      <div class="op-verdict">
+        <div class="op-verdict-main">
+          <div class="op-verdict-cap" id="opVerdictCap">법정 포장공간비율</div>
+          <div class="op-verdict-num"><span id="opRatioBig">0.0</span><small>%</small></div>
+          <div class="op-verdict-limit" id="opLimitText">기준 10.0% 이하</div>
+        </div>
+        <div class="op-badge pass" id="opBadge">기준 적합</div>
+      </div>
+      <div class="op-judge-line" id="opJudgeLine"></div>
+
+      <div class="op-diagrams">
+        <div class="op-diagram">
+          <div class="op-diagram-head"><span class="op-diagram-title">평면도</span><span class="op-diagram-sub" id="opPlanSub">L × W</span></div>
+          <svg id="opPlanSvg" viewBox="0 0 300 206" role="img" aria-label="박스와 제품 평면 비교 도식"></svg>
+        </div>
+        <div class="op-diagram">
+          <div class="op-diagram-head"><span class="op-diagram-title">단면도</span><span class="op-diagram-sub">L × H</span></div>
+          <svg id="opSideSvg" viewBox="0 0 300 206" role="img" aria-label="박스와 제품 단면 비교 도식"></svg>
+        </div>
+      </div>
+      <div class="op-legend">
+        <span><i class="op-sw op-sw-empty"></i>빈 공간 <b id="opLegendEmpty">0.0%</b></span>
+        <span><i class="op-sw op-sw-prod"></i>제품 <b id="opLegendProd">0.0%</b></span>
+      </div>
+
+      <table class="op-table-vals">
+        <tr><td class="k">포장용적 C</td><td class="v" id="opCVal"></td></tr>
+        <tr><td class="k">제품체적 합 V <span style="font-weight:400;color:var(--ink-faint)" id="opVDetail"></span></td><td class="v" id="opVVal"></td></tr>
+        <tr><td class="k">빈 공간 용적 (C − V)</td><td class="v" id="opEmptyVal"></td></tr>
+        <tr><td class="k">포장 횟수</td><td class="v" id="opCountVal"></td></tr>
+        <tr><td class="k">포장공간비율 여유·초과</td><td class="v" id="opMarginVal"></td></tr>
+      </table>
+      <p class="op-formula" id="opFormula"></p>
+
+      <div class="op-toolbar">
+        <button type="button" id="opReset">↻ 입력 초기화</button>
+        <button type="button" id="opCopy">결과 복사</button>
+      </div>
+
+      <div class="law-badge" id="opLaw" lang="ko" data-calc="overpackaging">
+        <span class="law-badge__line"><b>근거</b> 자원재활용법 제9조 · 제품포장규칙 별표 1(2025.10.1. 개정) · 간이측정방법 별표 2·3(고시 제2026-101호, 2026.4.20. 시행) · 포장공간비율 10~35% · 포장횟수 2차 이내(의류 1차)</span>
+        <span class="law-badge__line">
+          <a href="https://www.law.go.kr/법령/자원의절약과재활용촉진에관한법률" target="_blank" rel="noopener">자원재활용법</a>
+          <a href="https://www.law.go.kr/법령/제품의포장재질ㆍ포장방법에관한기준등에관한규칙" target="_blank" rel="noopener">제품포장규칙</a>
+          <a href="https://www.law.go.kr/행정규칙/제품의포장재질및포장방법에대한간이측정방법" target="_blank" rel="noopener">간이측정방법</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="article calc-explain">
+  <h2>이 판정기가 쓰는 기준</h2>
+  <p>제품 종류별 법정 한도는 아래 표가 전부입니다. 같은 제품이라도 포장횟수와 포장공간비율을 <b>둘 다</b> 통과해야 적합으로 봅니다.</p>
+  <div class="op-ref-wrap">
+    <table class="op-ref" id="opRefTable">
+      <thead><tr><th scope="col">구분</th><th scope="col">제품 종류</th><th scope="col">포장공간비율</th><th scope="col">포장횟수</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="op-note">※ 표의 수치는 별표 1의 포장공간비율·포장횟수만 옮긴 것입니다. 종합제품은 단위제품 포장을 중복 산입하지 않고, 각 단위제품도 자기 기준을 따로 충족해야 합니다.</p>
+
+  <h2>면제·예외 빠른 확인</h2>
+  <details class="op-details">
+    <summary>적용하지 않거나 완화되는 주요 경우 보기</summary>
+    <ul id="opExemptList"></ul>
+  </details>
+  <details class="op-details">
+    <summary>일회용 수송포장(택배) 연성포장 치수 기준표</summary>
+    <div class="op-details-body">
+      <p>연성포장은 펼친 두 변의 합이 아래 허용범위 이하여야 합니다. 자동포장 장비로 봉함하면 두 변의 합에 <b>50mm</b>를 더해 판단합니다.</p>
+      <div class="op-ref-wrap">
+        <table class="op-ref" id="opFlexTable">
+          <thead><tr><th scope="col">제품 외접 세 변의 합 (mm)</th><th scope="col">연성포장 두 변의 합 (mm)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>두 변의 합이 600mm 이하인 수송포장은 개별 제품의 치수 기준 없이 50cm 면제를 우선 적용합니다.</p>
+    </div>
+  </details>
+  <details class="op-details">
+    <summary>산식과 판정 범위</summary>
+    <div class="op-details-body">
+      <p><span class="op-tag">일반 제품포장</span> 포장공간비율(%) = <b>(C − (V + V′)) ÷ C × 100</b>. 이 계산기는 완충·고정재를 쓰면 제품 치수에 5mm를 더해 제품체적을 계산하므로, 화면의 V는 별표 2의 (V + V′)에 해당합니다.</p>
+      <p><span class="op-tag">일회용 수송포장</span> 포장공간비율(%) = <b>(C − V) ÷ C × 100</b>. 보냉재·완충재·공기주입 파우치는 빈 공간으로 보고, 제품 외접 치수만 V에 넣습니다.</p>
+      <p>소수점 첫째 자리까지 반올림하고 결과가 0 이하이면 <b>0</b>으로 처리합니다. 박스 두께 10mm 초과분, 종합제품의 받침·완충재 5%p 감액 등 세부 규칙은 별표 2·3을 따랐습니다.</p>
+      <p><b>한계</b> — 현장 실측·검사전문기관 검사성적서를 대신하지 않습니다. 유리·도자기·액체 등 파손 우려나 KS T 5055 시험 불합격 같은 예외는 이 화면에서 자동 판단하지 않으므로 위 면제·예외 목록을 함께 확인하세요.</p>
+    </div>
+  </details>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq-item"><p class="q">Q. 완충재를 쓰면 왜 제품 치수에 5mm를 더하나요?</p><p class="a">제품의 보호·고정을 위해 필요한 공간을 제품체적에 포함해 계산하도록 간이측정방법이 정하고 있기 때문입니다(좌우·상하 각 2.5mm).</p></div>
+  <div class="faq-item"><p class="q">Q. 택배 상자도 위 표의 제품 종류별 한도를 그대로 쓰나요?</p><p class="a">아니요. 별표 1 비고 제11호에 따른 일회용 수송포장은 기본 50% 이하·1차 이내로, 일반 제품포장과 기준이 따로 있습니다. 2026. 4. 30.부터 전면 시행 중입니다.</p></div>
+  <div class="faq-item"><p class="q">Q. 계산 결과가 0%인데도 적합인가요?</p><p class="a">제품이 박스 안치수를 거의 채워 빈 공간이 없으면 0%로 처리합니다. 다만 실제로는 완충 공간을 별도로 두어야 하므로, 제품이 파손되지 않는지 함께 확인하세요.</p></div>
+</div>
+
+<div class="ad-slot"><!-- Ad Slot --></div>
+<div id="relatedSections"></div>
+<div id="fullCategoryList"></div>
+
+<footer>
+  <div class="f-brand brand-caps">CalcLex</div>
+  <div class="f-sub">계산기 사전 | 수식 고민 끝, 숫자만 입력하세요</div>
+  <div class="f-links">
+    <a href="/">홈</a><a href="/about.html">소개</a><a href="/contact.html">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관·면책</a><a href="/en/">English</a>
+  </div>
+  <div class="f-copy">© 2026 CalcLex. All rights reserved.</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var DATA = null;
+  var state = {
+    mode: 'normal',
+    productId: 'cosmetic_other',
+    shippingMaterial: 'standard',
+    autoPack: false,
+    cushion: false,
+    combinedPlate: false
+  };
+  var ids = ['opPL','opPW','opPH','opBL','opBW','opBH','opQty','opCount'];
+  function $(id){ return document.getElementById(id); }
+  function n(id){ return $(id); }
+  function parseNum(v){
+    if (v == null) return NaN;
+    var s = String(v).replace(/,/g,'').trim();
+    if (!s) return NaN;
+    var x = Number(s);
+    return isFinite(x) ? x : NaN;
+  }
+  function fmt(x, d){
+    if (!isFinite(x)) return '—';
+    var v = d == null ? x : Number(x.toFixed(d));
+    return v.toLocaleString('ko-KR', { maximumFractionDigits: d == null ? 2 : d });
+  }
+  function fmtInt(x){ return Math.round(x).toLocaleString('ko-KR'); }
+  function mm3ToCm3(x){ return x / 1000; }
+  function round1(x){ return Math.round((x + 1e-9) * 10) / 10; }
+
+  function findProduct(id){
+    for (var i=0;i<DATA.product_types.length;i++) if (DATA.product_types[i].id === id) return DATA.product_types[i];
+    return DATA.product_types[0];
+  }
+  function getLimitInfo(){
+    if (state.mode === 'shipping') {
+      var m = DATA.shipping.material_options.filter(function(x){ return x.id === state.shippingMaterial; })[0] || DATA.shipping.material_options[0];
+      return { ratio: m.ratio_limit, count: DATA.shipping.count_limit, kind: 'shipping', materialName: m.name };
+    }
+    var p = findProduct(state.productId);
+    var limit = p.ratio_limit;
+    if (p.kind === 'combined' && state.combinedPlate) limit -= DATA.measurement_rules.combined_plate_reduction_pctp;
+    return { ratio: limit, count: p.count_limit, kind: p.kind, product: p };
+  }
+
+  function populate(){
+    var sel = $('opProduct');
+    var groups = [];
+    DATA.product_types.forEach(function(p){
+      if (groups.indexOf(p.group) === -1) groups.push(p.group);
+    });
+    var html = '';
+    groups.forEach(function(g){
+      if (g === '종합제품') return;
+      html += '<optgroup label="'+g+'">';
+      DATA.product_types.filter(function(p){ return p.group === g && p.kind === 'unit'; }).forEach(function(p){
+        html += '<option value="'+p.id+'">'+p.name+' — '+p.ratio_limit+'% · '+p.count_limit+'차 이내</option>';
+      });
+      html += '</optgroup>';
+    });
+    var comb = DATA.product_types.filter(function(p){ return p.kind === 'combined'; })[0];
+    html += '<optgroup label="함께 포장"><option value="'+comb.id+'">'+comb.name+' — '+comb.ratio_limit+'% · '+comb.count_limit+'차 이내</option></optgroup>';
+    sel.innerHTML = html;
+    sel.value = state.productId;
+
+    var sh = $('opShippingMaterial');
+    sh.innerHTML = DATA.shipping.material_options.map(function(m){
+      return '<option value="'+m.id+'">'+m.name+' — '+m.ratio_limit+'% 이하</option>';
+    }).join('');
+    sh.value = state.shippingMaterial;
+
+    var tb = $('opRefTable').querySelector('tbody');
+    var rows = '';
+    DATA.product_types.forEach(function(p){
+      rows += '<tr><td class="grp">'+p.group+'</td><td>'+p.name+(p.note?'<small>'+p.note+'</small>':'')+'</td><td class="num">'+p.ratio_limit+'% 이하</td><td class="num">'+p.count_limit+'차 이내</td></tr>';
+    });
+    tb.innerHTML = rows;
+
+    var ex = $('opExemptList');
+    ex.innerHTML = DATA.exemptions.map(function(e){ return '<li>'+e.text+'</li>'; }).join('');
+
+    var ft = $('opFlexTable').querySelector('tbody');
+    ft.innerHTML = DATA.shipping.flex_allowance_table.map(function(r){
+      var range = (r.product_sum_over + ' 초과 ~ ' + r.product_sum_upto + ' 이하');
+      return '<tr><td>'+range+'</td><td class="num">'+r.pack_sum_upto+' 이하</td></tr>';
+    }).join('');
+  }
+
+  function showNote(){
+    var p = findProduct(state.productId);
+    var note = p.note ? ' ※ ' + p.note : '';
+    $('opProductNote').textContent = '적용 한도: 포장공간비율 ' + p.ratio_limit + '% 이하 · 포장횟수 ' + p.count_limit + '차 이내.' + note;
+    $('opCombinedPlateWrap').classList.toggle('hidden', !(state.mode === 'normal' && p.kind === 'combined'));
+    if (state.mode !== 'normal' || p.kind !== 'combined') {
+      $('opCombinedPlate').checked = false;
+      state.combinedPlate = false;
+    }
+    $('opCushionWrap').classList.toggle('hidden', state.mode === 'shipping');
+    if (state.mode === 'shipping') { $('opCushion').checked = false; state.cushion = false; }
+    $('opTypeWrap').style.display = state.mode === 'normal' ? '' : 'none';
+    $('opShippingWrap').style.display = state.mode === 'shipping' ? '' : 'none';
+    $('opModeNote').textContent = state.mode === 'normal'
+      ? '공산품·화장품·식품 등을 소비자에게 팔 때 쓰는 제품포장 기준입니다.'
+      : '소비자에게 보내는 1회용 택배 포장 기준입니다. 기본 50%·1차 이내, 2026. 4. 30. 전면 시행.';
+  }
+
+  function setDimInputs(pL,pW,pH,bL,bW,bH){
+    $('opPL').value = pL; $('opPW').value = pW; $('opPH').value = pH;
+    $('opBL').value = bL; $('opBW').value = bW; $('opBH').value = bH;
+  }
+
+  function showError(msg){
+    var el = $('opError');
+    if (msg) {
+      el.textContent = msg;
+      el.classList.add('show');
+      $('opResult').style.display = 'none';
+      $('opEmpty').style.display = 'none';
+    } else {
+      el.textContent = '';
+      el.classList.remove('show');
+    }
+  }
+
+  function readInputs(){
+    var v = {};
+    v.pL = parseNum($('opPL').value);
+    v.pW = parseNum($('opPW').value);
+    v.pH = parseNum($('opPH').value);
+    v.bL = parseNum($('opBL').value);
+    v.bW = parseNum($('opBW').value);
+    v.bH = parseNum($('opBH').value);
+    v.qty = parseNum($('opQty').value);
+    v.count = parseNum($('opCount').value);
+    return v;
+  }
+
+  function validate(v){
+    var raw = ['opPL','opPW','opPH','opBL','opBW','opBH'].some(function(id){ return $(id).value.trim() !== ''; });
+    if (!raw) return { empty: true };
+    if (!(v.pL > 0 && v.pW > 0 && v.pH > 0 && v.bL > 0 && v.bW > 0 && v.bH > 0)) {
+      return { error: '제품 치수와 박스 안치수 6칸을 모두 1 이상 입력하세요.' };
+    }
+    if (!(v.qty >= 1) || Math.floor(v.qty) !== v.qty || !(v.count >= 1) || Math.floor(v.count) !== v.count) {
+      return { error: '수량과 포장 횟수는 1 이상의 정수로 입력하세요.' };
+    }
+    var add = (state.mode === 'normal' && state.cushion) ? DATA.measurement_rules.cushion_add_mm : 0;
+    if (v.bL < v.pL + add || v.bW < v.pW + add || v.bH < v.pH + add) {
+      return { error: '박스 안치수가 제품 치수보다 작아요. 치수를 다시 확인하세요.' + (add ? ' 완충재 사용 시 제품 치수에 5mm가 더해집니다.' : '') };
+    }
+    if (v.qty > 9999 || v.count > 20) return { error: '수량은 9,999개, 포장 횟수는 20회까지 입력할 수 있어요.' };
+    return null;
+  }
+
+  function calculate(v){
+    var limit = getLimitInfo();
+    var C = v.bL * v.bW * v.bH;
+    var add = (state.mode === 'normal' && state.cushion) ? DATA.measurement_rules.cushion_add_mm : 0;
+    var pLe = v.pL + add, pWe = v.pW + add, pHe = v.pH + add;
+    var V1 = pLe * pWe * pHe;
+    var V = V1 * v.qty;
+    var raw = (C - V) / C * 100;
+    var ratio = raw <= 0 ? 0 : round1(raw);
+    var empty = Math.max(0, C - V);
+    var countPass = v.count <= limit.count;
+    var exempt = false;
+    var exemptReason = '';
+    if (state.mode === 'shipping') {
+      var sizeSum = v.bL + v.bW + v.bH;
+      var minSum = sizeSum + (state.autoPack ? DATA.shipping.auto_equipment_add_mm : 0);
+      if (minSum <= DATA.shipping.size_sum_exempt_mm) {
+        exempt = true;
+        exemptReason = '가로+세로+높이 합 ' + fmtInt(minSum) + 'mm ≤ 50cm';
+      }
+    }
+    var ratioPass = exempt ? true : (ratio <= limit.ratio);
+    var overall = ratioPass && countPass;
+    var margin = round1(limit.ratio - ratio);
+    return {
+      C: C, V1: V1, V: V, empty: empty, ratio: ratio, limit: limit,
+      countPass: countPass, ratioPass: ratioPass, overall: overall, exempt: exempt, exemptReason: exemptReason,
+      margin: margin, pLe: pLe, pWe: pWe, pHe: pHe, add: add, raw: raw
+    };
+  }
+
+  function playCount(v, countPass){
+    var limit = getLimitInfo();
+    var label = v.count + '회 / ' + limit.count + '회 이내';
+    if (countPass) return label + ' · 적합';
+    return label + ' · 초과';
+  }
+
+  function renderResult(v, r){
+    var limit = r.limit;
+    $('opEmpty').style.display = 'none';
+    $('opResult').style.display = 'block';
+    $('opRatioBig').textContent = fmt(r.ratio, 1);
+    $('opVerdictCap').textContent = state.mode === 'shipping'
+      ? (r.exempt ? '포장공간비율 (참고값)' : '법정 포장공간비율')
+      : '법정 포장공간비율';
+    $('opLimitText').textContent = state.mode === 'shipping'
+      ? (r.exempt ? '50cm 이하 → 비율 기준 미적용' : '수송포장 기준 ' + limit.ratio + '% 이하 · ' + limit.materialName)
+      : '제품포장 기준 ' + limit.ratio + '% 이하' + (r.add ? ' (완충재 5mm 가산)' : '');
+
+    var badge = $('opBadge');
+    badge.className = 'op-badge ' + (r.exempt ? 'exempt' : (r.overall ? 'pass' : 'fail'));
+    badge.textContent = r.exempt ? (r.countPass ? '비율 면제 · 적합' : '횟수 초과') : (r.overall ? '기준 적합' : '기준 초과');
+
+    var line = $('opJudgeLine');
+    var txt;
+    var bad = false;
+    if (r.exempt) {
+      txt = '<b>비율 기준 면제</b> — ' + r.exemptReason + '이라 포장공간비율 기준을 적용하지 않아요. ';
+      txt += r.countPass ? '포장횟수 ' + v.count + '회도 ' + limit.count + '회 이내라 <b>적합</b>입니다.' : '<b>포장횟수 ' + v.count + '회가 기준(' + limit.count + '회 이내)을 초과</b>했어요.';
+      bad = !r.countPass;
+    } else if (r.overall) {
+      txt = '<b>적합</b> — 포장공간비율 ' + fmt(r.ratio,1) + '%(한도 ' + fmt(limit.ratio,1) + '%, 여유 ' + fmt(r.margin,1) + '%p)와 포장횟수 ' + playCount(v,r.countPass) + '.';
+    } else {
+      bad = true;
+      var parts = [];
+      if (!r.ratioPass) parts.push('포장공간비율 '+fmt(r.ratio,1)+'%가 한도 '+fmt(limit.ratio,1)+'%를 '+fmt(Math.abs(r.margin),1)+'%p 초과');
+      if (!r.countPass) parts.push('포장횟수 '+v.count+'회가 기준 '+limit.count+'회를 초과');
+      txt = '<b>기준 초과</b> — ' + parts.join(', ') + '. 박스 여유를 줄이거나 포장 횟수를 줄여야 해요.';
+    }
+    line.innerHTML = txt;
+    line.className = 'op-judge-line' + (bad ? ' bad' : '');
+
+    $('opCVal').textContent = fmtInt(mm3ToCm3(r.C)) + ' cm³ (' + fmtInt(r.C) + ' mm³)';
+    $('opVDetail').textContent = v.qty === 1 ? ' · 1개 ' + fmtInt(mm3ToCm3(r.V1)) + ' cm³' : ' · 1개 ' + fmtInt(mm3ToCm3(r.V1)) + ' cm³ × ' + v.qty + '개';
+    $('opVVal').textContent = fmtInt(mm3ToCm3(r.V)) + ' cm³ (' + fmtInt(r.V) + ' mm³)';
+    $('opEmptyVal').textContent = fmtInt(mm3ToCm3(r.empty)) + ' cm³ (C의 ' + fmt(r.ratio,1) + '%)';
+    var cntEl = $('opCountVal');
+    cntEl.textContent = playCount(v, r.countPass);
+    cntEl.style.color = r.countPass ? '' : 'var(--brick)';
+    var marginEl = $('opMarginVal');
+    if (r.exempt) {
+      marginEl.textContent = '비율 기준 면제';
+      marginEl.style.color = 'var(--indigo)';
+    } else if (r.margin >= 0) {
+      marginEl.textContent = '여유 ' + fmt(r.margin,1) + '%p';
+      marginEl.style.color = 'var(--indigo)';
+    } else {
+      marginEl.textContent = '초과 ' + fmt(Math.abs(r.margin),1) + '%p';
+      marginEl.style.color = 'var(--brick)';
+    }
+    $('opFormula').innerHTML = state.mode === 'shipping'
+      ? '<span class="op-flabel">산식</span><span class="op-eq">(C − V) ÷ C × 100 = (' + fmtInt(r.C) + ' − ' + fmtInt(r.V) + ') ÷ ' + fmtInt(r.C) + ' × 100 = <b>' + fmt(r.ratio,1) + '%</b></span>'
+      : '<span class="op-flabel">산식</span><span class="op-eq">(C − (V + V′)) ÷ C × 100</span> → 이 계산기는 V′를 제품 치수에 더해 <span class="op-eq">(' + fmtInt(r.C) + ' − ' + fmtInt(r.V) + ') ÷ ' + fmtInt(r.C) + ' × 100 = <b>' + fmt(r.ratio,1) + '%</b></span>로 계산' + (r.add ? ' (제품 치수 +5mm 적용)' : '');
+    $('opLegendEmpty').textContent = fmt(r.ratio,1) + '%';
+    $('opLegendProd').textContent = fmt(r.raw <= 0 ? 100 : round1(r.V / r.C * 100), 1) + '%';
+
+    drawDiagrams(v, r);
+  }
+
+  function dimLine(x1,y1,x2,y2,label,side){
+    var mx = (x1+x2)/2, my = (y1+y2)/2;
+    var out = '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#6B7280" stroke-width="1"/>';
+    if (side === 'h') {
+      out += '<line x1="'+x1+'" y1="'+(y1-4)+'" x2="'+x1+'" y2="'+(y1+4)+'" stroke="#6B7280" stroke-width="1"/>';
+      out += '<line x1="'+x2+'" y1="'+(y2-4)+'" x2="'+x2+'" y2="'+(y2+4)+'" stroke="#6B7280" stroke-width="1"/>';
+      out += '<text x="'+mx+'" y="'+(my+13)+'" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6B7280">'+label+'</text>';
+    } else {
+      out += '<line x1="'+(x1-4)+'" y1="'+y1+'" x2="'+(x1+4)+'" y2="'+y1+'" stroke="#6B7280" stroke-width="1"/>';
+      out += '<line x1="'+(x2-4)+'" y1="'+y2+'" x2="'+(x2+4)+'" y2="'+y2+'" stroke="#6B7280" stroke-width="1"/>';
+      out += '<text x="'+(mx+11)+'" y="'+my+'" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6B7280" transform="rotate(-90 '+ (mx+11) +' '+ my +')">'+label+'</text>';
+    }
+    return out;
+  }
+
+  function svgDefs(id){
+    return '<defs><pattern id="'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="7" stroke="#DDE3EA" stroke-width="1.6"/></pattern></defs>';
+  }
+
+  function drawDiagrams(v, r){
+    // 평면도: L(가로) × W(세로)
+    var svgP = $('opPlanSvg');
+    var X0=34, Y0=18, AW=210, AH=146;
+    var scP = Math.min(AW / v.bL, AH / v.bW);
+    var bw = v.bL * scP, bh = v.bW * scP;
+    var bx = X0 + (AW - bw)/2, by = Y0 + (AH - bh)/2;
+    var pw = r.pLe * scP, ph = r.pWe * scP;
+    var px = bx + (bw - pw)/2, py = by + (bh - ph)/2;
+    var labelP = '';
+    if (pw >= 46 && ph >= 20) labelP = '<text x="'+(px+pw/2)+'" y="'+(py+ph/2+4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">제품</text>';
+    var sp = svgDefs('opHatchP') +
+      '<rect x="0" y="0" width="300" height="206" fill="#FFFFFF"/>' +
+      '<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" fill="url(#opHatchP)" stroke="#1E3A5F" stroke-width="1.8"/>' +
+      '<rect x="'+px+'" y="'+py+'" width="'+pw+'" height="'+ph+'" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1"/>' +
+      labelP +
+      dimLine(bx, by+bh+20, bx+bw, by+bh+20, 'L '+fmtInt(v.bL), 'h') +
+      dimLine(bx+bw+22, by, bx+bw+22, by+bh, 'W '+fmtInt(v.bW), 'v') +
+      '<text x="292" y="199" text-anchor="end" font-size="9.5" fill="#6B7280">calclex.com</text>';
+    svgP.innerHTML = sp;
+    $('opPlanSub').textContent = 'L × W' + (v.qty > 1 ? ' · ×' + v.qty + '개' : '');
+
+    // 단면도: L(가로) × H(높이)
+    var svgS = $('opSideSvg');
+    var scS = Math.min(AW / v.bL, AH / v.bH);
+    var sw = v.bL * scS, sh = v.bH * scS;
+    var sx = X0 + (AW - sw)/2, sy = Y0 + (AH - sh)/2;
+    var spw = r.pLe * scS, sph = r.pHe * scS;
+    var spx = sx + (sw - spw)/2, spy = sy + sh - sph;
+    var labelS = '';
+    if (spw >= 46 && sph >= 20) labelS = '<text x="'+(spx+spw/2)+'" y="'+(spy+sph/2+4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">제품</text>';
+    var ss = svgDefs('opHatchS') +
+      '<rect x="0" y="0" width="300" height="206" fill="#FFFFFF"/>' +
+      '<rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" fill="url(#opHatchS)" stroke="#1E3A5F" stroke-width="1.8"/>' +
+      '<rect x="'+spx+'" y="'+spy+'" width="'+spw+'" height="'+sph+'" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1"/>' +
+      labelS +
+      dimLine(sx, sy+sh+20, sx+sw, sy+sh+20, 'L '+fmtInt(v.bL), 'h') +
+      dimLine(sx+sw+22, sy, sx+sw+22, sy+sh, 'H '+fmtInt(v.bH), 'v') +
+      '<text x="292" y="199" text-anchor="end" font-size="9.5" fill="#6B7280">calclex.com</text>';
+    svgS.innerHTML = ss;
+  }
+
+  function update(){
+    var v = readInputs();
+    var err = validate(v);
+    if (err && err.empty) {
+      showError(null);
+      $('opResult').style.display = 'none';
+      $('opEmpty').style.display = '';
+      return;
+    }
+    if (err && err.error) {
+      showError(err.error);
+      return;
+    }
+    showError(null);
+    var r = calculate(v);
+    renderResult(v, r);
+  }
+
+  function setMode(mode){
+    state.mode = mode;
+    $('opMode').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.mode === mode); });
+    showNote();
+    update();
+  }
+
+  function bindStepper(inputId, minusId, plusId, max){
+    function set(val){
+      var cur = parseInt(String($(inputId).value).replace(/[^0-9]/g,''), 10);
+      if (!isFinite(cur)) cur = 1;
+      cur = Math.max(1, Math.min(max, cur + val));
+      $(inputId).value = cur;
+      update();
+    }
+    $(minusId).addEventListener('click', function(){ set(-1); });
+    $(plusId).addEventListener('click', function(){ set(1); });
+    $(inputId).addEventListener('input', function(){
+      this.value = this.value.replace(/[^0-9]/g,'').slice(0,4);
+      update();
+    });
+    $(inputId).addEventListener('blur', function(){
+      var cur = parseInt(this.value, 10);
+      if (!isFinite(cur) || cur < 1) this.value = 1;
+      update();
+    });
+  }
+
+  function init(){
+    populate();
+    ids.forEach(function(id){
+      var el = $(id);
+      if (!el) return;
+      if (id === 'opQty' || id === 'opCount') return;
+      el.addEventListener('input', function(){
+        // 숫자와 소수점만 허용
+        var clean = this.value.replace(/[^0-9.]/g,'');
+        var parts = clean.split('.');
+        if (parts.length > 2) clean = parts[0] + '.' + parts.slice(1).join('');
+        this.value = clean;
+        update();
+      });
+    });
+    $('opProduct').addEventListener('change', function(){ state.productId = this.value; showNote(); update(); });
+    $('opShippingMaterial').addEventListener('change', function(){ state.shippingMaterial = this.value; update(); });
+    $('opAutoPack').addEventListener('change', function(){ state.autoPack = this.checked; update(); });
+    $('opCushion').addEventListener('change', function(){ state.cushion = this.checked; update(); });
+    $('opCombinedPlate').addEventListener('change', function(){ state.combinedPlate = this.checked; update(); });
+    $('opMode').querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){ setMode(this.dataset.mode); });
+    });
+    bindStepper('opQty','opQtyMinus','opQtyPlus',9999);
+    bindStepper('opCount','opCountMinus','opCountPlus',20);
+
+    $('opReset').addEventListener('click', function(){
+      ['opPL','opPW','opPH','opBL','opBW','opBH'].forEach(function(id){ $(id).value = ''; });
+      $('opQty').value = '1'; $('opCount').value = '1';
+      $('opCushion').checked = false; $('opCombinedPlate').checked = false; $('opAutoPack').checked = false;
+      state.cushion = false; state.combinedPlate = false; state.autoPack = false;
+      update();
+    });
+    $('opCopy').addEventListener('click', function(){
+      var v = readInputs(); var err = validate(v); if (err) return;
+      var r = calculate(v);
+      var limit = r.limit;
+      var text = '[과대포장 판정] 포장공간비율 ' + fmt(r.ratio,1) + '% / 기준 ' + (r.exempt ? '면제(50cm 이하)' : fmt(limit.ratio,1)+'% 이하') +
+        '\n포장횟수 ' + v.count + '회 / 기준 ' + limit.count + '회 이내' +
+        '\n판정: ' + (r.exempt ? (r.countPass ? '비율 면제·횟수 적합' : '횟수 초과') : (r.overall ? '적합' : '기준 초과')) +
+        '\n(CalcLex 과대포장 판정기 · 2026. 12. 26. 기준)';
+      var btn = this;
+      function done(){ btn.textContent = '복사됐어요 ✓'; setTimeout(function(){ btn.textContent = '결과 복사'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+    function fallback(text, done){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+
+    showNote();
+    update();
+  }
+
+  fetch('overpackaging-data.json').then(function(res){
+    if (!res.ok) throw new Error('HTTP '+res.status);
+    return res.json();
+  }).then(function(json){
+    DATA = json;
+    init();
+  }).catch(function(err){
+    $('opEmpty').style.display = 'block';
+    $('opEmpty').textContent = '기준 데이터를 불러오지 못했어요. 새로고침하거나 잠시 후 다시 시도하세요. (' + err.message + ')';
+  });
+})();
+</script>
+<script>
+  renderRelatedSections('/calculators/overpackaging.html');
+  recordRecentCalculator('/calculators/overpackaging.html');
+  (function(){
+    const input=document.getElementById('siteSearch'), results=document.getElementById('siteSearchResults');
+    if(!input) return;
+    input.addEventListener('input',function(){
+      const q=input.value.trim().toLowerCase();
+      if(!q){results.classList.remove('open');results.innerHTML='';return;}
+      const list=(window.CALCULATORS||[]).filter(c=>c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+      results.innerHTML=list.length===0?'<div class="mini-search-empty">일치하는 계산기가 없어요</div>'
+        :list.map(c=>`<a class="mini-search-item ${c.active?'':'disabled'}" href="${c.active?c.url:'#'}"><span class="ms-emoji">${c.emoji}</span><span class="ms-text"><span class="ms-title">${c.title}${c.active?'':' <em>(준비 중)</em>'}</span><span class="ms-desc">${c.desc}</span></span></a>`).join('');
+      results.classList.add('open');
+    });
+    document.addEventListener('click',function(e){if(!e.target.closest('.mini-search-wrap'))results.classList.remove('open');});
+  })();
+</script>
+<script src="/fab.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/input-enhance.js"></script>
+<script src="/topreset.js"></script>
+<script src="/full-category-list.js"></script>
+</body>
+</html>

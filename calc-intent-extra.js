@@ -34,4 +34,32 @@
       r: 'Check whether a product can go into a given container resin'
     }
   };
+
+  window.CALC_INTENT['overpackaging.html'] = {
+    kw: [
+      '과대포장', '과대포장 판정', '포장공간비율', '포장공간 비율', '포장횟수', '적정포장', '1차 포장', '2차 포장',
+      '포장 규격', '택배 포장 기준', '일회용 수송포장', '제품포장규칙', '간이측정방법', '포장 빈 공간',
+      'box void ratio', 'fill efficiency', 'packaging void'
+    ],
+    ko: {
+      s: [
+        '과대포장인지 판정하고 싶어',
+        '포장공간비율 계산',
+        '택배 상자 포장공간비율 50% 넘는지',
+        '제품포장 포장횟수 2차 이내인지 확인',
+        '박스 빈 공간 비율 구하기'
+      ],
+      r: '제품·박스 안치수로 포장공간비율과 포장횟수 적합 여부를 판정해요'
+    },
+    en: {
+      s: [
+        'box void ratio calculator',
+        'how much empty space in my carton',
+        'fill efficiency of a box',
+        'packaging void ratio check'
+      ],
+      r: 'Measure box void ratio and fill efficiency from product and box dimensions'
+    }
+  };
+  window.CALC_INTENT['box-fill-efficiency.html'] = window.CALC_INTENT['overpackaging.html'];
 })();
